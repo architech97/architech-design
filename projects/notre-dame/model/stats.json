@@ -1,0 +1,113 @@
+{
+  "standIn": true,
+  "building": {
+    "full": {
+      "bytes": 102452,
+      "triangles": 20432
+    },
+    "parts": 6,
+    "textures": 0,
+    "size": [
+      220,
+      78,
+      260
+    ],
+    "instancedNodes": 197,
+    "lite": {
+      "bytes": 101988,
+      "triangles": 20252
+    }
+  },
+  "zones": {
+    "interior": {
+      "full": {
+        "bytes": 28800,
+        "triangles": 5600
+      },
+      "parts": 1,
+      "textures": 0,
+      "size": [
+        27.6,
+        20,
+        115.6
+      ],
+      "instancedNodes": 84,
+      "lite": {
+        "bytes": 28332,
+        "triangles": 5420
+      }
+    }
+  },
+  "assets": {
+    "flying-buttress": {
+      "full": {
+        "bytes": 3636,
+        "triangles": 36
+      },
+      "parts": 0,
+      "textures": 0,
+      "size": [
+        13.4,
+        20,
+        2
+      ],
+      "instancedNodes": 0
+    },
+    "gargoyle": {
+      "full": {
+        "bytes": 7484,
+        "triangles": 282
+      },
+      "parts": 0,
+      "textures": 0,
+      "size": [
+        1.4,
+        1.3,
+        3.5
+      ],
+      "instancedNodes": 0
+    },
+    "pinnacle": {
+      "full": {
+        "bytes": 5324,
+        "triangles": 104
+      },
+      "parts": 0,
+      "textures": 0,
+      "size": [
+        1.2,
+        6.1,
+        1.2
+      ],
+      "instancedNodes": 0
+    },
+    "portal": {
+      "full": {
+        "bytes": 12580,
+        "triangles": 1456
+      },
+      "parts": 0,
+      "textures": 0,
+      "size": [
+        7.7,
+        10.9,
+        1.5
+      ],
+      "instancedNodes": 0
+    },
+    "rose-window": {
+      "full": {
+        "bytes": 22260,
+        "triangles": 4544
+      },
+      "parts": 0,
+      "textures": 0,
+      "size": [
+        9.9,
+        9.9,
+        0.7
+      ],
+      "instancedNodes": 0
+    }
+  }
+}

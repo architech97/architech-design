@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Line elevation of the Sagrada Família: four bell towers over three portals, the central tower behind">
+<rect width="800" height="600" fill="#ece5d9"/>
+<g fill="none" stroke="#2a2420" stroke-width="2" stroke-linejoin="round">
+<path d="M80 560H720"/>
+<path d="M370 560C370 300 384 120 400 40C416 120 430 300 430 560" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M232 560C232 360 244 210 256 130C268 210 280 360 280 560M300 560C300 340 312 180 324 100C336 180 348 340 348 560M452 560C452 340 464 180 476 100C488 180 500 340 500 560M520 560C520 360 532 210 544 130C556 210 568 360 568 560"/>
+<circle cx="256" cy="122" r="7"/><circle cx="324" cy="92" r="7"/><circle cx="476" cy="92" r="7"/><circle cx="544" cy="122" r="7"/>
+<path d="M210 560V430H590V560"/>
+<path d="M370 560V480a30 36 0 0 1 60 0V560M282 560V494a24 28 0 0 1 48 0V560M470 560V494a24 28 0 0 1 48 0V560"/>
+<path d="M400 444l-26-40h52z" stroke-width="1.5"/>
+</g>
+<text x="400" y="590" text-anchor="middle" font-family="Jost, sans-serif" font-size="14" fill="#795333" letter-spacing="2">NATIVITY FAÇADE · STAND-IN ELEVATION</text>
+</svg>
