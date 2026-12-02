@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3eee6">
+  <title>Sagrada Família, explorable 3D model · ArchiTECH Design</title>
+  <meta name="description" content="An explorable 3D modelling study of the Sagrada Família: walk among the branching columns and inspect each element on its own.">
+  <link rel="canonical" href="https://architechdesign.in/design/sagrada-familia/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ArchiTECH">
+  <meta property="og:url" content="https://architechdesign.in/design/sagrada-familia/">
+  <meta property="og:title" content="Sagrada Família, explorable 3D model · ArchiTECH Design">
+  <meta property="og:description" content="An explorable 3D modelling study of the Sagrada Família: walk among the branching columns and inspect each element on its own.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/architech-mark-transparent.png">
+  <link rel="stylesheet" href="/chrome.css?v=pf2">
+  <link rel="stylesheet" href="/plain.css?v=review2">
+  <link rel="stylesheet" href="/design/showcase/showcase.css?v=sc1">
+  <link rel="stylesheet" href="/fonts.css?v=review2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/fonts.css?v=review2"></noscript>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="/chrome-nav.js" defer></script>
+  <script type="module" src="/design/showcase/viewer.js?v=sc1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="top" tabindex="-1"></div>
+  <div class="ax-chrome" data-hidden="false">
+    <header class="ax-header">
+      <div class="ax-bar">
+        <a class="ax-brand" href="/" aria-label="ArchiTECH home">
+          <svg width="34" height="34" viewBox="1 0 100 100" aria-hidden="true">
+            <path fill="currentColor" d="M8 87.3L51.06 12.7a86.14 86.14 0 0 1 43.08 74.6A140 140 0 0 0 64 28.17H53.96L24.03 80.01l4.21 7.29Z"/>
+            <path class="ax-blade" d="m46.5 48.18 47.64 39.12-53.2-29.48Z"/>
+          </svg>
+          <span>Archi<strong>TECH</strong></span>
+        </a>
+        <nav class="ax-nav" aria-label="Site">
+          <a href="/" data-division="home">Home</a>
+          <a href="/design/" data-division="design" aria-current="page">Design</a>
+          <a href="/automation/" data-division="automation">Automation</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <span class="ax-mobile-section">Design</span>
+        <button type="button" class="ax-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <dialog id="site-menu" class="ax-mobile-menu" aria-labelledby="site-menu-title">
+        <div class="ax-menu-head">
+          <span id="site-menu-title">Menu</span>
+          <button type="button" class="ax-menu-close" aria-label="Close menu" autofocus>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
+        <nav class="ax-menu-site" aria-label="Site">
+          <a href="/" data-division="home">Home</a>
+          <a href="/design/" data-division="design" aria-current="page">Design</a>
+          <a href="/automation/" data-division="automation">Automation</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </dialog>
+    </header>
+  </div>
+  <main class="sc-page" id="main" tabindex="-1">
+    <section class="sc-hero">
+      <div>
+        <p class="sc-kicker">Case study 03 · Modelling study</p>
+        <h1>Sagrada Família</h1>
+        <p class="sc-status-line">Personal digital reconstruction. Not a commission, not affiliated with the basilica.</p>
+        <p class="sc-lede">How Gaudí’s geometry is built: columns that branch like trees and windows drawn by straight lines. Fly around it, walk in under the canopy and take any element out to look at it on its own.</p>
+        <div class="sc-actions">
+          <a class="sc-btn sc-primary" href="#explore">Explore in 3D</a>
+          <button type="button" data-sc-walk="1">Walk inside</button>
+          <a class="sc-btn" href="#renders">See the renders</a>
+        </div>
+      </div>
+      <figure class="sc-hero-art"><img src="model/poster.svg" alt="Line elevation of the Nativity façade: four bell towers over three portals, the central tower behind." width="800" height="600"></figure>
+    </section>
+    <p class="sc-standin">Preview: the model on this page is a generated stand-in that shows how the viewer works. The real model and renders replace it before the page goes live.</p>
+
+    <section class="sc-band" aria-label="The model in numbers">
+      <div class="sc-proof" data-proof>
+        <div><strong>3D</strong><span>model loads below</span></div>
+      </div>
+    </section>
+
+    <section class="sc-band" aria-labelledby="record-title">
+      <h2 id="record-title">Project record</h2>
+      <dl class="sc-record">
+        <div><dt>Building</dt><dd>Basílica de la Sagrada Família, Barcelona</dd></div>
+        <div><dt>Architect</dt><dd>Antoni Gaudí, from 1883; work continues</dd></div>
+        <div><dt>Status</dt><dd>Modelling study, personal</dd></div>
+        <div><dt>My role</dt><dd>Modelling, materials, renders and the web model</dd></div>
+        <div><dt>Software</dt><dd>To confirm; Three.js for the web</dd></div>
+        <div><dt>On this page</dt><dd>Live model, walkthrough, asset library, renders</dd></div>
+      </dl>
+      <p>The basilica was designed by Antoni Gaudí and the architects who followed him. This page shows my digital model of it.</p>
+    </section>
+
+    <section class="sc-viewer" id="explore" data-showcase="model/model.json" aria-labelledby="explore-title">
+      <div class="sc-band" style="margin:0 0 16px;width:auto">
+        <h2 id="explore-title">Explore the model</h2>
+        <p>Drag to turn it, scroll or pinch to zoom. Tap any part to read what it is, cut a section through it, pull it apart, or switch to clay and wireframe to see the form and the topology.</p>
+      </div>
+      <div class="sc-stage">
+        <img class="sc-poster" src="model/poster.svg" alt="" width="800" height="600">
+        <noscript><p class="sc-status">The 3D model needs JavaScript. The renders below show the same building.</p></noscript>
+      </div>
+      <div class="sc-controls"></div>
+    </section>
+
+    <section class="sc-band" id="walk" aria-labelledby="walk-title">
+      <h2 id="walk-title">Walk through it, outside and in</h2>
+      <p>The model has its interior built, so you can walk around the basilica and in through the Nativity portal at eye height, among the columns. The interior loads as you approach the doors.</p>
+      <table class="sc-controls-table">
+        <thead><tr><th scope="col">To</th><th scope="col">On a computer</th><th scope="col">On a phone</th></tr></thead>
+        <tbody>
+          <tr><td>Look around</td><td>Drag, or click once to capture the mouse (Esc releases it)</td><td>Drag with one finger</td></tr>
+          <tr><td>Move</td><td>W A S D or the arrow keys; hold Shift to go faster</td><td>The joystick, or tap the floor to walk there</td></tr>
+          <tr><td>Follow the route</td><td>Play the guided walk</td><td>Starts on its own</td></tr>
+          <tr><td>Leave</td><td>Back to orbit, or Esc</td><td>Back to orbit</td></tr>
+        </tbody>
+      </table>
+      <p>Jump straight to a place:</p>
+      <ul class="sc-stations" data-stations></ul>
+    </section>
+
+    <section class="sc-band" id="assets" aria-labelledby="assets-title">
+      <h2 id="assets-title">Every element on its own</h2>
+      <p>The basilica repeats a small set of carefully modelled elements. Open any of them to turn it around, change the light, see it in clay or wireframe, and jump to where it sits in the building.</p>
+      <div data-asset-library></div>
+    </section>
+
+    <section class="sc-band" id="details" aria-labelledby="details-title">
+      <h2 id="details-title">Detail at close range</h2>
+      <p>Each detail three ways: the close-up render, the same spot in the live model, and the element on its own.</p>
+      <ul class="sc-details">
+        <li>
+          <div class="sc-detail-frame">Close-up render to come</div>
+          <h3>Branching column</h3>
+          <p>A trunk that splits into branches below the vault.</p>
+          <div class="sc-actions">
+            <button type="button" data-sc-fly="column">Fly there</button>
+            <button type="button" data-sc-asset="branching-column">See it on its own</button>
+          </div>
+        </li>
+        <li>
+          <div class="sc-detail-frame">Close-up render to come</div>
+          <h3>Hyperboloid window</h3>
+          <p>Light through the waist of a ruled surface.</p>
+          <div class="sc-actions">
+            <button type="button" data-sc-fly="window">Fly there</button>
+            <button type="button" data-sc-asset="hyperboloid-window">See it on its own</button>
+          </div>
+        </li>
+        <li>
+          <div class="sc-detail-frame">Close-up render to come</div>
+          <h3>Tower tip</h3>
+          <p>The mosaic finial on a bell tower.</p>
+          <div class="sc-actions">
+            <button type="button" data-sc-fly="tower_tip">Fly there</button>
+            <button type="button" data-sc-asset="tower-tip">See it on its own</button>
+          </div>
+        </li>
+        <li>
+          <div class="sc-detail-frame">Close-up render to come</div>
+          <h3>Nativity façade</h3>
+          <p>Three portals under four towers.</p>
+          <div class="sc-actions">
+            <button type="button" data-sc-fly="nativity">Fly there</button>
+            <button type="button" data-sc-asset="nativity-portal">See it on its own</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sc-band" id="renders" aria-labelledby="renders-title">
+      <h2 id="renders-title">Renders</h2>
+      <p>Each render is taken from a camera saved in the model, so the viewer can fly to the same spot.</p>
+      <h3>Exterior</h3>
+      <ul class="sc-gallery">
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Nativity façade in morning light</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Aerial with all towers</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Tower tip mosaic, tight crop</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Nativity façade sculpture</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Light study: morning and evening</figcaption></figure></li>
+      </ul>
+      <h3>Interior</h3>
+      <ul class="sc-gallery">
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Nave canopy looking up, coloured light on the columns</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Crossing, looking into the canopy</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Stained glass throwing colour across the columns</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Columns branching into the vault, from a side aisle</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Apse and altar</figcaption></figure></li>
+          <li><figure><div class="sc-shot">Render to come</div><figcaption>Cross-section through the crossing</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="sc-band" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <ol>
+        <li>Reference: drawings, photographs and published measurements of the building.</li>
+        <li>Clay model: the full massing, then each element modelled once and placed as instances.</li>
+        <li>Materials and light: stone, glass and metal, lit for the final renders.</li>
+        <li>For the web: the same model, optimised so it opens in a browser and on a phone.</li>
+      </ol>
+    </section>
+
+    <section class="sc-band" aria-labelledby="build-title">
+      <h2 id="build-title">Behind the build</h2>
+      <p>The web model is made by a small script that keeps every part and asset separate, draws repeated elements once as GPU instances, compresses the geometry and makes a lighter copy for phones. The interior loads only as you walk toward it. The same habit of writing tools runs through <a href="/automation/">ArchiTECH Automation</a>.</p>
+    </section>
+
+    <section class="sc-band sc-next" aria-labelledby="next-title">
+      <h2 id="next-title">Need a model this detailed? Let’s talk.</h2>
+      <p><a href="mailto:navneet@architechdesign.in">navneet@architechdesign.in</a> · <a href="https://www.linkedin.com/in/architech-india/" rel="noopener noreferrer">LinkedIn</a> · Next: <a href="/design/notre-dame/">Notre-Dame de Paris</a></p>
+    </section>
+  </main>
+  <footer class="ax-footer">
+    <div class="ax-foot-grid">
+      <div class="ax-foot-lead">
+        <p class="ax-foot-line">Have a project or a role in mind? Let’s talk.</p>
+      </div>
+      <div class="ax-foot-col">
+        <p class="ax-foot-h">Contact</p>
+        <p class="mail-fallback"><a href="mailto:navneet@architechdesign.in">navneet@architechdesign.in</a> <button type="button" class="copy-email" data-copy-email="navneet@architechdesign.in">Copy email</button></p>
+        <p class="mail-note" data-mail-status>If no mail app opens, copy the address and paste it into any mail program.</p>
+        <a href="https://www.linkedin.com/in/architech-india/" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/architechdesign.in/" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@ArchiTECH97" rel="noopener noreferrer">YouTube</a>
+        <a href="https://x.com/Architech_India" rel="noopener noreferrer">X</a>
+      </div>
+      <div class="ax-foot-col">
+        <p class="ax-foot-h">Work</p>
+        <a href="/">Home</a>
+        <a href="/design/">Design portfolio</a>
+        <a href="/automation/">Automation</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
+    <div class="ax-foot-base">
+      <a class="ax-foot-mark" href="/" aria-label="ArchiTECH home"><svg width="26" height="26" viewBox="1 0 100 100" aria-hidden="true"><path d="M8 87.3L51.06 12.7a86.14 86.14 0 0 1 43.08 74.6A140 140 0 0 0 64 28.17H53.96L24.03 80.01l4.21 7.29Z"/><path class="ax-blade" d="m46.5 48.18 47.64 39.12-53.2-29.48Z"/></svg>Archi<strong>TECH</strong></a>
+      <a class="ax-foot-top" href="#top">Back to top</a>
+      <p>Portfolio of Navneet Singh, New Delhi. A personal modelling study of a building designed by others.</p>
+    </div>
+  </footer>
+  <a class="ax-back-top" href="#top" aria-label="Back to top" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14"/></svg>
+  </a>
+  <script src="/mail.js" defer></script>
+</body>
+</html>

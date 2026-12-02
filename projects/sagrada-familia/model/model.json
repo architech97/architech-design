@@ -1,0 +1,54 @@
+{
+  "id": "sagrada-familia",
+  "title": "Sagrada Família",
+  "standIn": true,
+  "files": { "full": "model/building.glb", "lite": "model/building-lite.glb" },
+  "zones": [
+    { "id": "interior", "label": "Interior", "full": "model/zone-interior.glb", "lite": "model/zone-interior-lite.glb", "box": [-17, 0, -50, 17, 30, 50] }
+  ],
+  "parts": {
+    "Nativity_Facade": { "label": "Nativity façade", "note": "Three portals under the bell towers." },
+    "Bell_Towers": { "label": "Towers", "note": "Four bell towers for the façade and the central tower." },
+    "Nave_Walls": { "label": "Nave walls", "note": "Side walls with hyperboloid windows." },
+    "Column_Forest": { "label": "Column forest", "note": "Branching columns carry the vault like trees." },
+    "Canopy": { "label": "Canopy", "note": "Vault cells between the branches." },
+    "Furnishings": { "label": "Furnishings", "note": "Seating, altar and the light from the windows. Loaded as you approach the doors." }
+  },
+  "views": {
+    "east": { "label": "Nativity façade" },
+    "aerial": { "label": "Aerial" },
+    "side": { "label": "Side" },
+    "nave": { "label": "Nave" },
+    "canopy": { "label": "Canopy" }
+  },
+  "tour": [
+    { "view": "aerial", "caption": "The basilica from above: the towers rise around the central tower." },
+    { "view": "east", "caption": "The Nativity façade, with its three portals." },
+    { "view": "side", "caption": "From the side, the nave walls and their hyperboloid windows." },
+    { "view": "nave", "caption": "Inside, the columns branch like a forest." },
+    { "view": "canopy", "caption": "Looking up into the canopy the branches carry." }
+  ],
+  "hotspots": {
+    "nativity": { "label": "Nativity façade", "text": "Three portals, the tallest in the middle.", "asset": "nativity-portal" },
+    "tower_tip": { "label": "Tower tip", "text": "Each bell tower ends in a mosaic finial.", "asset": "tower-tip" },
+    "column": { "label": "Branching column", "text": "A trunk that splits into branches below the vault.", "asset": "branching-column" },
+    "window": { "label": "Hyperboloid window", "text": "A ruled surface that lets light in through its waist.", "asset": "hyperboloid-window" },
+    "central_tower": { "label": "Tower of Jesus Christ", "text": "The tallest tower, at the crossing." }
+  },
+  "stations": {
+    "01_South_East": { "label": "South-east corner", "caption": "Start outside, by the apse." },
+    "02_South_West": { "label": "South side", "caption": "The nave walls and their windows." },
+    "03_Plaza": { "label": "The square", "caption": "The façade and its towers from the square." },
+    "04_Portal": { "label": "Portal", "caption": "Under the central portal." },
+    "05_Nave": { "label": "Nave", "caption": "Among the branching columns." },
+    "06_Crossing": { "label": "Crossing", "caption": "Under the central tower." },
+    "07_Apse": { "label": "Apse", "caption": "The altar under its canopy." }
+  },
+  "assets": [
+    { "id": "branching-column", "label": "Branching column", "category": "Column", "node": "asset_Branching_Column", "file": "model/assets/branching-column.glb", "credit": "own", "note": "A trunk that splits into four branches carrying the canopy. Stand-in geometry until the real export arrives." },
+    { "id": "nativity-portal", "label": "Nativity portal", "category": "Façade", "node": "asset_Nativity_Portal", "file": "model/assets/nativity-portal.glb", "credit": "own", "note": "Three stacked portals with a cypress-like crown." },
+    { "id": "tower-tip", "label": "Tower tip", "category": "Pinnacle", "node": "asset_Tower_Tip", "file": "model/assets/tower-tip.glb", "credit": "own", "note": "The mosaic finial at the top of a bell tower." },
+    { "id": "hyperboloid-window", "label": "Hyperboloid window", "category": "Window", "node": "asset_Hyperboloid_Window", "file": "model/assets/hyperboloid-window.glb", "credit": "own", "note": "Light comes in through the narrow waist of a ruled surface." }
+  ],
+  "renders": []
+}

@@ -1,5 +1,5 @@
 import { copyFile, cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
-import { basename, join, resolve } from 'node:path'
+import { basename, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const [distPath, outputPath] = process.argv.slice(2)
@@ -171,8 +171,15 @@ await Promise.all([
 
 // Further Design projects live in projects/<slug>/ and are published at /design/<slug>/.
 const isUnpublishedSlot = (filePath) => !publishEmptySlots && /(?:^|[/\\])slot-0\d(?:[/\\]|$)/.test(filePath)
+// The cathedral showcase (projects/notre-dame, projects/sagrada-familia and the shared viewer in
+// projects/showcase) still holds generated stand-in models. It stays out of the published site
+// until Navneet's own models and renders are in and he says yes. Flip this flag only then.
+const publishShowcase = false
+const SHOWCASE_PAGES = ['notre-dame', 'sagrada-familia']
+const SHOWCASE_DIRS = ['showcase', ...SHOWCASE_PAGES]
+const isUnpublishedShowcase = (filePath) => !publishShowcase && SHOWCASE_DIRS.some(dir => { const base = join(root, 'projects', dir); return filePath === base || filePath.startsWith(base + sep) })
 if (await stat(join(root, 'projects')).catch(() => null)) {
-  await cp(join(root, 'projects'), join(output, 'design'), { recursive: true, filter: path => copyPublic(path) && !isUnpublishedSlot(path) })
+  await cp(join(root, 'projects'), join(output, 'design'), { recursive: true, filter: path => copyPublic(path) && !isUnpublishedSlot(path) && !isUnpublishedShowcase(path) })
 }
 
 async function finishTree(directory) {
@@ -202,6 +209,7 @@ for (const group of ['plugins', 'demos']) {
 if (!publishEmptySlots && sitemap.some(path => path.includes('/slot-'))) {
   throw new Error('sitemap lists an unpublished slot')
 }
+if (publishShowcase) sitemap.push(...SHOWCASE_PAGES.map(dir => `/design/${dir}/`))
 const urls = sitemap.map(path => `  <url><loc>https://architechdesign.in${path}</loc></url>`)
 await writeFile(join(output, 'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\n'))
 console.log(`Wrote sitemap.xml with ${sitemap.length} URLs`)

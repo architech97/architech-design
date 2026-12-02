@@ -1,0 +1,56 @@
+{
+  "id": "notre-dame",
+  "title": "Notre-Dame de Paris",
+  "standIn": true,
+  "files": { "full": "model/building.glb", "lite": "model/building-lite.glb" },
+  "zones": [
+    { "id": "interior", "label": "Interior", "full": "model/zone-interior.glb", "lite": "model/zone-interior-lite.glb", "box": [-14, 0, -56, 14, 24, 60] }
+  ],
+  "parts": {
+    "West_Front": { "label": "West front", "note": "Twin towers, the rose window and three portals." },
+    "Nave_Walls": { "label": "Nave walls", "note": "Aisle walls, the clerestory and the east end." },
+    "Arcade_Piers": { "label": "Arcade piers", "note": "Round piers carrying the nave arcade." },
+    "Vaults": { "label": "Vaults", "note": "The stone ceiling over the nave." },
+    "Roof_And_Spire": { "label": "Roof and spire", "note": "Lead roof over the timber frame, with the spire at the crossing." },
+    "Flying_Buttresses": { "label": "Flying buttresses", "note": "Flyers carry the vault's outward push over the aisles." },
+    "Furnishings": { "label": "Furnishings", "note": "Pews, choir screen and altar. Loaded as you approach the doors." }
+  },
+  "views": {
+    "west": { "label": "West front" },
+    "aerial": { "label": "Aerial" },
+    "south": { "label": "South side" },
+    "nave": { "label": "Nave" },
+    "choir": { "label": "Choir" }
+  },
+  "tour": [
+    { "view": "aerial", "caption": "The whole building on its island: nave, transept crossing and the spire." },
+    { "view": "west", "caption": "The west front: two towers, three portals and the rose window between them." },
+    { "view": "south", "caption": "From the south, the flying buttresses carry the vault's push out over the aisles." },
+    { "view": "nave", "caption": "Inside, the arcade piers march east to the crossing." },
+    { "view": "choir", "caption": "The choir, where the vaults and the east end close the building." }
+  ],
+  "hotspots": {
+    "rose_window": { "label": "West rose window", "text": "Twelve spokes of stone tracery around a ring of glass.", "asset": "rose-window" },
+    "portal": { "label": "Portal of the Last Judgement", "text": "Three receding arches over the central door.", "asset": "portal" },
+    "flying_buttress": { "label": "Flying buttresses", "text": "Each flyer leans on an outer pier topped by a pinnacle.", "asset": "flying-buttress" },
+    "spire": { "label": "Spire", "text": "The lead spire over the crossing." },
+    "vault": { "label": "Nave vault", "text": "Best seen with the section cut: slide it along the nave." }
+  },
+  "stations": {
+    "01_South_East": { "label": "South-east corner", "caption": "Start outside, by the east end." },
+    "02_South_West": { "label": "South side", "caption": "Flyers and pinnacles along the south flank." },
+    "03_Parvis": { "label": "The square", "caption": "The west front from the square in front of it." },
+    "04_West_Door": { "label": "West door", "caption": "Under the central portal." },
+    "05_Nave": { "label": "Nave", "caption": "Between the arcade piers, looking east." },
+    "06_Crossing": { "label": "Crossing", "caption": "Under the spire, where nave and transept meet." },
+    "07_Choir": { "label": "Choir", "caption": "The east end and the altar." }
+  },
+  "assets": [
+    { "id": "rose-window", "label": "Rose window", "category": "Window", "node": "asset_Rose_Window", "file": "model/assets/rose-window.glb", "credit": "own", "note": "Stone tracery around stained glass. Stand-in geometry until the real export arrives." },
+    { "id": "portal", "label": "Portal", "category": "Portal", "node": "asset_Portal", "file": "model/assets/portal.glb", "credit": "own", "note": "Jambs, three receding arches and a tympanum." },
+    { "id": "gargoyle", "label": "Gargoyle", "category": "Sculpture", "node": "asset_Gargoyle", "file": "model/assets/gargoyle.glb", "credit": "own", "note": "A water spout carved as a beast." },
+    { "id": "pinnacle", "label": "Pinnacle", "category": "Pinnacle", "node": "asset_Pinnacle", "file": "model/assets/pinnacle.glb", "credit": "own", "note": "Its weight helps each buttress pier resist the flyer's push." },
+    { "id": "flying-buttress", "label": "Flying buttress", "category": "Structure", "node": "asset_Flying_Buttress", "file": "model/assets/flying-buttress.glb", "credit": "own", "note": "Carries the thrust of the vault over the aisle to the outer pier." }
+  ],
+  "renders": []
+}
