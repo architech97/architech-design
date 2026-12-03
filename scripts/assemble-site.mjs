@@ -1,7 +1,7 @@
 import { copyFile, cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { loadProjects, nextProject, renderIndex, renderProject } from './design-projects.mjs'
+import { loadProjects, nextProject, renderHome, renderIndex, renderProject } from './design-projects.mjs'
 
 // --drafts also builds projects marked "draft": true, for a local preview only.
 const drafts = process.argv.includes('--drafts')
@@ -145,7 +145,9 @@ async function finishPage(html) {
 }
 
 // Require a fresh output directory so no stale or unrelated files can be published.
-const homeHtml = await finishPage(applyHomeCounts(await readFile(join(root, 'portal.html'), 'utf8'), await homeCounts(dist)))
+const projects = loadProjects(root, { drafts })
+const portal = (await readFile(join(root, 'portal.html'), 'utf8')).replace('{{projects}}', () => renderHome(projects))
+const homeHtml = await finishPage(applyHomeCounts(portal, await homeCounts(dist)))
 
 await mkdir(output)
 await mkdir(join(output, 'design'))
@@ -159,7 +161,6 @@ await Promise.all([
 ])
 
 // Design: the index, and one page for each folder in projects/.
-const projects = loadProjects(root, { drafts })
 const shell = await readFile(join(root, 'privacy', 'index.html'), 'utf8')
 await writeFile(join(output, 'design', 'index.html'), renderIndex(projects, shell))
 for (const project of projects) {

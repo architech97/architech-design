@@ -9,6 +9,10 @@
     "image": "south-west",
     "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine"
   },
+  "home": {
+    "image": "nave",
+    "alt": "3D view of the nave of Notre-Dame looking east, with chairs, chandeliers and vaults"
+  },
   "display": {
     "type": "walk",
     "plan": {

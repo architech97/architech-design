@@ -207,6 +207,18 @@ export function renderIndex(projects, shell) {
   })
 }
 
+/* ---------- Home: the first six projects. "home" in project.json names another picture than the main one ---------- */
+
+export function renderHome(projects) {
+  return `<ul class="shown">
+        ${projects.slice(0, 6).map(project => `<li><a href="${project.url}">
+          <div class="shown-picture" ${grows(project)}>${picture(project, project.home ?? project.hero, '(max-width: 860px) 92vw, 60vw')}</div>
+          <h3>${esc(project.title)}</h3>
+          <p>${esc(project.kind)}, ${esc(project.place)}</p>
+        </a></li>`).join('\n        ')}
+      </ul>`
+}
+
 /* ---------- project pages ---------- */
 
 const caption = item => item.title || item.text
