@@ -94,3 +94,11 @@
 @media (prefers-reduced-motion: reduce) {
   .work-card img { transform: none; }
 }
+
+/* Exactly two visible projects: equal cards side by side. */
+@media (min-width: 801px) {
+  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child { grid-row: auto; }
+  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child img { aspect-ratio: 3 / 2; min-height: 0; }
+}
+.work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])) .work-card img { height: auto; }

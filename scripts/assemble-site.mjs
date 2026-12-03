@@ -189,7 +189,7 @@ async function finishTree(directory) {
 }
 await finishTree(output)
 
-const sitemap = ['/', '/design/', '/privacy/', '/automation/', '/automation/plugins/', '/automation/demos/', '/automation/coverage/', '/automation/connect/']
+const sitemap = ['/', '/design/', '/design/notre-dame/', '/privacy/', '/automation/', '/automation/plugins/', '/automation/demos/', '/automation/coverage/', '/automation/connect/']
 for (const group of ['plugins', 'demos']) {
   const directory = join(output, 'automation', group)
   const routes = (await readdir(directory, { withFileTypes: true })).filter(entry => entry.isDirectory())
