@@ -31,6 +31,24 @@ If a project contains real photographs, add `"photographs": true`, so the line a
 
 For a `walk`, `x` and `y` are the share of the plan picture from the left and the top (0 to 1) on `<plan>-wide.webp`, and `facing` is the direction of view in degrees clockwise from the right. `<plan>-tall.webp` is the same picture turned 90° to the left. `ratio` is width divided by height of the wide one.
 
+## The opening picture of a project page
+
+`hero` is the main picture. To open the page with three views, for example the building in its city, outside and inside, give `hero` a `label` and add `views` with exactly two more pictures, each with `image`, `alt` and `label`. `to` is optional: the heading of a section on the page, which the picture then links to.
+
+```json
+"hero": {
+  "image": "south-west", "alt": "…", "label": "Exterior",
+  "views": [
+    { "image": "island", "alt": "…", "label": "Urban context", "to": "The place" },
+    { "image": "nave", "alt": "…", "label": "Interior", "to": "Interior" }
+  ]
+}
+```
+
+The main picture stays large on the left; the two others stand on the right, or below on phones. The main picture alone is still used on the Design page, the next-project link and the share image.
+
+Every section with a heading gets an id from it, so `/design/notre-dame/#interior` opens at "Interior".
+
 ## What a project page can contain
 
 `page.blocks`, in any order and number:

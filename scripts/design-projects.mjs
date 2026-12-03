@@ -6,9 +6,21 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p2'
+const VERSION = 'p3'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// "South and east" becomes "south-and-east": the id of a page section, so it can be linked to.
+const anchor = text => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+// Structured data for search engines. "<" is escaped so the JSON can never close its script tag.
+const ld = graph => `  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
+`
+const crumbs = list => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
+})
+const AUTHOR = { '@type': 'Person', name: 'Navneet Singh', jobTitle: 'Architect', url: `${SITE}/#about` }
 
 function fail(project, message) { throw new Error(`projects/${project.slug}/project.json: ${message}`) }
 
@@ -197,6 +209,14 @@ export function renderIndex(projects, shell) {
     share: existsSync(join(projects[0].root, lead)) ? lead : '/img/design-share-1200x630.jpg',
     shareAlt: projects[0].hero.alt,
     main,
+    data: ld([{
+      '@type': 'CollectionPage',
+      '@id': `${SITE}/design/`,
+      name: 'Design projects by Navneet Singh',
+      url: `${SITE}/design/`,
+      author: AUTHOR,
+      hasPart: projects.map(project => ({ '@type': 'CreativeWork', name: project.title, genre: project.kind, url: `${SITE}${project.url}` })),
+    }, crumbs([['Home', '/'], ['Design', '/design/']])]),
     // The residence itself lived at /design/ until December 2026. Links to its sections still work.
     script: `  <script>
     if (['#hero', '#intro', '#project', '#case', '#house', '#dwelling', '#plans', '#light', '#reel', '#living', '#studio'].includes(location.hash)) {
@@ -208,6 +228,29 @@ export function renderIndex(projects, shell) {
 }
 
 /* ---------- project pages ---------- */
+
+// The opening picture. With "views", the main picture stands beside two more, such as the city
+// round the building and its inside, each labelled and, with "to", linked to its section below.
+function hero(project) {
+  const main = project.hero
+  const views = main.views ?? []
+  if (!views.length) return `<figure class="pj-hero" ${grows(project)}>
+      ${picture(project, main, '100vw', true)}
+    </figure>`
+  if (views.length !== 2) fail(project, 'hero "views" takes exactly two pictures, shown beside the main one')
+  for (const view of [main, ...views]) if (!view.label) fail(project, `hero picture "${view.image}" needs a "label", such as "Interior"`)
+  const sections = (project.page?.blocks ?? []).map(block => block.heading && anchor(block.heading)).filter(Boolean)
+  const tile = (view, sizes, eager) => {
+    const to = view.to && anchor(view.to)
+    if (to && !sections.includes(to)) fail(project, `hero picture "${view.image}" links "to" "${view.to}", which is not a heading on the page`)
+    const inner = `${picture(project, view, sizes, eager)}<span class="pj-view-tag">${esc(view.label)}</span>`
+    return to ? `<a class="pj-view" href="#${to}">${inner}</a>` : `<div class="pj-view">${inner}</div>`
+  }
+  return `<figure class="pj-hero pj-views">
+      <div class="pj-view pj-view-main" ${grows(project)}>${picture(project, main, '(max-width: 800px) 100vw, 67vw', true)}<span class="pj-view-tag">${esc(main.label)}</span></div>
+      ${views.map(view => tile(view, '(max-width: 800px) 50vw, 33vw', false)).join('\n      ')}
+    </figure>`
+}
 
 const caption = item => item.title || item.text
   ? `<figcaption>${item.title ? `<h3>${esc(item.title)}</h3>` : ''}${item.text ? `<p>${esc(item.text)}</p>` : ''}</figcaption>` : ''
@@ -251,7 +294,7 @@ export function renderProject(projects, project, shell) {
   const groups = list.map(block => {
     if (!Object.hasOwn(blocks, block.type ?? '')) fail(project, `block "${block.type}" is not one of ${Object.keys(blocks).join(', ')}`)
     return `
-    <section class="pj-group">
+    <section class="pj-group"${block.heading ? ` id="${anchor(block.heading)}"` : ''}>
       ${block.heading ? `<h2>${esc(block.heading)}</h2>\n      ` : ''}${blocks[block.type](project, block)}
     </section>`
   }).join('')
@@ -259,21 +302,32 @@ export function renderProject(projects, project, shell) {
   const style = [background && `--paper:${background}`, text && `--ink:${text}`, accent && `--brass-ink:${accent}`].filter(Boolean).join(';')
   const share = `/img/${project.slug}/share-1200x630.jpg`
   if (!existsSync(join(project.root, share))) fail(project, `${share} is missing (the picture shown when someone shares the link)`)
+  const work = {
+    '@type': 'CreativeWork',
+    '@id': `${SITE}${project.url}#work`,
+    name: project.title,
+    genre: project.kind,
+    description: description ?? project.summary,
+    url: `${SITE}${project.url}`,
+    image: `${SITE}${share}`,
+    contentLocation: { '@type': 'Place', name: project.place },
+    creator: AUTHOR,
+    isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/design/` },
+  }
   return page(shell, {
     path: project.url,
     title: metaTitle ?? `${project.title}, ${project.kind} · ArchiTECH Design`,
     description: description ?? project.summary,
     share,
     shareAlt: project.hero.alt,
+    script: ld([work, crumbs([['Home', '/'], ['Design', '/design/'], [project.title, project.url]])]),
     main: `  <main class="pj${style ? ' pj-themed' : ''}" id="main" tabindex="-1"${style ? ` style="${style}"` : ''}>
     <header class="pj-head">
       <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
       <h1>${esc(project.title)}</h1>
       <p class="pj-lead">${esc(lead ?? project.summary)}</p>
     </header>
-    <figure class="pj-hero" ${grows(project)}>
-      ${picture(project, project.hero, '100vw', true)}
-    </figure>
+    ${hero(project)}
     <dl class="pj-facts">
       ${facts.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('\n      ')}
     </dl>${groups}${note ? `
@@ -288,7 +342,7 @@ export function renderProject(projects, project, shell) {
 
 /* ---------- the frame: header and footer are those of privacy/index.html ---------- */
 
-function page(shell, { path, title, description, share, shareAlt, main, script = '' }) {
+function page(shell, { path, title, description, share, shareAlt, main, script = '', data = '' }) {
   const swap = (html, pattern, value) => {
     if (!pattern.test(html)) throw new Error(`privacy/index.html no longer matches ${pattern}`)
     return html.replace(pattern, () => value)
@@ -312,7 +366,7 @@ function page(shell, { path, title, description, share, shareAlt, main, script =
   <meta name="twitter:description" content="${d}">
   <meta name="twitter:image" content="${SITE}${share}">
   <meta name="twitter:image:alt" content="${a}">
-${script}  <link rel="icon" href="/favicon.ico"`)
+${data}${script}  <link rel="icon" href="/favicon.ico"`)
   html = swap(html, / {2}<link rel="stylesheet" href="\/fonts\.css/, `  <link rel="stylesheet" href="/projects.css?v=${VERSION}">
   <link rel="stylesheet" href="/next-project.css?v=${VERSION}">
   <link rel="stylesheet" href="/fonts.css`)

@@ -140,6 +140,24 @@ main:focus { outline: none; }
 .side > picture { position: absolute; inset: 0; z-index: -2; }
 .side-photo { position: absolute; inset: -14px; width: calc(100% + 28px); max-width: none; height: calc(100% + 28px); object-fit: cover; object-position: 0 14%; translate: calc(var(--tx, 0) * -14px) calc(var(--ty, 0) * -14px); transition: translate var(--t-scene) var(--ease), scale var(--t-scene) var(--ease); }
 .side:hover .side-photo { scale: 1.03; }
+/* Design side: exterior, then the city, then the interior, one after another. Hover or focus holds the view. */
+.side-alt { opacity: 0; animation: 21s ease-in-out infinite both; }
+.side-alt-urban { animation-name: side-view-2; }
+.side-alt-inside { animation-name: side-view-3; }
+.side-alt .side-photo { object-position: 50% 50%; }
+.side-views { display: grid; margin-top: 2px; color: var(--on-dark); }
+.side-views > span { grid-area: 1 / 1; animation: 21s ease-in-out infinite both side-view-1; }
+.side-views > span:nth-child(2) { animation-name: side-view-2; }
+.side-views > span:nth-child(3) { animation-name: side-view-3; }
+.split:hover .side.design :is(.side-alt, .side-views > span), .side.design:focus-visible :is(.side-alt, .side-views > span) { animation-play-state: paused; }
+@keyframes side-view-1 { 0%, 29% { opacity: 1; } 34%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes side-view-2 { 0%, 29% { opacity: 0; } 34%, 62% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes side-view-3 { 0%, 62% { opacity: 0; } 67%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .side-alt { display: none; }
+  .side-views > span { animation: none; }
+  .side-views > span + span { display: none; }
+}
 @media (max-width: 700px) { .side-photo { object-position: 64% 14%; } }
 .side.design::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--home-night-clear) 40%, var(--home-night-label) 78%, var(--night) 100%); }
 
