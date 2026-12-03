@@ -27,7 +27,7 @@ A draft is never published. The build stops, and names the file, if a picture is
 
 If a project contains real photographs, add `"photographs": true`, so the line at the foot of the Design page stays true, and say on its page which pictures are visualisations.
 
-`order` sets the sequence, lowest first. When the page grows long, set older projects to `card`.
+`order` sets the sequence, lowest first. When the first project is a `walk`, its main picture opens the page across the full width. The picture on the Design half of Home is set by hand in `portal.html`. When the page grows long, set older projects to `card`.
 
 For a `walk`, `x` and `y` are the share of the plan picture from the left and the top (0 to 1) on `<plan>-wide.webp`, and `facing` is the direction of view in degrees clockwise from the right. `<plan>-tall.webp` is the same picture turned 90° to the left. `ratio` is width divided by height of the wide one.
 

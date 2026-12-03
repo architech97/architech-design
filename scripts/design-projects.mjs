@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p1'
+const VERSION = 'p2'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -79,12 +79,12 @@ const THIRD = '(max-width: 800px) 45vw, 30vw'
 const grows = project => `style="view-transition-name: project-${project.slug}"`
 
 // Views of a building and the plan that shows where each was seen from. Used on the index and inside pages.
-function walk(project, { plan, stops }, link = false) {
+function walk(project, { plan, stops }, link = false, grow = link) {
   if (!plan || !stops?.length) fail(project, 'a "walk" needs "plan" and "stops"')
   const views = stops.map((stop, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, stop, '(max-width: 900px) 133vw, 74vw')}</div>`).join('\n          ')
   const dots = stops.map((stop, i) => `<button type="button" class="walk-dot" tabindex="-1" data-stop="${i}" style="--u:${stop.x};--v:${stop.y};--turn:${stop.facing ?? 0}deg"${i ? '' : ' data-on'}></button>`).join('')
   const names = stops.map((stop, i) => `<button type="button" data-stop="${i}" aria-pressed="${i === 0}">${esc(stop.label)}</button>`).join('\n          ')
-  const tag = link ? `a class="walk-stage" href="${project.url}" ${grows(project)}` : 'div class="walk-stage"'
+  const tag = link ? `a class="walk-stage" href="${project.url}"${grow ? ` ${grows(project)}` : ''}` : 'div class="walk-stage"'
   return `<div class="walk" data-walk>
         <${tag}>
           ${views}
@@ -122,7 +122,14 @@ const displays = {
     </section>`,
 
   // Stand at marked places on the plan and see the view from there.
-  walk: project => `<section class="show show-walk" id="${project.slug}">
+  // As the first project it opens with its main picture across the screen.
+  walk: (project, eager) => eager ? `<section class="show show-walk show-lead" id="${project.slug}">
+      <div class="lead">
+        <a class="dusk-stage" href="${project.url}" tabindex="-1" aria-hidden="true" ${grows(project)}>${picture(project, project.hero, '(max-aspect-ratio: 16/9) 165vh, 100vw', true)}</a>
+        ${head(project)}
+      </div>
+      ${walk(project, project.display, true, false)}
+    </section>` : `<section class="show show-walk" id="${project.slug}">
       ${head(project)}
       ${walk(project, project.display, true)}
     </section>`,
@@ -182,12 +189,13 @@ export function renderIndex(projects, shell) {
     ${shown.map((project, i) => displays[project.display.type](project, i === 0)).join('\n    ')}${more}
     <p class="work-note">${note}</p>
   </main>`
+  const lead = `/img/${projects[0].slug}/share-1200x630.jpg`
   return page(shell, {
     path: '/design/',
     title: 'Design projects by Navneet Singh, architect · ArchiTECH',
     description: `Architecture and visualisation projects by Navneet Singh, architect in New Delhi: ${projects.slice(0, 4).map(project => project.title).join(', ')}.`,
-    share: '/img/design-share-1200x630.jpg',
-    shareAlt: 'Visualisation of the Vasant Kunj residence in daylight, seen through trees.',
+    share: existsSync(join(projects[0].root, lead)) ? lead : '/img/design-share-1200x630.jpg',
+    shareAlt: projects[0].hero.alt,
     main,
     // The residence itself lived at /design/ until December 2026. Links to its sections still work.
     script: `  <script>

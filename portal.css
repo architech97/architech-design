@@ -138,8 +138,9 @@ main:focus { outline: none; }
 .split:hover .side:hover, .split:focus-within .side:focus-visible { flex-grow: 1.4; }
 .side:focus-visible { outline-offset: -6px; }
 .side > picture { position: absolute; inset: 0; z-index: -2; }
-.side-photo { position: absolute; inset: -14px; width: calc(100% + 28px); max-width: none; height: calc(100% + 28px); object-fit: cover; object-position: 50% 46%; translate: calc(var(--tx, 0) * -14px) calc(var(--ty, 0) * -14px); transition: translate var(--t-scene) var(--ease), scale var(--t-scene) var(--ease); }
+.side-photo { position: absolute; inset: -14px; width: calc(100% + 28px); max-width: none; height: calc(100% + 28px); object-fit: cover; object-position: 0 14%; translate: calc(var(--tx, 0) * -14px) calc(var(--ty, 0) * -14px); transition: translate var(--t-scene) var(--ease), scale var(--t-scene) var(--ease); }
 .side:hover .side-photo { scale: 1.03; }
+@media (max-width: 700px) { .side-photo { object-position: 64% 14%; } }
 .side.design::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--home-night-clear) 40%, var(--home-night-label) 78%, var(--night) 100%); }
 
 /* Automation side: the house's own ground floor plan as a blueprint, with a real add-in window over it. */
