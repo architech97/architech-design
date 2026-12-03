@@ -1,8 +1,11 @@
 import { copyFile, cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadProjects, nextProject, renderIndex, renderProject } from './design-projects.mjs'
 
-const [distPath, outputPath] = process.argv.slice(2)
+// --drafts also builds projects marked "draft": true, for a local preview only.
+const drafts = process.argv.includes('--drafts')
+const [distPath, outputPath] = process.argv.slice(2).filter(argument => argument !== '--drafts')
 if (!distPath || !outputPath) {
   throw new Error('Usage: node scripts/assemble-site.mjs <automation-dist> <new-output-directory>')
 }
@@ -11,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = resolve(distPath)
 const output = resolve(outputPath)
 const publicDesign = [
-  '.nojekyll', 'CNAME', '404.html', 'portal.css', 'chrome.css', 'fonts.css', 'fonts', 'mail.js', 'chrome-nav.js', 'portfolio.css', 'plain.css', 'privacy',
+  '.nojekyll', 'CNAME', '404.html', 'portal.css', 'chrome.css', 'fonts.css', 'fonts', 'mail.js', 'chrome-nav.js', 'portfolio.css', 'projects.css', 'projects.js', 'next-project.css', 'plain.css', 'privacy',
   'robots.txt', 'favicon.ico',
   'assets', 'img', 'rooms.json', 'hero.js', 'main.js', 'scene.js',
   'style.css', 'style.logo-theme-v2.css', 'style.original-logo-v3.css',
@@ -134,21 +137,8 @@ async function inlineStyles(html) {
   return next
 }
 
-// Empty slot pages stay in the repo but are not published until their cards are un-hidden
-// in index.html. Flip this flag when Navneet supplies renders.
-const publishEmptySlots = false
-
-function publishSlots(html) {
-  if (publishEmptySlots) return html.replace(/data-slot-href="/g, 'href="')
-  if (/(?<![\w-])href="\/design\/slot-0\d\//.test(html)) {
-    throw new Error('An unpublished design slot still has a crawlable href. Keep data-slot-href until publishEmptySlots is true.')
-  }
-  return html
-}
-
 async function finishPage(html) {
   let next = stripHtmlComments(html)
-  next = publishSlots(next)
   next = await inlineStyles(next)
   if (/<!--|TODO\(/.test(next)) throw new Error('A dev comment survived into published HTML.')
   return next
@@ -162,18 +152,29 @@ await mkdir(join(output, 'design'))
 await Promise.all([
   ...publicDesign.map(name => cp(join(root, name), join(output, name), { recursive: true, filter: copyPublic })),
   writeFile(join(output, 'index.html'), homeHtml),
-  writeFile(join(output, 'design', 'index.html'), await finishPage(await readFile(join(root, 'index.html'), 'utf8'))),
   cp(dist, join(output, 'automation'), {
     recursive: true,
     filter: path => path !== join(dist, '404.html') && copyPublic(path),
   }),
 ])
 
-// Further Design projects live in projects/<slug>/ and are published at /design/<slug>/.
-const isUnpublishedSlot = (filePath) => !publishEmptySlots && /(?:^|[/\\])slot-0\d(?:[/\\]|$)/.test(filePath)
-if (await stat(join(root, 'projects')).catch(() => null)) {
-  await cp(join(root, 'projects'), join(output, 'design'), { recursive: true, filter: path => copyPublic(path) && !isUnpublishedSlot(path) })
+// Design: the index, and one page for each folder in projects/.
+const projects = loadProjects(root, { drafts })
+const shell = await readFile(join(root, 'privacy', 'index.html'), 'utf8')
+await writeFile(join(output, 'design', 'index.html'), renderIndex(projects, shell))
+for (const project of projects) {
+  const folder = join(output, 'design', project.slug)
+  await cp(join(root, 'projects', project.slug), folder, { recursive: true, filter: path => copyPublic(path) && basename(path) !== 'project.json' })
+  const page = join(folder, 'index.html')
+  if (!project.custom) {
+    await writeFile(page, renderProject(projects, project, shell))
+    continue
+  }
+  const html = await readFile(page, 'utf8')
+  if (!html.includes('{{nextProject}}')) throw new Error(`projects/${project.slug}/index.html has no {{nextProject}} line, so visitors could not go on to the next project.`)
+  await writeFile(page, html.replace('{{nextProject}}', () => nextProject(projects, project)))
 }
+console.log(`Design: ${projects.map(project => project.slug).join(', ')}`)
 
 async function finishTree(directory) {
   const entries = await readdir(directory, { withFileTypes: true })
@@ -189,7 +190,7 @@ async function finishTree(directory) {
 }
 await finishTree(output)
 
-const sitemap = ['/', '/design/', '/design/notre-dame/', '/privacy/', '/automation/', '/automation/plugins/', '/automation/demos/', '/automation/coverage/', '/automation/connect/']
+const sitemap = ['/', '/design/', ...projects.map(project => project.url), '/privacy/', '/automation/', '/automation/plugins/', '/automation/demos/', '/automation/coverage/', '/automation/connect/']
 for (const group of ['plugins', 'demos']) {
   const directory = join(output, 'automation', group)
   const routes = (await readdir(directory, { withFileTypes: true })).filter(entry => entry.isDirectory())
@@ -199,9 +200,6 @@ for (const group of ['plugins', 'demos']) {
 }
 
 // The sitemap lists exactly the routes that were assembled, so it cannot drift from the build.
-if (!publishEmptySlots && sitemap.some(path => path.includes('/slot-'))) {
-  throw new Error('sitemap lists an unpublished slot')
-}
 const urls = sitemap.map(path => `  <url><loc>https://architechdesign.in${path}</loc></url>`)
 await writeFile(join(output, 'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\n'))
 console.log(`Wrote sitemap.xml with ${sitemap.length} URLs`)

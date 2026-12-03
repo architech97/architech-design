@@ -13,12 +13,6 @@
 .project-process strong { font: 300 clamp(24px, 2.4vw, 36px)/1.05 var(--serif); }
 .project-process small { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .project-process a:hover, .project-process a:focus-visible { border-top-color: var(--gold); }
-.project-list { list-style: none; border-top: 1px solid var(--line); max-width: 1500px; margin: 0 auto; }
-.project-list a { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: clamp(20px, 3.4vh, 34px) 0; border-bottom: 1px solid var(--line); }
-.project-list span { font: 400 12px var(--sans); letter-spacing: .2em; color: var(--ink-2); }
-.project-list strong { font: 300 clamp(26px, 3.6vw, 52px)/1 var(--serif); }
-.project-list small { font-size: 14px; color: var(--ink-2); letter-spacing: .04em; }
-.project-list i { font-style: normal; color: var(--gold-ink); }
 .contact-more { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; font-size: 14px; letter-spacing: .06em; }
 .contact-more a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .contact-more a:hover { opacity: 1; }
@@ -27,12 +21,9 @@
   .project-process { grid-template-columns: 1fr 1fr; }
   .project-process li + li a { padding-left: 0; border-left: 0; }
   .project-process li:nth-child(even) a { padding-left: 18px; border-left: 1px solid var(--line); }
-  .project-list a { grid-template-columns: 40px minmax(0, 1fr) auto; }
-  .project-list small { grid-column: 2; grid-row: 2; }
-}
+    }
 @media (prefers-reduced-motion: reduce) {
-  .project-process a, .project-process a::before, .project-list a, .contact-more a, .pf-motion .pf-stagger > * { transition: none; }
-  .pf-motion .pf-stagger > * { opacity: 1; transform: none; }
+  .project-process a, .project-process a::before,   .pf-motion .pf-stagger > * { opacity: 1; transform: none; }
 }
 
 /* Motion for the portfolio blocks: children rise in one after another; the process rule draws across. */
@@ -48,30 +39,10 @@
 .project-process a:hover::before, .project-process a:focus-visible::before { background: var(--gold); }
 .project-process strong { transition: transform .5s var(--ease); }
 .project-process a:hover strong { transform: translateX(8px); }
-.project-list a { transition: padding .5s var(--ease), color .4s; }
-.project-list a:hover { padding-left: 18px; color: var(--taupe); }
 .contact-more a { transition: opacity .3s ease-out; }
 .contact-more a:hover { opacity: 1; }
 
-/* Selected-work cards and the case-study anatomy (scope, process, outcome, empty slots). */
-.work-index { padding: clamp(56px, 8vh, 96px) var(--pad) clamp(20px, 4vh, 40px); max-width: calc(1500px + 2 * var(--pad)); margin: 0 auto; }
-.work-index-head { max-width: 1500px; margin: 0 auto clamp(28px, 4vh, 48px); }
-.work-grid { list-style: none; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 22px 28px; max-width: 1500px; margin: 0 auto; }
-.work-grid > :first-child { grid-row: 1 / span 2; }
-.work-card[hidden] { display: none; }
-.work-card a { display: block; height: 100%; color: inherit; }
-.work-card figure { margin: 0; display: grid; gap: 12px; height: 100%; align-content: start; }
-.work-card img, .work-card .slot-frame { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-2); }
-.work-grid > :first-child img { aspect-ratio: 4 / 5; min-height: 100%; }
-/* One visible card (empty slots hidden): drop the vacant second column so no gap remains.
-   Keep the same max-width as the heading, and use the default 3 / 2 crop rather than the tall featured 4 / 5. */
-.work-grid:not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]))) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-.work-grid:not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child { grid-row: auto; }
-.work-grid:not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child img { aspect-ratio: 3 / 2; min-height: 0; height: auto; }
-.work-card figcaption { display: grid; gap: 4px; }
-.work-card figcaption span { font: 400 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
-.work-card strong { font: 300 clamp(28px, 3vw, 48px)/1 var(--serif); }
-.work-card small { color: var(--ink-2); font-size: 14px; letter-spacing: .02em; }
+/* Case-study anatomy: scope, process, outcome. */
 .slot-frame { display: grid; place-items: center; border: 1px dashed rgba(42, 36, 32, .4); color: var(--ink-2); text-align: center; padding: 18px; font: 400 13px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .scope { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(36px, 6vh, 64px); }
 .scope div { border-top: 2px solid var(--ink); padding-top: 14px; }
@@ -87,18 +58,5 @@
 .outcome { max-width: 38em; margin-top: clamp(28px, 5vh, 48px); }
 .outcome p:last-child { font: 300 clamp(22px, 2vw, 32px)/1.35 var(--serif); }
 @media (max-width: 860px) {
-  .work-grid, .work-grid > :first-child { grid-template-columns: 1fr; grid-row: auto; }
-  .work-grid > :first-child img { aspect-ratio: 3 / 2; }
   .scope, .process-row { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .work-card img { transform: none; }
-}
-
-/* Exactly two visible projects: equal cards side by side. */
-@media (min-width: 801px) {
-  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child { grid-row: auto; }
-  .work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])):not(:has(.work-card:not([hidden]) ~ .work-card:not([hidden]) ~ .work-card:not([hidden]))) > :first-child img { aspect-ratio: 3 / 2; min-height: 0; }
-}
-.work-grid:has(.work-card:not([hidden]) ~ .work-card:not([hidden])) .work-card img { height: auto; }

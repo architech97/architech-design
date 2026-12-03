@@ -72,7 +72,7 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .division-switcher a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:16px;white-space:nowrap;font:500 12px/1 var(--sans);letter-spacing:.035em;transition:background .35s,color .35s}
 .division-switcher a:hover,.nav-links a:not(.nav-cta):hover{background:rgba(255,255,255,.22)}
 .bar.is-dark .division-switcher a:hover,.bar.is-dark .nav-links a:not(.nav-cta):hover{background:rgba(255,255,255,.12)}
-.division-switcher a[aria-current=page]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--logo-accent);text-decoration-thickness:2px;font-weight:500}
+.division-switcher a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--logo-accent);text-decoration-thickness:2px;font-weight:500}
 .division-switcher a span{font-size:11px}
 .nav-row{position:relative;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 12px 0 20px}
 .bar-logo{display:inline-flex;flex:none;align-items:center;height:44px;border-radius:22px;-webkit-tap-highlight-color:transparent}

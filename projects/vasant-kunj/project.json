@@ -1,0 +1,23 @@
+{
+  "order": 1,
+  "title": "Residence in Vasant Kunj",
+  "place": "New Delhi",
+  "kind": "Design proposal",
+  "summary": "A three-level family house round one double-height living room. Watch the drawings become the house, walk the plans and see evening arrive.",
+  "open": "See the house",
+  "hero": {
+    "image": "/img/home-hero-day",
+    "alt": "Visualisation of the Vasant Kunj residence in daylight, seen through trees"
+  },
+  "display": {
+    "type": "dusk",
+    "day": {
+      "image": "/img/home-hero-day",
+      "alt": "The residence in late-afternoon sun, seen through a tree and the garden gate"
+    },
+    "night": {
+      "image": "/img/cs-hero-dusk",
+      "alt": "The same view at blue hour, with the wall lanterns and the rooms lit"
+    }
+  }
+}

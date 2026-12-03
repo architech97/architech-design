@@ -1,0 +1,401 @@
+{
+  "order": 2,
+  "title": "Notre-Dame de Paris",
+  "place": "Paris",
+  "kind": "3D reconstruction",
+  "summary": "The cathedral as restored in 2024, rebuilt in 3D inside and out. Choose a place on the plan and look round from there.",
+  "open": "See the cathedral",
+  "hero": {
+    "image": "south-west",
+    "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine"
+  },
+  "display": {
+    "type": "walk",
+    "plan": {
+      "image": "plan",
+      "ratio": 2.4493
+    },
+    "stops": [
+      {
+        "label": "Nave",
+        "image": "nave",
+        "alt": "3D view of the nave of Notre-Dame looking east, with chairs, chandeliers and vaults",
+        "x": 0.1668,
+        "y": 0.5,
+        "facing": 0
+      },
+      {
+        "label": "South aisle",
+        "image": "south-aisle",
+        "alt": "3D view along the south aisle of Notre-Dame with round piers, ribbed vaults and chapels",
+        "x": 0.2216,
+        "y": 0.6699,
+        "facing": 0
+      },
+      {
+        "label": "Great organ",
+        "image": "great-organ",
+        "alt": "3D view of the great organ of Notre-Dame below the west rose window, seen from the nave",
+        "x": 0.4766,
+        "y": 0.5,
+        "facing": -180
+      },
+      {
+        "label": "South rose",
+        "image": "south-rose",
+        "alt": "3D view of the south rose window of Notre-Dame from inside the transept, above a gabled door wall",
+        "x": 0.5606,
+        "y": 0.3861,
+        "facing": 90
+      },
+      {
+        "label": "Choir",
+        "image": "choir",
+        "alt": "3D view of the choir of Notre-Dame with carved stalls, golden cross and stained glass",
+        "x": 0.5981,
+        "y": 0.5,
+        "facing": 0
+      },
+      {
+        "label": "Ambulatory",
+        "image": "ambulatory",
+        "alt": "3D view of the ambulatory of Notre-Dame beside the carved choir screen",
+        "x": 0.7286,
+        "y": 0.6727,
+        "facing": 2
+      },
+      {
+        "label": "Choir stalls",
+        "image": "choir-stalls",
+        "alt": "3D view from the altar of Notre-Dame between the carved oak choir stalls to the organ",
+        "x": 0.7886,
+        "y": 0.5,
+        "facing": -180
+      },
+      {
+        "label": "Apse chapels",
+        "image": "apse-chapels",
+        "alt": "3D view of the chapels round the east end of Notre-Dame with stained glass",
+        "x": 0.8726,
+        "y": 0.3402,
+        "facing": 52
+      }
+    ]
+  },
+  "page": {
+    "metaTitle": "Notre-Dame de Paris, 3D reconstruction · ArchiTECH Design",
+    "description": "A 3D reconstruction of Notre-Dame de Paris as restored in 2024, inside and out, in its real surroundings. By Navneet Singh, architect.",
+    "lead": "The cathedral as restored in 2024, rebuilt in 3D inside and out, and set in its real surroundings on the Seine.",
+    "facts": [
+      [
+        "Project",
+        "3D reconstruction of an existing building"
+      ],
+      [
+        "Location",
+        "Île de la Cité, Paris"
+      ],
+      [
+        "Status",
+        "Independent study, not a commission. Every image is a visualisation, not a photograph."
+      ],
+      [
+        "My role",
+        "3D reconstruction, visualisation and presentation"
+      ],
+      [
+        "Scale",
+        "128 m long, towers 69 m, spire 96 m"
+      ],
+      [
+        "Deliverables",
+        "One model inside and out, twenty views, eighteen close-ups"
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "pictures",
+        "heading": "The place",
+        "items": [
+          {
+            "image": "island",
+            "alt": "3D aerial view of Notre-Dame on the Île de la Cité, with the Seine, its bridges and the surrounding city",
+            "title": "An island in the Seine",
+            "text": "Notre-Dame stands at the eastern end of the Île de la Cité, between the square, a garden and the river."
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "heading": "West front",
+        "items": [
+          {
+            "image": "west-front",
+            "alt": "3D view of the west front of Notre-Dame from the square: three portals, rose window and two towers",
+            "title": "Three portals, one rose",
+            "text": "Portals, the Gallery of Kings, the rose window and the two towers: four clear layers, 69 metres high."
+          },
+          {
+            "image": "gallery-of-kings",
+            "alt": "3D view of the row of 28 king statues below the west rose window of Notre-Dame",
+            "title": "The Gallery of Kings",
+            "text": "Twenty-eight kings stand in one row across the front. Above them, the Virgin between two angels.",
+            "half": true
+          },
+          {
+            "image": "parvis-charlemagne",
+            "alt": "3D view of the square in front of Notre-Dame with the bronze Charlemagne statue and street lamps",
+            "title": "Arriving",
+            "text": "Pale lines in the paving trace the medieval street and houses that once stood here.",
+            "half": true
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "heading": "South and east",
+        "items": [
+          {
+            "image": "east-end",
+            "alt": "3D view of the east end of Notre-Dame over the trees of the garden, with flying buttresses and spire",
+            "title": "Flying buttresses",
+            "text": "Slender arches take the outward push of the high vaults and lead it over the chapels to the ground."
+          },
+          {
+            "image": "south-transept",
+            "alt": "3D view of the south side of Notre-Dame: flying buttresses, transept rose window, sacristy and garden",
+            "title": "The south rose",
+            "text": "The transept front rises between the nave and the sacristy, with a rose almost 13 metres across.",
+            "half": true
+          },
+          {
+            "image": "sacristy",
+            "alt": "3D view of the sacristy of Notre-Dame beside the choir, with gabled windows, pinnacles and a stair turret",
+            "title": "The sacristy",
+            "text": "Added between 1845 and 1850 beside the choir, with its own gables, pinnacles and stair turret.",
+            "half": true
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "heading": "North side",
+        "items": [
+          {
+            "image": "north-choir",
+            "alt": "3D view of the choir chapels, red door and north transept of Notre-Dame",
+            "title": "Stone lace",
+            "text": "Pierced gables crown every chapel window. The small red door was the canons' own entrance.",
+            "half": true
+          },
+          {
+            "image": "north-nave",
+            "alt": "3D view along the rue du Cloître-Notre-Dame beside the nave of Notre-Dame",
+            "title": "Along the street",
+            "text": "The rue du Cloître-Notre-Dame runs close beside the nave. The spire reaches 96 metres.",
+            "half": true
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "heading": "Interior",
+        "items": [
+          {
+            "image": "nave",
+            "alt": "3D view of the nave of Notre-Dame looking east, with chairs, chandeliers and vaults",
+            "title": "The nave",
+            "text": "Round piers, pointed arches and six-part vaults lead the eye to the altar."
+          },
+          {
+            "image": "great-organ",
+            "alt": "3D view of the great organ of Notre-Dame below the west rose window, seen from the nave",
+            "title": "The great organ",
+            "text": "Looking back to the west: five towers of pipes on a gallery, below the west rose.",
+            "half": true
+          },
+          {
+            "image": "south-aisle",
+            "alt": "3D view along the south aisle of Notre-Dame with round piers, ribbed vaults and chapels",
+            "title": "The south aisle",
+            "text": "Two aisles run beside the nave. A row of chapels opens along the outer one.",
+            "half": true
+          },
+          {
+            "image": "south-rose",
+            "alt": "3D view of the south rose window of Notre-Dame from inside the transept, above a gabled door wall",
+            "title": "The south rose from inside",
+            "text": "Medallions in radiating stone tracery, above a row of narrow windows and a gabled door wall."
+          },
+          {
+            "image": "crossing",
+            "alt": "3D view of the crossing of Notre-Dame between clustered piers, looking towards the choir",
+            "title": "The crossing",
+            "text": "Nave, choir and transept meet here, between four great clustered piers.",
+            "half": true
+          },
+          {
+            "image": "choir",
+            "alt": "3D view of the choir of Notre-Dame with carved stalls, golden cross and stained glass",
+            "title": "The choir",
+            "text": "Carved stalls, the golden cross and the Descent from the Cross, with two kings kneeling beside it.",
+            "half": true
+          },
+          {
+            "image": "choir-stalls",
+            "alt": "3D view from the altar of Notre-Dame between the carved oak choir stalls to the organ",
+            "title": "Between the stalls",
+            "text": "From the altar back to the west, with panelled oak on both sides and the organ far behind."
+          },
+          {
+            "image": "ambulatory",
+            "alt": "3D view of the ambulatory of Notre-Dame beside the carved choir screen",
+            "title": "The ambulatory",
+            "text": "A double aisle passes behind the stalls and turns round the altar.",
+            "half": true
+          },
+          {
+            "image": "apse-chapels",
+            "alt": "3D view of the chapels round the east end of Notre-Dame with stained glass",
+            "title": "The eastern chapels",
+            "text": "Chapels fan out round the east end, each with its own stained glass.",
+            "half": true
+          },
+          {
+            "image": "nave-from-the-organ",
+            "alt": "3D view down the whole nave of Notre-Dame from the organ gallery, with vaults and chandeliers",
+            "title": "The whole length",
+            "text": "From the organ gallery the view runs 100 metres down the nave to the choir windows."
+          }
+        ]
+      },
+      {
+        "type": "grid",
+        "heading": "Eighteen close-ups",
+        "items": [
+          {
+            "image": "detail-portal-voussoirs",
+            "title": "Last Judgment portal",
+            "alt": "Close-up of the carved figures round the central west portal"
+          },
+          {
+            "image": "detail-west-rose",
+            "title": "West rose",
+            "alt": "Close-up of the west rose window with the Virgin between two angels"
+          },
+          {
+            "image": "detail-gallery-of-kings",
+            "title": "Gallery of Kings",
+            "alt": "Close-up of statues in the Gallery of Kings"
+          },
+          {
+            "image": "detail-chimera-gallery",
+            "title": "Grand Gallery",
+            "alt": "Close-up of a stone chimera on the balustrade of the towers"
+          },
+          {
+            "image": "detail-flying-buttresses",
+            "title": "Flying buttresses",
+            "alt": "Close-up of the flying buttresses along the nave"
+          },
+          {
+            "image": "detail-tower-gablets",
+            "title": "Tower top",
+            "alt": "Close-up of the top of a tower with gargoyles and carved gablets"
+          },
+          {
+            "image": "detail-sexpartite-vaults",
+            "title": "Six-part vaults",
+            "alt": "View straight up into the six-part vaults of the nave"
+          },
+          {
+            "image": "detail-voeu-de-louis-xiii",
+            "title": "Vow of Louis XIII",
+            "alt": "Marble Descent from the Cross with golden cross and bronze altar"
+          },
+          {
+            "image": "detail-crocket-capital",
+            "title": "Nave capital",
+            "alt": "Close-up of a carved leaf capital in the nave"
+          },
+          {
+            "image": "detail-pulpit",
+            "title": "Pulpit",
+            "alt": "Carved oak pulpit with a tall openwork canopy"
+          },
+          {
+            "image": "detail-chandelier",
+            "title": "Crown chandelier",
+            "alt": "Close-up of a pierced bronze ring chandelier with candles"
+          },
+          {
+            "image": "detail-great-organ",
+            "title": "Great organ",
+            "alt": "Close-up of the organ case with five towers of pipes"
+          },
+          {
+            "image": "detail-choir-stalls",
+            "title": "Choir stalls",
+            "alt": "Close-up of the panelled oak stalls under a gilded cresting"
+          },
+          {
+            "image": "detail-kneeling-king",
+            "title": "Kneeling king",
+            "alt": "White marble statue of Louis XIII offering his crown"
+          },
+          {
+            "image": "detail-choir-screen",
+            "title": "Choir screen",
+            "alt": "Close-up of painted reliefs under crocketed gables on the choir screen"
+          },
+          {
+            "image": "detail-south-rose",
+            "title": "South rose",
+            "alt": "Close-up of the stained glass and stone tracery of the south rose"
+          },
+          {
+            "image": "detail-transept-door",
+            "title": "Transept door",
+            "alt": "Oak porch under three gables on the inner wall of the south transept"
+          },
+          {
+            "image": "detail-font",
+            "title": "Font",
+            "alt": "Octagonal font with a domed cover in a chapel"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "From model to image",
+        "items": [
+          {
+            "image": "stage-model",
+            "title": "Model",
+            "text": "The whole model in one plain material.",
+            "alt": "The cathedral and the island as a plain clay-coloured 3D model"
+          },
+          {
+            "image": "stage-render",
+            "title": "Render",
+            "text": "Materials, daylight and the mapped city.",
+            "alt": "Plain render of the cathedral from the south-west"
+          },
+          {
+            "image": "south-west",
+            "title": "Finished image",
+            "text": "Light and surfaces enhanced with AI, then checked against the render.",
+            "alt": "Finished image of the cathedral from the south-west"
+          }
+        ]
+      }
+    ],
+    "note": {
+      "heading": "What is exact, and what is not",
+      "paragraphs": [
+        "The cathedral is an interpretation from photographs and published dimensions, not a survey. Streets, buildings, river and trees stand where they are on the map, and most buildings have their measured height. Their facades are typical of their age, not portraits, and the tree shapes are invented. Inside, furniture and sculpture follow photographs in outline and character, and the stained glass designs are new, not copies.",
+        "AI-assisted 3D visualisation: modelled in 3D, light and surfaces enhanced with AI. Not a photograph, not a survey. Map data © OpenStreetMap contributors, IGN BD TOPO."
+      ]
+    }
+  }
+}
