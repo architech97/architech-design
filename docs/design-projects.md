@@ -74,7 +74,7 @@ On a long page, `"nav": "Architecture"` makes a block a chapter: its name appear
 
 ## A 3D page inside a project
 
-Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"enter": {"path": "walk/", "label": "Walk through it in 3D"}`. The link then appears on Home, on the Design page and at the top of the project page, and the page joins the sitemap. The links show on computers only: phones, tablets and narrow windows do not see them, and the walk itself shows those visitors a short message instead of loading the model. The Notre-Dame walk is built from the model outside this repository; its files here are the finished result.
+Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"enter": {"path": "walk/", "label": "Walk through it in 3D"}`. The link then appears on Home, on the Design page and at the top of the project page, and the page joins the sitemap. The links show on every screen, so the page must work with a mouse and with fingers. The Notre-Dame walk turns on its side on a phone and has a stick and buttons there. The Notre-Dame walk is built from the model outside this repository; its files here are the finished result.
 
 ## A fully hand-made page
 

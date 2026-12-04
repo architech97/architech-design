@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p6'
+const VERSION = 'p7'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -117,7 +117,7 @@ function walk(project, { plan, stops, upright = false, frame }, link = false, gr
 /* ---------- the index: how each project is shown ---------- */
 
 const heading = project => `<h2><a href="${project.url}">${esc(project.title)}</a></h2>`
-// A project can hold a place to walk through in 3D. The link to it stands beside the link to the project, on computers only (projects.css, portal.css).
+// A project can hold a place to walk through in 3D. The link to it stands beside the link to the project.
 const enter = (project, name) => project.enter ? `<a class="${name}" href="${project.enter.url}">${esc(project.enter.label)}</a>` : ''
 const words = project => `<p class="show-kind">${esc(project.kind)}, ${esc(project.place)}</p>
           <p>${esc(project.summary)}</p>
@@ -406,7 +406,7 @@ export function renderProject(projects, project, shell) {
     if (!Object.hasOwn(blocks, block.type ?? '')) fail(project, `block "${block.type}" is not one of ${Object.keys(blocks).join(', ')}`)
     const id = named[i] ? ` id="${named[i]}"` : ''
     return `
-    <section class="pj-group${block.type === 'enter' ? ' pj-desk' : ''}${block.sub ? ' pj-sub' : ''}"${id}>
+    <section class="pj-group${block.sub ? ' pj-sub' : ''}"${id}>
       ${block.heading ? `<${block.sub ? 'h3' : 'h2'}>${esc(block.heading)}</${block.sub ? 'h3' : 'h2'}>\n      ` : ''}${block.intro ? `<p class="pj-intro">${esc(block.intro)}</p>\n      ` : ''}${blocks[block.type](project, block)}
     </section>`
   }).join('')
