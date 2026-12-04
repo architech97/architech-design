@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Walk through Notre-Dame de Paris | ArchiTECH</title>
+  <meta name="description" content="Walk through a 3D model of Notre-Dame de Paris and the streets round it: the square, the façades, the nave, the choir and 18 carved details.">
+  <meta name="theme-color" content="#171311">
+  <link rel="canonical" href="https://architechdesign.in/design/notre-dame/walk/">
+  <meta property="og:title" content="Walk through Notre-Dame de Paris">
+  <meta property="og:description" content="The square, the streets, the façades and the interior, in your browser.">
+  <meta property="og:image" content="https://architechdesign.in/design/notre-dame/walk/share.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="walk.css?v=446d1262">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="3D view of Notre-Dame. Drag to look around, use the arrow keys or W, A, S, D to walk."></canvas>
+
+  <main id="intro">
+    <img src="poster.webp?v=446d1262" alt="" width="1920" height="1080" fetchpriority="high">
+    <div>
+      <h1>Walk through Notre-Dame</h1>
+      <p>The square, the streets, the façades and the whole interior, built in 3D and lit like a December afternoon. Go where you like, and look for the 18 details.</p>
+      <button id="start" disabled>Loading the model</button>
+      <span class="track" aria-hidden="true"><i id="bar"></i></span>
+      <dl class="keys">
+        <div><dt>Walk</dt><dd>W A S D or the arrow keys</dd></div><div><dt>Run</dt><dd>Hold Shift</dd></div><div><dt>Look</dt><dd>Drag</dd></div><div><dt>Doors</dt><dd>E</dd></div>
+      </dl>
+      <dl class="keys for-touch">
+        <div><dt>Walk</dt><dd>Drag on the left side</dd></div><div><dt>Look</dt><dd>Drag on the right side</dd></div>
+      </dl>
+      <a href="/design/notre-dame/">Back to the project</a>
+      <small>A 3D reconstruction, not a photograph. Map data © OpenStreetMap contributors, IGN BD TOPO.</small>
+    </div>
+  </main>
+
+  <header class="hud">
+    <a href="/design/notre-dame/" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Notre-Dame</a>
+    <button id="open-places" aria-haspopup="dialog">Places and details</button>
+  </header>
+  <canvas id="map" class="hud" width="360" height="360" role="img" aria-label="Map of where you are, with north at the top"></canvas>
+  <div class="hud modes" role="group" aria-label="How to look around">
+    <button data-mode="walk" aria-pressed="true">Walk</button><button data-mode="eyes" aria-pressed="false">Street view</button><button data-mode="fly" aria-pressed="false">From above</button>
+  </div>
+  <button id="offer" class="hud" hidden><kbd>E</kbd><span></span></button>
+  <p id="help" class="hud"><span class="for-keys">W A S D to walk, Shift to run, drag to look</span><span class="for-touch">Drag on the left to walk, on the right to look</span></p>
+  <p id="toast" role="status" hidden></p>
+  <div id="knob" hidden><i></i></div>
+
+  <aside id="card" class="hud" hidden>
+    <img alt="" width="1000" height="1000">
+    <div><h2></h2><p></p><button id="card-close">Keep walking</button></div>
+  </aside>
+
+  <div id="places" role="dialog" aria-modal="true" aria-label="Places and details" hidden>
+    <button id="close-places">Close</button>
+    <div id="list"></div>
+  </div>
+  <div id="fade" aria-hidden="true"></div>
+
+  <noscript><p>The walk needs JavaScript. The <a href="/design/notre-dame/">project page</a> shows the same model in pictures.</p></noscript>
+  <script>window.WALK_VERSION = '446d1262'</script>
+  <script type="module" src="walk.js?v=446d1262"></script>
+</body>
+</html>

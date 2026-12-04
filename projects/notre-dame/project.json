@@ -5,6 +5,10 @@
   "kind": "3D reconstruction",
   "summary": "The cathedral as restored in 2024, rebuilt in 3D inside and out. Choose a place on the plan and look round from there.",
   "open": "See the cathedral",
+  "enter": {
+    "path": "walk/",
+    "label": "Walk through it in 3D"
+  },
   "hero": {
     "image": "south-west",
     "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine"
@@ -117,6 +121,13 @@
       ]
     ],
     "blocks": [
+      {
+        "type": "enter",
+        "heading": "Walk through it",
+        "image": "walk-still",
+        "alt": "A visitor in a dark coat stands on the square in front of Notre-Dame in the interactive 3D model",
+        "text": "Cross the square, follow the streets round the cathedral, go in by the west door and look for the eighteen details. It runs in your browser and loads about 38 MB, so use Wi-Fi."
+      },
       {
         "type": "pictures",
         "heading": "The place",

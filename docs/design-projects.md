@@ -43,8 +43,13 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 | `compare` | `before` and `after` with a slider, each with a `label`. Same camera |
 | `walk` | The plan walk, inside the page |
 | `text` | `paragraphs` |
+| `enter` | One picture and `text` that lead to the project's 3D page (below) |
 
 `theme` gives the page its own colours: `{"background": "#1d2422", "text": "#eef0ea", "accent": "#c9a36a"}`. Check that the text is easy to read.
+
+## A 3D page inside a project
+
+Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"enter": {"path": "walk/", "label": "Walk through it in 3D"}`. The link then appears on Home, on the Design page and at the top of the project page, and the page joins the sitemap. The Notre-Dame walk is built from the model outside this repository; its files here are the finished result.
 
 ## A fully hand-made page
 

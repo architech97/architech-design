@@ -22,6 +22,13 @@
 .show .show-kind { margin-bottom: 4px; color: var(--brass-ink); font-weight: 500; }
 .show-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: var(--ink); color: var(--paper); font: 500 1rem/1 var(--sans); text-decoration: none; transition: background .24s; }
 .show-open:hover { background: var(--taupe); }
+.show-enter { display: inline-flex; align-items: center; min-height: 44px; margin-left: 20px; color: inherit; font: 500 1rem/1 var(--sans); text-underline-offset: 5px; }
+.pj-head .show-open { margin: 10px 0 .5em; }
+.pj-enter { position: relative; display: block; overflow: hidden; }
+.pj-enter img { width: 100%; height: auto; transition: scale .7s cubic-bezier(.2, .7, .2, 1); }
+.pj-enter:hover img { scale: 1.02; }
+.pj-enter span { position: absolute; left: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 2.4vw, 36px); display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #f3eee6; color: #2a2420; font: 500 1.15rem/1 var(--sans); }
+.pj-enter-text { margin: 16px 0 0; max-width: 60ch; }
 .show-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 80px); align-items: end; }
 
 /* dusk: full width, the words stand on the evening lawn */
@@ -146,4 +153,4 @@
   .pj .pj-hero img { aspect-ratio: 4 / 3; }
   .pj-full figcaption p { margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .walk-view, .walk-dot::before, .show-open { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pj-enter img, .walk-view, .walk-dot::before, .show-open { transition: none; } }

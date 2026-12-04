@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p2'
+const VERSION = 'p3'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -29,6 +29,11 @@ export function loadProjects(root, { drafts = false } = {}) {
     if (!project.custom && !project.page) fail(project, 'it needs a "page" section or its own index.html')
     for (const [name, value] of Object.entries(project.theme ?? {})) {
       if (!['background', 'text', 'accent'].includes(name) || !/^#[0-9a-f]{6}$/i.test(value)) fail(project, 'theme takes background, text and accent, each a colour such as "#f3eee6"')
+    }
+    if (project.enter) {
+      if (!project.enter.label || !project.enter.path) fail(project, '"enter" needs "path" (a folder inside the project) and "label"')
+      if (!existsSync(join(base, slug, project.enter.path, 'index.html'))) fail(project, `"enter" points to ${project.enter.path}, which has no index.html`)
+      project.enter.url = project.url + project.enter.path
     }
     projects.push(project)
   }
@@ -103,9 +108,11 @@ function walk(project, { plan, stops }, link = false, grow = link) {
 /* ---------- the index: how each project is shown ---------- */
 
 const heading = project => `<h2><a href="${project.url}">${esc(project.title)}</a></h2>`
+// A project can hold a place to walk through in 3D. The link to it stands beside the link to the project.
+const enter = (project, name) => project.enter ? `<a class="${name}" href="${project.enter.url}">${esc(project.enter.label)}</a>` : ''
 const words = project => `<p class="show-kind">${esc(project.kind)}, ${esc(project.place)}</p>
           <p>${esc(project.summary)}</p>
-          <p><a class="show-open" href="${project.url}">${esc(project.open ?? 'Open the project')}</a></p>`
+          <p><a class="show-open" href="${project.url}">${esc(project.open ?? 'Open the project')}</a>${enter(project, 'show-enter')}</p>`
 const head = project => `<div class="show-head">
         <div>${heading(project)}</div>
         <div>${words(project)}</div>
@@ -215,7 +222,7 @@ export function renderHome(projects) {
           <div class="shown-picture" ${grows(project)}>${picture(project, project.home ?? project.hero, '(max-width: 860px) 92vw, 60vw')}</div>
           <h3>${esc(project.title)}</h3>
           <p>${esc(project.kind)}, ${esc(project.place)}</p>
-        </a></li>`).join('\n        ')}
+        </a>${enter(project, 'shown-enter')}</li>`).join('\n        ')}
       </ul>`
 }
 
@@ -225,6 +232,9 @@ const caption = item => item.title || item.text
   ? `<figcaption>${item.title ? `<h3>${esc(item.title)}</h3>` : ''}${item.text ? `<p>${esc(item.text)}</p>` : ''}</figcaption>` : ''
 
 const blocks = {
+  // The way into the project's own 3D page.
+  enter: (project, block) => `<a class="pj-enter" href="${project.enter.url}">${picture(project, block, FULL)}<span>${esc(project.enter.label)}</span></a>
+      <p class="pj-enter-text">${esc(block.text)}</p>`,
   // Pictures in reading order. "half": true puts two side by side.
   pictures: (project, block) => block.items.map(item => `<figure class="${item.half ? 'pj-half' : 'pj-full'}">
         ${picture(project, item, item.half ? HALF : FULL)}
@@ -281,7 +291,7 @@ export function renderProject(projects, project, shell) {
     <header class="pj-head">
       <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
       <h1>${esc(project.title)}</h1>
-      <p class="pj-lead">${esc(lead ?? project.summary)}</p>
+      <div><p class="pj-lead">${esc(lead ?? project.summary)}</p>${enter(project, 'show-open')}</div>
     </header>
     <figure class="pj-hero" ${grows(project)}>
       ${picture(project, project.hero, '100vw', true)}
