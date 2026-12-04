@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p4'
+const VERSION = 'p7'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -283,7 +283,53 @@ const blocks = {
     return block.beside ? `<figure class="pj-half">${turn}${caption(block)}</figure>
       <figure class="pj-half">${picture(project, block.beside, HALF)}${caption(block.beside)}</figure>` : turn
   },
+  // A building that grows while the visitor scrolls: "frames" pictures, /img/<slug>/<image>-<nn>-<width>.webp in two widths, on a dark full-width stage.
+  // "stages" are the dates: "from" is the share of the scroll at which each begins. "tops" holds one [metres, x, y] per frame, the highest point and where it is in the picture.
+  rise: (project, block) => {
+    const at = (i, width) => `/img/${project.slug}/${block.image}-${String(i).padStart(2, '0')}-${width}.webp`
+    const [small, large] = block.widths
+    for (let i = 0; i < block.frames; i++) for (const width of block.widths) if (!existsSync(join(project.root, at(i, width)))) fail(project, `${at(i, width)} is missing`)
+    if (block.tops.length !== block.frames) fail(project, '"tops" needs one entry for each frame')
+    const last = at(block.frames - 1, large)
+    const [w, h] = webpSize(join(project.root, last))
+    return `<div class="rise" data-rise="/img/${project.slug}/${block.image}-" data-frames="${block.frames}" data-widths="${small},${large}" data-tops="${esc(JSON.stringify(block.tops))}" style="--wide:${w};--tall:${h}">
+        <div class="rise-stage">
+          <div class="rise-figure"><div class="rise-frame">
+            <img src="${last}" srcset="${at(block.frames - 1, small)} ${small}w, ${last} ${large}w" sizes="(max-width: 860px) 92vw, 50vw" width="${w}" height="${h}" alt="${esc(block.alt)}" loading="lazy" decoding="async">
+            <p class="rise-top" aria-hidden="true" hidden><b></b></p>
+          </div></div>
+          <div class="rise-copy">
+            <h2>${esc(block.title)}</h2>
+            <ol class="rise-words">
+              ${block.stages.map(stage => `<li data-from="${stage.from}"><strong>${esc(stage.year)}</strong><h3>${esc(stage.title)}</h3><p>${esc(stage.text)}</p></li>`).join('\n              ')}
+            </ol>
+          </div>
+          <div class="rise-years" role="group" aria-label="Go to a year" hidden>
+            ${block.stages.map((stage, i) => `<button type="button" data-stage="${i}">${esc(stage.short ?? stage.year)}</button>`).join('\n            ')}
+          </div>
+        </div>
+      </div>`
+  },
   text: (project, block) => `<div class="pj-text">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</div>`,
+}
+
+// The opening when "hero" has "light": the title stands on the picture, and the light in it moves from "morning" to "evening".
+// All three pictures are the same view. The range input is the hour.
+function lightOpening(project, lead) {
+  const { morning, evening } = project.hero.light
+  return `<header class="pj-light" data-light style="--hour:0">
+      <figure class="pj-light-view" ${grows(project)}>
+        ${picture(project, project.hero, '(max-width: 800px) 160vw, 100vw', true)}
+        <div class="pj-morning" aria-hidden="true">${picture(project, { ...morning, alt: ' ' }, '(max-width: 800px) 160vw, 100vw').replace('alt=" "', 'alt=""')}</div>
+        <div class="pj-evening" aria-hidden="true">${picture(project, { ...evening, alt: ' ' }, '(max-width: 800px) 160vw, 100vw').replace('alt=" "', 'alt=""')}</div>
+      </figure>
+      <div class="pj-light-copy">
+        <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
+        <h1>${esc(project.title)}</h1>
+        <p class="pj-lead">${esc(lead ?? project.summary)}</p>
+      </div>
+      <label class="pj-hour" hidden><span>${esc(morning.label)}</span><input type="range" min="-100" max="100" value="0" step="1" aria-label="Time of day, from morning to evening"><span>${esc(evening.label)}</span></label>
+    </header>`
 }
 
 export function nextProject(projects, project) {
@@ -306,7 +352,7 @@ export function renderProject(projects, project, shell) {
     if (!Object.hasOwn(blocks, block.type ?? '')) fail(project, `block "${block.type}" is not one of ${Object.keys(blocks).join(', ')}`)
     const id = block.nav ? ` id="${anchor(block.nav)}"` : ''
     return `
-    <section class="pj-group${block.type === 'enter' ? ' pj-desk' : ''}${block.sub ? ' pj-sub' : ''}"${id}>
+    <section class="pj-group${block.type === 'enter' ? ' pj-desk' : ''}${block.sub ? ' pj-sub' : ''}${block.type === 'rise' ? ' pj-bleed' : ''}"${id}>
       ${block.heading ? `<${block.sub ? 'h3' : 'h2'}>${esc(block.heading)}</${block.sub ? 'h3' : 'h2'}>\n      ` : ''}${block.intro ? `<p class="pj-intro">${esc(block.intro)}</p>\n      ` : ''}${blocks[block.type](project, block)}
     </section>`
   }).join('')
@@ -327,14 +373,14 @@ export function renderProject(projects, project, shell) {
     share,
     shareAlt: project.hero.alt,
     main: `  <main class="pj${style ? ' pj-themed' : ''}" id="main" tabindex="-1"${style ? ` style="${style}"` : ''}>
-    <header class="pj-head">
+    ${project.hero.light ? lightOpening(project, lead) : `<header class="pj-head">
       <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
       <h1>${esc(project.title)}</h1>
       <div><p class="pj-lead">${esc(lead ?? project.summary)}</p>${enter(project, 'show-open')}</div>
     </header>
     <figure class="pj-hero" ${grows(project)}>
       ${picture(project, project.hero, '100vw', true)}
-    </figure>
+    </figure>`}
     <dl class="pj-facts">
       ${facts.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('\n      ')}
     </dl>${contents}${groups}${note ? `

@@ -43,6 +43,7 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 | `compare` | `before` and `after` with a slider, each with a `label`. Same camera |
 | `walk` | The plan walk, inside the page. `"upright": true` for 4:5 views beside a larger plan, `"frame": [3, 2]` for another picture format |
 | `switch` | One picture at a time, chosen by name: drawings, or the stages of one view. `sets`, each with `ratio`, `items` (`image`, `label`, `alt`) and, if wanted, `title`, `text`, `"half": true`, `"drawing": true` (drawings on white paper take the page colour) |
+| `rise` | A building that grows while the visitor scrolls: `image` and `frames`, pictures `<image>-00-<width>.webp` and on in the two `widths`, drawn on `#14110f`. `stages` are the dates (`from` is the share of the scroll), `tops` gives the highest point of each frame as metres, x and y (0 to 1). Full width, dark |
 | `turn` | A model to turn by dragging: `image` and `frames`, pictures `<image>-00.webp` and on, one full turn. `beside` puts a picture next to it |
 | `text` | `paragraphs` |
 | `enter` | One picture and `text` that lead to the project's 3D page (below) |
