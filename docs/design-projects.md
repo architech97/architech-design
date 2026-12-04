@@ -27,9 +27,27 @@ A draft is never published. The build stops, and names the file, if a picture is
 
 If a project contains real photographs, add `"photographs": true`, so the line at the foot of the Design page stays true, and say on its page which pictures are visualisations.
 
-`order` sets the sequence, lowest first. When the first project is a `walk`, its main picture opens the page across the full width. The picture on the Design half of Home is set by hand in `portal.html`. When the page grows long, set older projects to `card`.
+`order` sets the sequence, lowest first. When the first project is a `walk`, its main picture opens the page across the full width. Home shows the first six projects; `"home"` in `project.json` names another picture than the main one for it. When the page grows long, set older projects to `card`.
 
 For a `walk`, `x` and `y` are the share of the plan picture from the left and the top (0 to 1) on `<plan>-wide.webp`, and `facing` is the direction of view in degrees clockwise from the right. `<plan>-tall.webp` is the same picture turned 90° to the left. `ratio` is width divided by height of the wide one.
+
+## The opening picture of a project page
+
+`hero` is the main picture. To open the page with three views, for example the building in its city, outside and inside, give `hero` a `label` and add `views` with exactly two more pictures, each with `image`, `alt` and `label`. `to` is optional: the chapter name (`nav`) or heading of a section on the page, which the picture then links to.
+
+```json
+"hero": {
+  "image": "south-west", "alt": "…", "label": "Exterior",
+  "views": [
+    { "image": "island", "alt": "…", "label": "Urban context", "to": "City" },
+    { "image": "nave", "alt": "…", "label": "Interior", "to": "Interior" }
+  ]
+}
+```
+
+The main picture stays large on the left; the two others stand on the right, or below on phones. The main picture alone is still used on the Design page, the next-project link and the share image.
+
+Every chapter gets an id from its `nav` name, and every other section from its heading, so `/design/notre-dame/#interior` opens at the chapter "Interior".
 
 ## What a project page can contain
 

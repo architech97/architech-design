@@ -11,7 +11,22 @@
   },
   "hero": {
     "image": "south-west",
-    "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine"
+    "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine",
+    "label": "Exterior",
+    "views": [
+      {
+        "image": "island",
+        "alt": "3D aerial view of Notre-Dame on the Île de la Cité, with the Seine, its bridges and the surrounding city",
+        "label": "Urban context",
+        "to": "City"
+      },
+      {
+        "image": "nave",
+        "alt": "3D view of the nave of Notre-Dame looking east, with chairs, chandeliers and vaults",
+        "label": "Interior",
+        "to": "Interior"
+      }
+    ]
   },
   "home": {
     "image": "nave",
