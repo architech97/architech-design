@@ -235,7 +235,6 @@ h2 { font: 500 clamp(2.5rem, 5.4vw, 5.2rem)/.98 var(--serif); letter-spacing: -.
 .nw { white-space: nowrap; }
 body > .ax-footer { padding-top: var(--s-5); }
 
-/* The footer's mail line. */
 
 @media (max-width: 1100px) {
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
