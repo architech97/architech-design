@@ -1,5 +1,5 @@
 {
-  "order": 3,
+  "order": 2,
   "title": "Sagrada Família",
   "place": "Barcelona",
   "kind": "3D reconstruction",
@@ -7,7 +7,17 @@
   "open": "See the basilica",
   "hero": {
     "image": "vaults",
-    "alt": "View up from the nave into branching columns and star-shaped vaults, with the golden apse beyond"
+    "alt": "View up from the nave into branching columns and star-shaped vaults, with the golden apse beyond",
+    "light": {
+      "morning": {
+        "image": "vaults-morning",
+        "label": "Morning"
+      },
+      "evening": {
+        "image": "vaults-evening",
+        "label": "Evening"
+      }
+    }
   },
   "home": {
     "image": "nave",
@@ -61,6 +71,436 @@
       ]
     ],
     "blocks": [
+      {
+        "type": "rise",
+        "nav": "Building years",
+        "title": "Since 1882",
+        "image": "rise",
+        "frames": 72,
+        "widths": [
+          600,
+          960
+        ],
+        "tops": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0.69,
+            0.853
+          ],
+          [
+            12,
+            0.686,
+            0.826
+          ],
+          [
+            20,
+            0.681,
+            0.795
+          ],
+          [
+            26,
+            0.675,
+            0.769
+          ],
+          [
+            29,
+            0.667,
+            0.76
+          ],
+          [
+            29,
+            0.659,
+            0.763
+          ],
+          [
+            29,
+            0.65,
+            0.766
+          ],
+          [
+            29,
+            0.64,
+            0.768
+          ],
+          [
+            29,
+            0.629,
+            0.771
+          ],
+          [
+            45,
+            0.387,
+            0.682
+          ],
+          [
+            66,
+            0.378,
+            0.587
+          ],
+          [
+            84,
+            0.369,
+            0.503
+          ],
+          [
+            96,
+            0.361,
+            0.445
+          ],
+          [
+            98,
+            0.355,
+            0.434
+          ],
+          [
+            98,
+            0.349,
+            0.432
+          ],
+          [
+            98,
+            0.344,
+            0.43
+          ],
+          [
+            98,
+            0.339,
+            0.427
+          ],
+          [
+            98,
+            0.336,
+            0.425
+          ],
+          [
+            104,
+            0.351,
+            0.401
+          ],
+          [
+            107,
+            0.347,
+            0.386
+          ],
+          [
+            107,
+            0.343,
+            0.384
+          ],
+          [
+            107,
+            0.34,
+            0.381
+          ],
+          [
+            107,
+            0.338,
+            0.379
+          ],
+          [
+            107,
+            0.337,
+            0.377
+          ],
+          [
+            107,
+            0.337,
+            0.375
+          ],
+          [
+            107,
+            0.338,
+            0.372
+          ],
+          [
+            107,
+            0.339,
+            0.37
+          ],
+          [
+            112,
+            0.664,
+            0.354
+          ],
+          [
+            112,
+            0.662,
+            0.357
+          ],
+          [
+            112,
+            0.66,
+            0.359
+          ],
+          [
+            112,
+            0.657,
+            0.361
+          ],
+          [
+            112,
+            0.652,
+            0.363
+          ],
+          [
+            112,
+            0.647,
+            0.365
+          ],
+          [
+            112,
+            0.641,
+            0.367
+          ],
+          [
+            112,
+            0.634,
+            0.369
+          ],
+          [
+            112,
+            0.625,
+            0.371
+          ],
+          [
+            112,
+            0.617,
+            0.373
+          ],
+          [
+            112,
+            0.607,
+            0.374
+          ],
+          [
+            112,
+            0.597,
+            0.376
+          ],
+          [
+            112,
+            0.586,
+            0.377
+          ],
+          [
+            112,
+            0.574,
+            0.378
+          ],
+          [
+            112,
+            0.563,
+            0.378
+          ],
+          [
+            112,
+            0.551,
+            0.379
+          ],
+          [
+            127,
+            0.353,
+            0.284
+          ],
+          [
+            138,
+            0.351,
+            0.237
+          ],
+          [
+            138,
+            0.351,
+            0.235
+          ],
+          [
+            138,
+            0.352,
+            0.234
+          ],
+          [
+            138,
+            0.353,
+            0.232
+          ],
+          [
+            138,
+            0.355,
+            0.231
+          ],
+          [
+            138,
+            0.358,
+            0.23
+          ],
+          [
+            138,
+            0.469,
+            0.227
+          ],
+          [
+            147,
+            0.469,
+            0.186
+          ],
+          [
+            155,
+            0.47,
+            0.148
+          ],
+          [
+            162,
+            0.47,
+            0.116
+          ],
+          [
+            167,
+            0.47,
+            0.09
+          ],
+          [
+            171,
+            0.469,
+            0.071
+          ],
+          [
+            172.5,
+            0.468,
+            0.066
+          ],
+          [
+            172.5,
+            0.466,
+            0.066
+          ],
+          [
+            172.5,
+            0.465,
+            0.066
+          ],
+          [
+            172.5,
+            0.464,
+            0.066
+          ],
+          [
+            172.5,
+            0.464,
+            0.066
+          ],
+          [
+            172.5,
+            0.464,
+            0.066
+          ],
+          [
+            172.5,
+            0.464,
+            0.066
+          ],
+          [
+            172.5,
+            0.465,
+            0.066
+          ],
+          [
+            172.5,
+            0.467,
+            0.066
+          ],
+          [
+            172.5,
+            0.469,
+            0.066
+          ],
+          [
+            172.5,
+            0.472,
+            0.066
+          ]
+        ],
+        "alt": "The finished basilica as a 3D model on a dark ground, with the planned Glory front and all eighteen towers",
+        "stages": [
+          {
+            "from": 0,
+            "year": "1882",
+            "title": "The first stone",
+            "text": "It begins as a plain neo-Gothic church. Gaudí takes over a year later and draws something else."
+          },
+          {
+            "from": 0.05,
+            "year": "1894",
+            "title": "The apse wall",
+            "text": "The outer wall of the apse stands over the crypt."
+          },
+          {
+            "from": 0.145,
+            "year": "1925",
+            "title": "One tower",
+            "text": "Saint Barnabas, on the Nativity front, is the only bell tower Gaudí sees finished. He dies in June 1926."
+          },
+          {
+            "from": 0.34,
+            "year": "1976",
+            "title": "Two fronts, no church",
+            "text": "The four bell towers of the Passion front are complete. Between the two fronts there is still open sky."
+          },
+          {
+            "from": 0.46,
+            "year": "2010",
+            "title": "A roof at last",
+            "text": "Nave, crossing and apse are closed. On 7 November the basilica is consecrated."
+          },
+          {
+            "from": 0.605,
+            "year": "2021",
+            "title": "The tower of Mary",
+            "text": "138 m, with a star that has shone at night since 8 December."
+          },
+          {
+            "from": 0.7,
+            "year": "2023",
+            "title": "Four evangelists",
+            "text": "Luke and Mark are ready in 2022, Matthew and John a year later. Each tower reaches 135 m."
+          },
+          {
+            "from": 0.78,
+            "year": "2026",
+            "title": "The tower of Jesus Christ",
+            "text": "On 20 February the cross is complete. At 172.5 m it is the highest point of the basilica."
+          },
+          {
+            "from": 0.88,
+            "year": "Next",
+            "title": "The Glory front",
+            "text": "The main entrance, its four bell towers and the corner chapels are still to be built. Here they stand as designed."
+          }
+        ]
+      },
       {
         "type": "pictures",
         "nav": "City and landscape",
@@ -418,34 +858,10 @@
         }
       },
       {
-        "type": "steps",
+        "type": "switch",
         "nav": "Model to image",
         "heading": "From model to finished image",
-        "items": [
-          {
-            "image": "stage-model",
-            "title": "Model",
-            "text": "Basilica, trees and houses in one plain material.",
-            "alt": "The basilica and the trees by the pond as a plain clay-coloured 3D model"
-          },
-          {
-            "image": "stage-render",
-            "title": "Render",
-            "text": "Stone, water and daylight, with wear on every surface.",
-            "alt": "Plain render of the basilica across the pond"
-          },
-          {
-            "image": "stage-final",
-            "title": "Finished image",
-            "text": "Light, trees, people and surfaces finished with AI, then aligned with the render.",
-            "alt": "Finished image of the basilica across the pond"
-          }
-        ]
-      },
-      {
-        "type": "switch",
-        "sub": true,
-        "heading": "The same view, three times",
+        "intro": "The same two views as plain model, as render in stone and daylight, and with light, people and surfaces finished with AI.",
         "sets": [
           {
             "ratio": [
@@ -520,7 +936,7 @@
       "paragraphs": [
         "The basilica is an interpretation from published dimensions, drawings and photographs, not a survey. Tower and vault heights are within about two metres of the published figures. The Glory front and other unbuilt parts follow the published design and may still change. Four buildings opposite are left out to make room for its planned stairs.",
         "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. In the sections, the wall thickness of the towers is schematic. Near the basilica, buildings and streets stand where they are on the map. Their façades, the trees and the people are invented.",
-        "The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The drawings, the site plan, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
+        "The building years show which parts stood by each date, with the heights of the model. Scaffolding and unfinished states between the dates are left out, and parts that took decades, such as the cloister, appear in one step. The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The morning and evening light of the opening is calculated from the model and laid over the finished image. The drawings, the site plan, the building years, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
       ]
     }
   }

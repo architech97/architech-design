@@ -150,6 +150,100 @@
     start.observe(box);
   });
 
+  // Light: the hour moves once from morning to evening, then belongs to the visitor.
+  document.querySelectorAll('[data-light]').forEach(box => {
+    const label = box.querySelector('.pj-hour'), input = label.querySelector('input');
+    const set = hour => box.style.setProperty('--hour', hour.toFixed(3));
+    let mine = false;
+    label.hidden = false;
+    const take = () => { mine = true; };
+    for (const type of ['pointerdown', 'keydown']) input.addEventListener(type, take);
+    input.addEventListener('input', () => { take(); set(input.value / 100); });
+    if (still.matches) return;
+    Promise.all([...box.querySelectorAll('img')].map(img => img.decode().catch(() => {}))).then(() => {
+      if (mine) return;
+      const path = [[0, 0], [1600, -1], [2800, -1], [8200, 1]];          // milliseconds, hour
+      let start = 0;
+      const step = now => {
+        start ||= now;
+        const t = now - start, n = path.findIndex(([end]) => end > t);
+        if (mine) return;
+        const [[from, a], [to, b]] = n < 1 ? [path.at(-1), [Infinity, 1]] : [path[n - 1], path[n]];
+        const k = n < 1 ? 0 : (t - from) / (to - from), hour = a + (b - a) * k * k * (3 - 2 * k);
+        set(hour);
+        input.value = String(Math.round(hour * 100));
+        if (n > 0) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  });
+
+  // Rise: scrolling builds the building. The frames load when the section comes near, the nearest loaded one is shown.
+  document.querySelectorAll('[data-rise]').forEach(box => {
+    const picture = box.querySelector('.rise-frame img'), top = box.querySelector('.rise-top'), words = [...box.querySelectorAll('.rise-words li')];
+    const row = box.querySelector('.rise-years'), years = [...row.children];
+    const count = Number(box.dataset.frames), tops = JSON.parse(box.dataset.tops), from = words.map(item => Number(item.dataset.from));
+    const [small, large] = box.dataset.widths.split(',').map(Number);
+    const wide = box.querySelector('.rise-frame').clientWidth * Math.min(devicePixelRatio, 2) > small * 1.05 && innerWidth > 800 ? large : small;
+    const canvas = document.createElement('canvas'), pen = canvas.getContext('2d'), frames = [];
+    canvas.width = wide;
+    canvas.height = Math.round(wide * picture.getAttribute('height') / picture.getAttribute('width'));
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', picture.alt);
+    picture.replaceWith(canvas);
+    box.classList.add('is-live');
+    row.hidden = false;
+    const END = .965;                                                     // the finished building stands for the rest of the scroll
+    const ready = i => frames[i]?.complete && frames[i].naturalWidth;
+    let now = null, shown = -1, stage = -1, busy = false;
+    const goal = () => { const r = box.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) / END)); };
+    const paint = () => {
+      const want = Math.round(now * (count - 1));
+      let i = want;
+      for (let d = 0; d < count; d++) { if (ready(want - d)) { i = want - d; break; } if (ready(want + d)) { i = want + d; break; } }
+      if (i !== shown && ready(i)) {
+        shown = i;
+        pen.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
+        const [metres, x, y] = tops[i];
+        top.hidden = !metres;
+        top.style.setProperty('--x', x);
+        top.style.setProperty('--y', y);
+        top.firstChild.textContent = `${metres} m`;
+      }
+      const s = Math.max(0, from.findLastIndex(start => now >= start));
+      if (s === stage) return;
+      stage = s;
+      words.forEach((item, n) => item.classList.toggle('is-on', n === s));
+      years.forEach((item, n) => { item.classList.toggle('is-done', n < s); if (n === s) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current'); });
+    };
+    // The building follows the scroll with a little weight, so a turn of the wheel runs through the frames between.
+    const run = () => {
+      const want = goal(), gap = want - now;
+      now = still.matches || Math.abs(gap) < .002 || Math.abs(gap) > .5 ? want : now + gap * .16;
+      paint();
+      if (now !== want) requestAnimationFrame(run); else busy = false;
+    };
+    const queue = () => { if (!busy) { busy = true; requestAnimationFrame(run); } };
+    row.addEventListener('click', event => {
+      const i = years.indexOf(event.target.closest('button'));
+      if (i < 0) return;
+      const r = box.getBoundingClientRect(), end = (from[i + 1] ?? 1.004) - .004;       // where that part of the building is finished
+      scrollTo({ top: scrollY + r.top + end * END * (r.height - innerHeight), behavior: still.matches ? 'instant' : 'smooth' });
+    });
+    now = goal();
+    paint();
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const load = i => { const image = new Image(); image.onload = queue; image.src = `${box.dataset.rise}${String(i).padStart(2, '0')}-${wide}.webp`; frames[i] = image; };
+      load(count - 1);
+      for (const start of [0, 2, 1, 3]) for (let i = start; i < count - 1; i += 4) load(i);
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      queue();
+    }, { rootMargin: '150% 0px' }).observe(box);
+  });
+
   // Dusk: evening falls while the picture crosses the screen. With reduced motion it stays day.
   const dusks = [...document.querySelectorAll('[data-dusk]')];
   if (!dusks.length) return;
