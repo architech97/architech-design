@@ -26,8 +26,10 @@ h1 { margin: 0; font: 500 clamp(2.9rem, 6.4vw, 5.4rem)/.95 var(--serif); letter-
 .keys dd { margin: 0; }
 #intro a { display: inline-block; padding: 12px 0; }
 #intro small { display: block; margin-top: 8px; color: #cfc5b8; font-size: .9rem; }
-.for-touch, .is-touch .for-keys, .is-touch .keys:not(.for-touch) { display: none; }
-.is-touch .for-touch { display: flex; }
+body:not(.is-phone) .small-screen, .is-phone :is(#start, .track, .keys, .home, #intro > div > p:not(.small-screen)) { display: none !important; }
+.is-phone p.small-screen { display: block; }
+.is-phone #intro::before { background: linear-gradient(0deg, rgba(23, 19, 17, .95) 35%, rgba(23, 19, 17, .35)); }
+.is-phone #intro .pictures { display: inline-grid !important; place-items: center; min-height: 52px; padding: 0 28px; background: var(--paper); color: var(--ink); font-size: 1.1rem; text-decoration: none; }
 
 /* while walking */
 .hud { position: fixed; z-index: 2; opacity: 0; visibility: hidden; transition: opacity .4s; }
@@ -45,12 +47,9 @@ header.hud > *, .modes, #offer, #card button { pointer-events: auto; }
 #offer { left: 50%; bottom: calc(var(--low) + 64px); min-height: 52px; background: var(--brass); color: #20170d; transform: translateX(-50%); white-space: nowrap; }
 #offer:hover { background: #dcae6f; }
 kbd { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid currentColor; font: 500 .95rem/1 var(--sans); }
-.is-touch kbd { display: none; }
 #help { left: 50%; top: max(18px, env(safe-area-inset-top)); margin: 0; padding: 8px 16px; background: rgba(23, 19, 17, .72); transform: translateX(-50%); pointer-events: none; text-align: center; }
 .is-walking #help.done { opacity: 0; transition-duration: 1.2s; }
 #toast { position: fixed; z-index: 7; left: 50%; top: 84px; margin: 0; padding: 12px 20px; background: var(--paper); color: var(--ink); transform: translateX(-50%); }
-#knob { position: fixed; z-index: 3; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px solid rgba(243, 238, 230, .6); border-radius: 50%; pointer-events: none; }
-#knob i { position: absolute; left: 30px; top: 30px; width: 48px; height: 48px; border-radius: 50%; background: rgba(243, 238, 230, .75); }
 #card { right: var(--gap); bottom: var(--low); width: min(340px, calc(100vw - 32px)); background: var(--night); }
 #card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 #card div { padding: 16px 20px 20px; }

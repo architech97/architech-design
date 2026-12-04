@@ -130,6 +130,7 @@ h2 { font: 500 clamp(2.5rem, 5.4vw, 5.2rem)/.98 var(--serif); letter-spacing: -.
 .shown h3 { margin-top: 18px; font: 500 clamp(1.9rem, 3vw, 3rem)/1.05 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .shown p { margin-top: 6px; color: var(--ink-2); }
 .shown .shown-enter { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: none), (pointer: coarse), (max-width: 760px) { .shown .shown-enter { display: none; } } /* the 3D walk needs a keyboard and a mouse */
 
 /* ---------- what I bring: five lines, one picture ---------- */
 .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 clamp(28px, 5vw, 88px); padding: clamp(72px, 12vh, 140px) var(--edge); background: var(--paper-2); }

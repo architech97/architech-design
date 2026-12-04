@@ -49,7 +49,7 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 
 ## A 3D page inside a project
 
-Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"enter": {"path": "walk/", "label": "Walk through it in 3D"}`. The link then appears on Home, on the Design page and at the top of the project page, and the page joins the sitemap. The Notre-Dame walk is built from the model outside this repository; its files here are the finished result.
+Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"enter": {"path": "walk/", "label": "Walk through it in 3D"}`. The link then appears on Home, on the Design page and at the top of the project page, and the page joins the sitemap. The links show on computers only: phones, tablets and narrow windows do not see them, and the walk itself shows those visitors a short message instead of loading the model. The Notre-Dame walk is built from the model outside this repository; its files here are the finished result.
 
 ## A fully hand-made page
 

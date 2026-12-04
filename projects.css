@@ -29,6 +29,7 @@
 .pj-enter:hover img { scale: 1.02; }
 .pj-enter span { position: absolute; left: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 2.4vw, 36px); display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #f3eee6; color: #2a2420; font: 500 1.15rem/1 var(--sans); }
 .pj-enter-text { margin: 16px 0 0; max-width: 60ch; }
+@media (hover: none), (pointer: coarse), (max-width: 760px) { .show-enter, .pj-head .show-open, .pj-group.pj-desk { display: none; } } /* the 3D walk needs a keyboard and a mouse */
 .show-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 80px); align-items: end; }
 
 /* dusk: full width, the words stand on the evening lawn */

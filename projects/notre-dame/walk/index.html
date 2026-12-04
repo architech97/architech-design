@@ -15,25 +15,24 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="walk.css?v=446d1262">
+  <link rel="stylesheet" href="walk.css?v=93d83eb2">
 </head>
 <body>
   <canvas id="view" tabindex="0" aria-label="3D view of Notre-Dame. Drag to look around, use the arrow keys or W, A, S, D to walk."></canvas>
 
   <main id="intro">
-    <img src="poster.webp?v=446d1262" alt="" width="1920" height="1080" fetchpriority="high">
+    <img src="poster.webp?v=93d83eb2" alt="" width="1920" height="1080" fetchpriority="high">
     <div>
       <h1>Walk through Notre-Dame</h1>
       <p>The square, the streets, the façades and the whole interior, built in 3D and lit like a December afternoon. Go where you like, and look for the 18 details.</p>
+      <p class="small-screen">This walk is made for a computer, because it needs a keyboard and a mouse. Open this page on a laptop or desktop. On your phone, the project page shows the same model in pictures.</p>
+      <a class="small-screen pictures" href="/design/notre-dame/">See the pictures</a>
       <button id="start" disabled>Loading the model</button>
       <span class="track" aria-hidden="true"><i id="bar"></i></span>
       <dl class="keys">
         <div><dt>Walk</dt><dd>W A S D or the arrow keys</dd></div><div><dt>Run</dt><dd>Hold Shift</dd></div><div><dt>Look</dt><dd>Drag</dd></div><div><dt>Doors</dt><dd>E</dd></div>
       </dl>
-      <dl class="keys for-touch">
-        <div><dt>Walk</dt><dd>Drag on the left side</dd></div><div><dt>Look</dt><dd>Drag on the right side</dd></div>
-      </dl>
-      <a href="/design/notre-dame/">Back to the project</a>
+      <a class="home" href="/design/notre-dame/">Back to the project</a>
       <small>A 3D reconstruction, not a photograph. Map data © OpenStreetMap contributors, IGN BD TOPO.</small>
     </div>
   </main>
@@ -47,9 +46,8 @@
     <button data-mode="walk" aria-pressed="true">Walk</button><button data-mode="eyes" aria-pressed="false">Street view</button><button data-mode="fly" aria-pressed="false">From above</button>
   </div>
   <button id="offer" class="hud" hidden><kbd>E</kbd><span></span></button>
-  <p id="help" class="hud"><span class="for-keys">W A S D to walk, Shift to run, drag to look</span><span class="for-touch">Drag on the left to walk, on the right to look</span></p>
+  <p id="help" class="hud">W A S D to walk, Shift to run, drag to look</p>
   <p id="toast" role="status" hidden></p>
-  <div id="knob" hidden><i></i></div>
 
   <aside id="card" class="hud" hidden>
     <img alt="" width="1000" height="1000">
@@ -63,7 +61,11 @@
   <div id="fade" aria-hidden="true"></div>
 
   <noscript><p>The walk needs JavaScript. The <a href="/design/notre-dame/">project page</a> shows the same model in pictures.</p></noscript>
-  <script>window.WALK_VERSION = '446d1262'</script>
-  <script type="module" src="walk.js?v=446d1262"></script>
+  <script>window.WALK_VERSION = '93d83eb2'</script>
+  <script type="module">
+    // phones and tablets get the message and load no model
+    if (matchMedia('(hover: none), (pointer: coarse)').matches) document.body.classList.add('is-phone')
+    else import('./walk.js?v=93d83eb2')
+  </script>
 </body>
 </html>
