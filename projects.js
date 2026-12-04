@@ -244,6 +244,81 @@
     }, { rootMargin: '150% 0px' }).observe(box);
   });
 
+  // A film plays while it is on screen. Not with reduced motion or saved data: then the picture under it stays.
+  document.querySelectorAll('[data-film]').forEach(film => {
+    if (navigator.connection?.saveData) return;
+    film.muted = true;
+    film.addEventListener('playing', () => film.classList.add('is-on'));
+    let here = false;
+    const play = () => {
+      if (!here || still.matches) { film.pause(); if (still.matches) film.classList.remove('is-on'); return; }
+      if (!film.src) film.src = film.dataset.film;
+      film.play().catch(() => {});
+    };
+    new IntersectionObserver(entries => { here = entries.at(-1).isIntersecting; play(); }, { threshold: .2 }).observe(film);
+    still.addEventListener('change', play);
+  });
+
+  // A building whose parts lift off one another: by itself the first time it is seen, then by hand.
+  document.querySelectorAll('[data-apart]').forEach(box => {
+    const frame = box.querySelector('.apart-frame'), hand = box.querySelector('.apart-hand');
+    const slide = hand.querySelector('input'), fire = hand.querySelector('button');
+    const count = +box.dataset.frames, widths = box.dataset.widths.split(',').map(Number), frames = [];
+    const canvas = document.createElement('canvas');
+    const pen = canvas.getContext('2d');
+    let shown = -1, run = 0, touched = false;
+    const paint = () => {
+      const want = slide.value / 1000 * (count - 1);
+      let best = -1;                                                      // the nearest picture that is there
+      for (let i = 0; i < count; i++) if (frames[i]?.complete && frames[i].naturalWidth && (best < 0 || Math.abs(i - want) < Math.abs(best - want))) best = i;
+      box.classList.toggle('is-moving', slide.value < 985);
+      if (best < 0 || best === shown) return;
+      shown = best;
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      pen.drawImage(frames[best], 0, 0, canvas.width, canvas.height);
+    };
+    const go = (to, time) => {
+      cancelAnimationFrame(run);
+      const from = +slide.value, start = performance.now();
+      if (still.matches || from === to) { slide.value = to; paint(); return; }
+      const step = now => {
+        const t = Math.min(1, (now - start) / time);
+        slide.value = from + (to - from) * t;
+        paint();
+        if (t < 1) run = requestAnimationFrame(step);
+      };
+      run = requestAnimationFrame(step);
+    };
+    const burn = on => { fire.setAttribute('aria-pressed', on); box.classList.toggle('is-fire', on); };
+    slide.addEventListener('input', () => { touched = true; cancelAnimationFrame(run); burn(false); paint(); });
+    fire.addEventListener('click', () => { touched = true; const on = fire.getAttribute('aria-pressed') !== 'true'; burn(on); if (on) go(1000, 1400); });
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const wide = frame.clientWidth * Math.min(devicePixelRatio, 2) > widths[0] * 1.15 ? widths[1] : widths[0];
+      canvas.width = wide;
+      canvas.height = Math.round(wide * frame.clientHeight / frame.clientWidth);
+      Promise.all(Array.from({ length: count }, (_, i) => new Promise(done => {
+        const image = frames[i] = new Image();
+        image.onload = image.onerror = done;
+        image.src = `${box.dataset.apart}${String(i).padStart(2, '0')}-${wide}.webp`;
+      }))).then(() => {
+        const picture = frame.querySelector('img');
+        canvas.setAttribute('aria-hidden', 'true');
+        picture.after(canvas);
+        picture.style.opacity = 0;                                         // still there for those who hear it
+        hand.hidden = false;
+        if (!still.matches) slide.value = 0;
+        paint();
+        new IntersectionObserver((seen, eye) => {
+          if (!seen.some(entry => entry.isIntersecting)) return;
+          eye.disconnect();
+          if (!touched) setTimeout(() => { if (!touched) go(1000, 3400); }, 500);
+        }, { threshold: .45 }).observe(frame);
+      });
+    }, { rootMargin: '120% 0px' }).observe(box);
+  });
+
   // Dusk: evening falls while the picture crosses the screen. With reduced motion it stays day.
   const dusks = [...document.querySelectorAll('[data-dusk]')];
   if (!dusks.length) return;

@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p8'
+const VERSION = 'p9'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -271,17 +271,25 @@ function hero(project) {
 const caption = item => item.title || item.text
   ? `<figcaption>${item.title ? `<h3>${esc(item.title)}</h3>` : ''}${item.text ? `<p>${esc(item.text)}</p>` : ''}</figcaption>` : ''
 
+function film(project, block) {
+  if (!block.film) return ''
+  const src = `/img/${project.slug}/${block.film}.mp4`
+  if (!existsSync(join(project.root, src))) fail(project, `${src} is missing`)
+  return `<video data-film="${src}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
+}
+
 const blocks = {
-  // The way into the project's own 3D page.
-  enter: (project, block) => `<a class="pj-enter" href="${project.enter.url}">${picture(project, block, FULL)}<span>${esc(project.enter.label)}</span></a>
+  // The way into the project's own 3D page. "film" is a short silent film of it, /img/<slug>/<film>.mp4, shown over the picture when it is on screen.
+  enter: (project, block) => `<a class="pj-enter" href="${project.enter.url}">${picture(project, block, FULL)}${film(project, block)}<span>${esc(project.enter.label)}</span></a>
       <p class="pj-enter-text">${esc(block.text)}</p>`,
   // Pictures in reading order. "half": true puts two side by side.
   pictures: (project, block) => block.items.map(item => `<figure class="${item.half ? 'pj-half' : 'pj-full'}">
         ${picture(project, item, item.half ? HALF : FULL)}
         ${caption(item)}
       </figure>`).join('\n      '),
-  grid: (project, block) => `<ul class="pj-grid">
-        ${block.items.map(item => `<li><figure>${picture(project, item, THIRD)}${item.title ? `<figcaption>${esc(item.title)}</figcaption>` : ''}</figure></li>`).join('\n        ')}
+  // Small pictures. "mosaic": true sets them close together, with the names on the pictures and those marked "big" twice as large.
+  grid: (project, block) => `<ul class="pj-grid${block.mosaic ? ' pj-mosaic' : ''}">
+        ${block.items.map(item => `<li${item.big ? ' class="is-big"' : ''}><figure>${picture(project, item, !block.mosaic ? THIRD : item.big ? '(max-width: 800px) 92vw, 33vw' : '(max-width: 800px) 46vw, 17vw')}${item.title ? `<figcaption>${esc(item.title)}</figcaption>` : ''}</figure></li>`).join('\n        ')}
       </ul>`,
   steps: (project, block) => `<ol class="pj-steps">
         ${block.items.map(item => `<li><figure>${picture(project, item, '(max-width: 800px) 92vw, 30vw')}<figcaption><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span></figcaption></figure></li>`).join('\n        ')}
@@ -398,6 +406,36 @@ const blocks = {
         </div>
       </div>`
   },
+  // A building whose parts lift off one another: "frames" pictures from whole to apart, /img/<slug>/<image>-<nn>-<width>.webp in two widths.
+  // "parts" are named beside it and, those with x and y (per cent), on the last picture. "lost" is the last picture once more, with only some parts in colour.
+  apart: (project, block) => {
+    const base = `/img/${project.slug}/${block.image}-`
+    const [small, large] = block.widths
+    const at = (i, width) => `${base}${String(i).padStart(2, '0')}-${width}.webp`
+    for (let i = 0; i < block.frames; i++) for (const width of block.widths) if (!existsSync(join(project.root, at(i, width)))) fail(project, `${at(i, width)} is missing`)
+    const last = at(block.frames - 1, large)
+    const [w, h] = webpSize(join(project.root, last))
+    return `<div class="pj-apart" data-apart="${base}" data-frames="${block.frames}" data-widths="${small},${large}" style="--wide:${w};--tall:${h}">
+        <div class="apart-words">
+          <h2>${esc(block.title)}</h2>
+          <p class="apart-intro">${esc(block.text)}</p>
+          <dl>
+            ${block.parts.map(part => `<div${part.lost ? ' class="is-lost"' : ''}><dt>${esc(part.label)}</dt><dd>${esc(part.text)}</dd></div>`).join('\n            ')}
+          </dl>
+        </div>
+        <div class="apart-view">
+          <div class="apart-frame">
+            <img src="${last}" srcset="${at(block.frames - 1, small)} ${small}w, ${last} ${large}w" sizes="(max-width: 900px) 92vw, 50vw" width="${w}" height="${h}" alt="${esc(block.alt)}" loading="lazy" decoding="async">
+            ${picture(project, { ...block.lost, alt: ' ' }, '(max-width: 900px) 92vw, 50vw').replace('alt=" "', 'alt=""').replace('<img ', '<img class="apart-lost" ')}
+            ${block.parts.filter(part => part.x !== undefined).map(part => `<span class="apart-name" aria-hidden="true" style="--x:${part.x};--y:${part.y}">${esc(part.label)}</span>`).join('')}
+          </div>
+          <div class="apart-hand" hidden>
+            <label><span>Together</span><input type="range" min="0" max="1000" value="1000" step="1" aria-label="Lift the parts of the building off one another"><span>Apart</span></label>
+            <button type="button" aria-pressed="false">${esc(block.lost.label)}</button>
+          </div>
+        </div>
+      </div>`
+  },
   text: (project, block) => `<div class="pj-text">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</div>`,
 }
 
@@ -417,6 +455,30 @@ function lightOpening(project, lead) {
         <p class="pj-lead">${esc(lead ?? project.summary)}</p>
       </div>
       <label class="pj-hour" hidden><span>${esc(morning.label)}</span><input type="range" min="-100" max="100" value="0" step="1" aria-label="Time of day, from morning to evening"><span>${esc(evening.label)}</span></label>
+    </header>`
+}
+
+// The opening when "hero" has "front": the title stands in the sky, behind the building. "front" is the building once more without its sky,
+// cut from x to x + width (shares of the picture), from the top. "lines" is the title in its lines. "views" are links to two chapters.
+function coverOpening(project, lead) {
+  const { front, views = [] } = project.hero
+  if (front.lines.join(' ') !== project.title) fail(project, 'hero "front" needs "lines" that make up the title')
+  const sections = ids(project.page?.blocks ?? [])
+  return `<header class="pj-cover">
+      <div class="cover-view"><div class="cover-frame" ${grows(project)}>
+        ${picture(project, project.hero, '(max-width: 900px) 240vw, 100vw', true)}
+        <h1>${front.lines.map(line => `<span>${esc(line)}</span>`).join(' ')}</h1>
+        <div class="cover-front" style="left:${front.x * 100}%;width:${front.width * 100}%">${picture(project, { ...front, alt: ' ' }, '(max-width: 900px) 115vw, 48vw', true).replace('alt=" "', 'alt=""')}</div>
+      </div></div>
+      <div class="cover-foot">
+        <div><p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p><p class="pj-lead">${esc(lead ?? project.summary)}</p></div>
+        ${enter(project, 'show-open')}
+        ${views.map(view => {
+          const to = anchor(view.to)
+          if (!sections.includes(to)) fail(project, `hero picture "${view.image}" links "to" "${view.to}", which is not a chapter or heading on the page`)
+          return `<a class="cover-way" href="#${to}">${picture(project, view, '(max-width: 900px) 46vw, 16vw')}<span>${esc(view.label)}</span></a>`
+        }).join('\n        ')}
+      </div>
     </header>`
 }
 
@@ -486,7 +548,7 @@ export function renderProject(projects, project, shell) {
     shareAlt: project.hero.alt,
     data: ld([work, crumbs([['Home', '/'], ['Design', '/design/'], [project.title, project.url]])]),
     main: `  <main class="pj${style ? ' pj-themed' : ''}" id="main" tabindex="-1"${style ? ` style="${style}"` : ''}>
-    ${project.hero.light ? lightOpening(project, lead) : `<header class="pj-head">
+    ${project.hero.light ? lightOpening(project, lead) : project.hero.front ? coverOpening(project, lead) : `<header class="pj-head">
       <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
       <h1>${esc(project.title)}</h1>
       <div><p class="pj-lead">${esc(lead ?? project.summary)}</p>${enter(project, 'show-open')}</div>

@@ -57,7 +57,7 @@
 .walk-view.is-on, .walk:not(:has(.is-on)) .walk-view:first-child { opacity: 1; }
 .walk .walk-view img { height: 100%; object-fit: cover; }
 .walk-plan { position: relative; width: clamp(150px, 17vw, 244px); aspect-ratio: 1 / var(--plan); align-self: center; }
-.walk .walk-plan img { position: absolute; inset: 0; height: 100%; background: none; mix-blend-mode: multiply; }
+.walk .walk-plan img { position: absolute; inset: 0; height: 100%; background: none; }
 .walk .walk-wide { display: none; }
 .walk-dot { --north: -90deg; position: absolute; left: calc(var(--v) * 100%); top: calc((1 - var(--u)) * 100%); width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; cursor: pointer; }
 .walk-dot::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px var(--paper); transition: transform .24s var(--ease); }
@@ -78,7 +78,7 @@
 .walk-only { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .walk-only .walk-stage { aspect-ratio: var(--frame); }
 .walk-drawing .walk-stage { background: none; }
-.walk .walk-view:is(.walk-drawing *) img { object-fit: contain; background: none; mix-blend-mode: multiply; }
+.walk .walk-view:is(.walk-drawing *) img { object-fit: contain; background: none; }
 
 /* wide and trio */
 .wide-stage { display: block; }
@@ -352,3 +352,86 @@ a.pj-view .pj-view-tag::after { content: " \2193"; }
   .is-live .rise-words strong { font-size: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .is-live .rise-words li, .is-live .rise-words .is-on, .pj-enter img, .walk-view, .walk-dot::before, .show-open { transition: none; } }
+
+/* An opening with the title in the sky, behind the building. */
+.cover-view { position: relative; overflow: hidden; height: min(56.25vw, 100vh - 252px); height: min(56.25vw, 100svh - 252px); min-height: 400px; background: #4a7cae; }
+.cover-frame { --w: max(100vw, 712px); position: absolute; top: 0; left: 50%; width: var(--w); aspect-ratio: 16 / 9; translate: -50% 0; }
+.cover-frame picture { display: contents; }
+.pj .cover-frame img { width: 100%; height: auto; background: none; }
+.pj .cover-frame h1 { position: absolute; top: 6.2%; left: 47.6%; display: grid; color: #fffaf1; font-size: calc(var(--w) * .1); line-height: .8; letter-spacing: -.035em; white-space: nowrap; }
+.cover-frame h1 span + span { margin-left: 1.62em; }
+.cover-front { position: absolute; top: 0; pointer-events: none; }
+.cover-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto repeat(2, minmax(150px, 196px)); gap: 14px clamp(14px, 2.4vw, 36px); align-items: center; width: min(1400px, calc(100% - 2 * var(--gut))); margin: clamp(16px, 2.6vh, 26px) auto 0; }
+.cover-foot .pj-lead { margin: 4px 0 0; max-width: 46ch; line-height: 1.45; }
+.cover-foot .show-open { min-height: 56px; padding-inline: 28px; }
+.cover-way { position: relative; display: block; overflow: hidden; color: #fffaf1; text-decoration: none; }
+.pj .cover-way img { aspect-ratio: 16 / 10; object-fit: cover; transition: scale .7s cubic-bezier(.2, .7, .2, 1); }
+.cover-way:hover img { scale: 1.04; }
+.cover-way::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(19 16 13 / .78)); }
+.cover-way span { position: absolute; z-index: 1; left: 12px; bottom: 9px; font: 500 1rem/1.2 var(--sans); }
+@media (max-height: 520px) { .cover-view { height: calc(100vh - 76px); height: calc(100svh - 76px); min-height: 240px; } }
+@media (max-width: 900px) and (orientation: portrait) {
+  .cover-view { height: 150vw; max-height: 118vh; min-height: 0; background: linear-gradient(#34618f, #4e7fae 34vw); }
+  .cover-frame { --w: 222vw; top: 25vw; left: 0; translate: -23.2% 0; }
+  .cover-frame > img, .cover-frame > picture img { -webkit-mask-image: linear-gradient(transparent, #000 15%); mask-image: linear-gradient(transparent, #000 15%); }
+  .pj .cover-frame h1 { top: -11.5%; left: 25%; font-size: 17.6vw; line-height: .84; }
+  .cover-frame h1 span + span { margin-left: .04em; }
+}
+@media (max-width: 900px) {
+  .cover-foot { grid-template-columns: 1fr 1fr; }
+  .cover-foot > div, .cover-foot .show-open { grid-column: 1 / -1; }
+  .cover-foot .show-open { justify-content: center; }
+}
+
+/* A short film over the picture that leads into the 3D page. */
+.pj-enter video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.pj-enter video.is-on { opacity: 1; }
+
+/* A building whose parts lift off one another. */
+.pj-apart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); gap: 32px clamp(28px, 5vw, 84px); align-items: center; }
+.apart-intro { margin: 18px 0 0; max-width: 44ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: var(--ink-2); }
+.apart-words dl { margin: clamp(22px, 4vh, 40px) 0 0; }
+.apart-words dl > div { padding: 10px 0 11px; border-top: 1px solid var(--stone); }
+.apart-words dt { font: 500 1.45rem/1.2 var(--serif); }
+.apart-words dd { margin: 2px 0 0; max-width: 60ch; line-height: 1.45; color: var(--ink-2); }
+.apart-words dl > div { transition: opacity .5s; }
+.is-fire .apart-words dl > div:not(.is-lost) { opacity: .38; }
+.apart-frame { position: relative; width: min(100%, calc((100vh - 190px) * var(--wide) / var(--tall))); min-width: min(100%, 420px); margin-inline: auto; aspect-ratio: var(--wide) / var(--tall); }
+.pj .apart-frame img, .apart-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: none; }
+.apart-frame picture { display: contents; }
+.pj .apart-frame .apart-lost { opacity: 0; transition: opacity .6s; }
+.pj .is-fire .apart-lost { opacity: 1; }
+.apart-name { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: flex; align-items: center; gap: 8px; translate: 0 -50%; font: 500 1rem/1.2 var(--sans); white-space: nowrap; transition: opacity .4s; }
+.apart-name::before { content: ''; width: clamp(16px, 2.4vw, 38px); height: 1px; background: currentColor; }
+.is-moving .apart-name { opacity: 0; }
+.apart-hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 32px; margin-top: 14px; }
+.apart-hand[hidden] { display: none; }
+.apart-hand label { display: flex; align-items: center; gap: 14px; }
+.apart-hand input { width: clamp(120px, 17vw, 260px); height: 44px; margin: 0; accent-color: var(--ink); cursor: grab; }
+.apart-hand button { min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 500 1rem/1 var(--sans); cursor: pointer; transition: background .24s, color .24s; }
+.apart-hand button:hover { background: var(--paper-2); }
+.apart-hand button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 900px) {
+  .pj-apart { grid-template-columns: minmax(0, 1fr); }
+  .apart-words { display: contents; }
+  .apart-words h2, .apart-intro { grid-column: 1; }
+  .apart-intro { margin-top: -18px; }
+  .apart-words dl { order: 1; margin-top: 0; }
+  .apart-frame { width: min(100%, max(320px, (100vh - 120px) * var(--wide) / var(--tall))); min-width: 0; }
+  .apart-name { font-size: .86rem; gap: 5px; }
+  .apart-name::before { width: 9px; }
+  .apart-hand label { width: 100%; }
+  .apart-hand input { flex: 1; width: auto; }
+}
+
+/* Close-ups set close together. */
+.pj-mosaic { grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: clamp(5px, .55vw, 9px); }
+.pj-mosaic .is-big { grid-area: span 2 / span 2; }
+.pj-mosaic figure { position: relative; height: 100%; overflow: hidden; }
+.pj-mosaic picture { display: contents; }
+.pj .pj-mosaic img { height: 100%; aspect-ratio: 1; object-fit: cover; transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
+.pj-mosaic li:hover img { scale: 1.05; }
+.pj .pj-mosaic figcaption { position: absolute; inset: auto 0 0; padding: 34px 12px 9px; background: linear-gradient(transparent, rgb(19 16 13 / .78)); color: #fffaf1; font: 500 clamp(.84rem, 1vw, 1rem)/1.2 var(--sans); }
+.pj .pj-mosaic .is-big figcaption { padding: 60px 18px 15px; font: 500 clamp(1.3rem, 1.9vw, 1.8rem)/1.1 var(--serif); }
+@media (max-width: 800px) { .pj-mosaic { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .pj .pj-mosaic img, .pj .cover-way img, .pj .apart-lost, .apart-name, .apart-words dl > div { transition: none; } }

@@ -10,20 +10,28 @@
     "label": "Walk through it in 3D"
   },
   "hero": {
-    "image": "south-west",
+    "image": "cover",
     "alt": "3D view of Notre-Dame from the south-west, with both towers, the spire, the garden and the Seine",
-    "label": "Exterior",
+    "front": {
+      "image": "cover-front",
+      "x": 0.2,
+      "width": 0.48,
+      "lines": [
+        "Notre-Dame",
+        "de Paris"
+      ]
+    },
     "views": [
       {
         "image": "island",
         "alt": "3D aerial view of Notre-Dame on the Île de la Cité, with the Seine, its bridges and the surrounding city",
-        "label": "Urban context",
+        "label": "The city",
         "to": "City"
       },
       {
         "image": "nave",
         "alt": "3D view of the nave of Notre-Dame looking east, with chairs, chandeliers and vaults",
-        "label": "Interior",
+        "label": "Inside",
         "to": "Interior"
       }
     ]
@@ -193,9 +201,68 @@
           {
             "image": "north-nave",
             "alt": "3D view along the rue du Cloître-Notre-Dame beside the nave of Notre-Dame",
-            "title": "Along the street",
+            "title": "The north street",
             "text": "The rue du Cloître-Notre-Dame runs close beside the nave. The spire reaches 96 metres.",
             "half": true
+          }
+        ]
+      },
+      {
+        "type": "enter",
+        "nav": "Walk",
+        "heading": "Walk through it",
+        "image": "walk-still",
+        "film": "walk",
+        "alt": "A visitor in a dark coat stands on the square in front of Notre-Dame in the interactive 3D model",
+        "text": "Cross the square, follow the streets round the cathedral, go in by the west door and look for the eighteen details. It runs in your browser, loads about 38 MB and works with a keyboard and mouse or on a phone held sideways."
+      },
+      {
+        "type": "apart",
+        "nav": "Rebuilt",
+        "title": "Taken apart",
+        "image": "apart",
+        "frames": 25,
+        "widths": [
+          760,
+          1400
+        ],
+        "text": "On 15 April 2019 a fire destroyed the spire, the lead roof and the oak frame under it. In December 2024 the cathedral opened again. Lift the parts off one another to see what had to be rebuilt.",
+        "alt": "The cathedral as a model, with the spire, the lead roof, the oak frame and the vaults lifted off the walls one above the other",
+        "lost": {
+          "image": "apart-fire",
+          "label": "Show what the fire took"
+        },
+        "parts": [
+          {
+            "label": "Spire",
+            "text": "Viollet-le-Duc's spire broke and fell during the fire. The new one has the same outline, ends 96 metres above the floor and is framed with about 1,000 pieces of solid oak.",
+            "x": 55.5,
+            "y": 18.7,
+            "lost": true
+          },
+          {
+            "label": "Lead roof",
+            "text": "Sheets of lead covered the nave, the choir and the transept. All of that was lost, and new lead was laid.",
+            "x": 78.2,
+            "y": 44.1,
+            "lost": true
+          },
+          {
+            "label": "Oak frame",
+            "text": "The medieval frame over the nave and the choir burned. The new one was finished in March 2024, again in solid oak. It is drawn here in a simplified form.",
+            "x": 78.0,
+            "y": 55.3,
+            "lost": true
+          },
+          {
+            "label": "Vaults",
+            "text": "Thin shells of stone on ribs, 33 metres above the floor. The falling spire broke through them at the transept, and masons closed the holes.",
+            "x": 77.8,
+            "y": 69.4
+          },
+          {
+            "label": "Walls and buttresses",
+            "text": "The walls, both towers and the flying buttresses were still standing after the fire."
           }
         ]
       },
@@ -386,7 +453,7 @@
               {
                 "image": "east-end",
                 "alt": "3D view of the east end of Notre-Dame over the trees of the garden, with flying buttresses and spire",
-                "title": "Flying buttresses",
+                "title": "East end",
                 "text": "Slender arches take the outward push of the high vaults and lead it over the chapels to the ground.",
                 "x": 0.5,
                 "y": 0.7245
@@ -403,12 +470,6 @@
             "alt": "3D view of the west front of Notre-Dame from the square: three portals, rose window and two towers",
             "title": "Three portals, one rose",
             "text": "Portals, the Gallery of Kings, the rose window and the two towers: four clear layers, 69 metres high."
-          },
-          {
-            "image": "east-end",
-            "alt": "3D view of the east end of Notre-Dame over the trees of the garden, with flying buttresses and spire",
-            "title": "Flying buttresses",
-            "text": "Slender arches take the outward push of the high vaults and lead it over the chapels to the ground."
           }
         ]
       },
@@ -536,31 +597,16 @@
         ]
       },
       {
-        "type": "pictures",
-        "items": [
-          {
-            "image": "south-rose",
-            "alt": "3D view of the south rose window of Notre-Dame from inside the transept, above a gabled door wall",
-            "title": "The south rose from inside",
-            "text": "Medallions in radiating stone tracery, above a row of narrow windows and a gabled door wall."
-          },
-          {
-            "image": "choir-stalls",
-            "alt": "3D view from the altar of Notre-Dame between the carved oak choir stalls to the organ",
-            "title": "Between the stalls",
-            "text": "From the altar back to the west, with panelled oak on both sides and the organ far behind."
-          }
-        ]
-      },
-      {
         "type": "grid",
         "nav": "Details",
         "heading": "Eighteen close-ups",
+        "mosaic": true,
         "items": [
           {
             "image": "detail-portal-voussoirs",
             "title": "Last Judgment portal",
-            "alt": "Close-up of the carved figures round the central west portal"
+            "alt": "Close-up of the carved figures round the central west portal",
+            "big": true
           },
           {
             "image": "detail-west-rose",
@@ -590,7 +636,8 @@
           {
             "image": "detail-sexpartite-vaults",
             "title": "Six-part vaults",
-            "alt": "View straight up into the six-part vaults of the nave"
+            "alt": "View straight up into the six-part vaults of the nave",
+            "big": true
           },
           {
             "image": "detail-voeu-de-louis-xiii",
@@ -615,7 +662,8 @@
           {
             "image": "detail-great-organ",
             "title": "Great organ",
-            "alt": "Close-up of the organ case with five towers of pipes"
+            "alt": "Close-up of the organ case with five towers of pipes",
+            "big": true
           },
           {
             "image": "detail-choir-stalls",
@@ -635,7 +683,8 @@
           {
             "image": "detail-south-rose",
             "title": "South rose",
-            "alt": "Close-up of the stained glass and stone tracery of the south rose"
+            "alt": "Close-up of the stained glass and stone tracery of the south rose",
+            "big": true
           },
           {
             "image": "detail-transept-door",
@@ -669,14 +718,6 @@
             "alt": "The south side of the cathedral as a plain clay-coloured 3D model"
           }
         ]
-      },
-      {
-        "type": "enter",
-        "sub": true,
-        "heading": "Walk through it",
-        "image": "walk-still",
-        "alt": "A visitor in a dark coat stands on the square in front of Notre-Dame in the interactive 3D model",
-        "text": "Cross the square, follow the streets round the cathedral, go in by the west door and look for the eighteen details. It runs in your browser, loads about 38 MB and works with a keyboard and mouse or on a phone held sideways."
       },
       {
         "type": "steps",

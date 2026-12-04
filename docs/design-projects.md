@@ -33,6 +33,8 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 
 ## The opening picture of a project page
 
+To open the page with the title in the sky, behind the building, give `hero` a `front`: `image` (the building without its sky, cut from the same picture), `x` and `width` (where it was cut, as shares of the width, from the top edge) and `lines` (the title in its lines). `views` are then two small links to chapters. The sky must be dark enough for white letters. Notre-Dame uses this; its pictures come from `opening()` in `scripts/web_page.py` of that project.
+
 `hero` is the main picture. To open the page with three views, for example the building in its city, outside and inside, give `hero` a `label` and add `views` with exactly two more pictures, each with `image`, `alt` and `label`. `to` is optional: the chapter name (`nav`) or heading of a section on the page, which the picture then links to.
 
 ```json
@@ -56,18 +58,20 @@ Every chapter gets an id from its `nav` name, and every other section from its h
 | Block | Content |
 |---|---|
 | `pictures` | Large pictures with title and text. `"half": true` puts two side by side |
-| `grid` | Three in a row, for close-ups |
+| `grid` | Three in a row, for close-ups. `"mosaic": true` sets them close together with the names on the pictures; items with `"big": true` are twice as large |
 | `steps` | Numbered stages, such as drawing, model, finished image |
 | `compare` | `before` and `after` with a slider, each with a `label`. Same camera |
 | `walk` | The plan walk, inside the page. `"upright": true` for 4:5 views beside a larger plan, `"frame": [3, 2]` for another picture format |
 | `switch` | One picture at a time, chosen by name: drawings, or the stages of one view. `sets`, each with `ratio`, `items` (`image`, `label`, `alt`) and, if wanted, `title`, `text`, `"half": true`, `"drawing": true` (drawings on white paper take the page colour) |
 | `rise` | A building that grows while the visitor scrolls: `image` and `frames`, pictures `<image>-00-<width>.webp` and on in the two `widths`, drawn on `#14110f`. `stages` are the dates (`from` is the share of the scroll), `tops` gives the highest point of each frame as metres, x and y (0 to 1). Full width, dark |
+| `apart` | A building whose parts lift off one another, by themselves once and then with a slider: `image`, `frames` and two `widths` (`<image>-<nn>-<width>.webp`, from whole to apart), `title`, `text`, `alt`, `parts` (`label`, `text`, `x` and `y` in per cent on the last picture, `"lost": true` for those that stay clear when the button is pressed) and `lost`, the last picture with only those parts in colour |
 | `turn` | A model to turn by dragging: `image` and `frames`, pictures `<image>-00.webp` and on, one full turn. `beside` puts a picture next to it |
 | `layers` | One view built up step by step beside a list: `items` with `image`, `label`, `text`, `alt`, all from one camera |
 | `cut` | A long section over its plan with a line to pull, and the cross-section at the line. `section`, `plan` (both as wide as each other, same scale), `across` and `frames` (pictures `<across>-00.webp` and on), `from` and `to` (where the first and last cut lie, as shares of the section's width), `start`, `acrossAlt`, and `places` with `frame`, `label`, `text` |
 | `marks` | Drawings with marked places; each mark shows its picture. `ratio` of the frame, and `sheets` with `label`, `image`, `alt`, `ratio` and `spots` (`x`, `y` from 0 to 1 on the drawing, `image`, `title`, `text`, `alt`, and if wanted `label` and `facing` in degrees). `"wide": true` puts the picture under the drawing |
 | `text` | `paragraphs` |
 | `enter` | One picture and `text` that lead to the project's 3D page (below) |
+| | `"film": "walk"` on an `enter` block plays `/img/<slug>/walk.mp4` (silent, short) over its picture while it is on screen |
 
 On a long page, `"nav": "Architecture"` makes a block a chapter: its name appears in a row of links under the facts. `"sub": true` gives a block a smaller heading, for parts of a chapter. `intro` is a short paragraph under the heading.
 
