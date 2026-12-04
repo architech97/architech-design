@@ -57,7 +57,7 @@
   }
   </script>
   <link rel="stylesheet" href="/chrome.css?v=pill1">
-  <link rel="stylesheet" href="/portal.css?v=home2">
+  <link rel="stylesheet" href="/portal.css?v=home3">
   <link id="site-fonts" rel="stylesheet" href="/fonts.css?v=review2" media="print">
   <noscript><link rel="stylesheet" href="/fonts.css?v=review2"></noscript>
   <script>
@@ -153,18 +153,34 @@
           <a class="cta cta-line" href="#contact">Get in touch</a>
         </div>
       </div>
-      <!-- The same view twice: lines drawn from the model, and the finished image. Both come from scripts/web_home.py. -->
+      <!-- The same view twice: lines drawn from the model, and the finished image. Notre-Dame: its scripts/web_home.py. Sagrada Família: its render_home.py and web_home.py. -->
       <div class="hero-stage" data-draw>
-        <img class="hero-line" src="/img/home-line-1600.webp" srcset="/img/home-line-900.webp 900w, /img/home-line-1600.webp 1600w, /img/home-line-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="Line drawing of Notre-Dame de Paris from the south-west, made from the 3D model" width="1600" height="1067" fetchpriority="high">
-        <div class="hero-real">
-          <picture>
-            <source type="image/avif" srcset="/img/home-real-900.avif 900w, /img/home-real-1600.avif 1600w, /img/home-real-2400.avif 2400w" sizes="(max-width: 860px) 130vw, 75vw">
-            <img src="/img/home-real-1600.webp" srcset="/img/home-real-900.webp 900w, /img/home-real-1600.webp 1600w, /img/home-real-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="The same view as a finished image, with stone, trees and the Seine" width="1600" height="1067" fetchpriority="high">
-          </picture>
+        <div class="hero-scene is-on" data-scene="0">
+          <img class="hero-line" src="/img/home-line-1600.webp" srcset="/img/home-line-900.webp 900w, /img/home-line-1600.webp 1600w, /img/home-line-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="Line drawing of Notre-Dame de Paris from the south-west, made from the 3D model" width="1600" height="1067" fetchpriority="high">
+          <div class="hero-real">
+            <picture>
+              <source type="image/avif" srcset="/img/home-real-900.avif 900w, /img/home-real-1600.avif 1600w, /img/home-real-2400.avif 2400w" sizes="(max-width: 860px) 130vw, 75vw">
+              <img src="/img/home-real-1600.webp" srcset="/img/home-real-900.webp 900w, /img/home-real-1600.webp 1600w, /img/home-real-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="The same view as a finished image" width="1600" height="1067" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+        <div class="hero-scene" data-scene="1" hidden>
+          <img class="hero-line" src="/img/home-sf-line-1600.webp" srcset="/img/home-sf-line-900.webp 900w, /img/home-sf-line-1600.webp 1600w, /img/home-sf-line-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="Line drawing of the finished Sagrada Família above the streets of Barcelona, made from the 3D model" width="1600" height="1067" loading="lazy" decoding="async">
+          <div class="hero-real">
+            <picture>
+              <source type="image/avif" srcset="/img/home-sf-real-900.avif 900w, /img/home-sf-real-1600.avif 1600w, /img/home-sf-real-2400.avif 2400w" sizes="(max-width: 860px) 130vw, 75vw">
+              <img src="/img/home-sf-real-1600.webp" srcset="/img/home-sf-real-900.webp 900w, /img/home-sf-real-1600.webp 1600w, /img/home-sf-real-2400.webp 2400w" sizes="(max-width: 860px) 130vw, 75vw" alt="The same view as a finished image" width="1600" height="1067" loading="lazy" decoding="async">
+            </picture>
+          </div>
         </div>
         <input type="range" min="0" max="100" value="40" step="0.1" aria-label="Move between the line drawing and the finished image">
         <span class="hero-seam" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
-        <a class="hero-name" href="/design/notre-dame/">Notre-Dame de Paris, rebuilt in 3D</a>
+        <div class="hero-names">
+          <button type="button" aria-pressed="true" data-to="/design/notre-dame/">Notre-Dame de Paris</button>
+          <button type="button" aria-pressed="false" data-to="/design/sagrada-familia/">Sagrada Família</button>
+          <a href="/design/notre-dame/">See the project</a>
+        </div>
+        <p class="hero-credit" hidden>City data © OpenStreetMap contributors</p>
       </div>
     </section>
 
@@ -175,6 +191,81 @@
       </div>
       {{projects}}
       <a class="cta cta-line" href="/design/">All design projects</a>
+    </section>
+
+    <section class="turns" aria-labelledby="stryge-title" data-turns>
+      <div class="turns-stage">
+        <div class="turns-figure">
+          <img class="turns-place" src="/img/home-stryge/gallery-1600.webp" srcset="/img/home-stryge/gallery-900.webp 900w, /img/home-stryge/gallery-1600.webp 1600w" sizes="(max-width: 860px) 220vw, 120vh" alt="The finished Stryge on the gallery of Notre‑Dame, with the tower behind it" width="1600" height="1600" loading="lazy" decoding="async">
+          <canvas width="720" height="900" role="img" aria-label="The 3D statue made from that picture, turning"></canvas>
+          <img class="turns-picture" src="/img/home-stryge/picture-720.webp" srcset="/img/home-stryge/picture-400.webp 400w, /img/home-stryge/picture-720.webp 720w" sizes="(max-width: 860px) 70vw, 40vw" alt="The picture it starts from: a horned, winged stone creature with its head in its hands" width="720" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="turns-copy">
+          <p class="turns-who">The Stryge, Notre‑Dame de Paris</p>
+          <h2 id="stryge-title">From one picture to the gallery of Notre‑Dame</h2>
+          <p>An AI‑made picture of the famous chimera became a 3D model, got its stone and took its place on the cathedral.</p>
+          <a class="cta cta-line" href="/design/notre-dame/">See Notre‑Dame</a>
+        </div>
+        <ol class="turns-steps">
+          <li class="is-on">Picture</li><li>Mesh</li><li>Shape</li><li>Stone</li><li>In place</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="asks" aria-labelledby="asks-title">
+      <div class="head">
+        <h2 id="asks-title">Three AI apps to try in your browser</h2>
+        <p>Two of them work inside your model. They read freely, but every edit waits for a yes.</p>
+      </div>
+      <div class="asks-pair">
+        <a class="asks-item" href="/automation/plugins/revit-mcp/#try-demo">
+          <div class="asks-window">
+            <img src="/automation/dialogs/architech-mcp-connector/revit-mcp/D441-home-dark.webp" srcset="/automation/dialogs/architech-mcp-connector/revit-mcp/D441-home-dark-720.webp 720w, /automation/dialogs/architech-mcp-connector/revit-mcp/D441-home-dark.webp 1040w" sizes="(max-width: 860px) 92vw, 46vw" alt="The Connector window in Revit: reading is automatic, editing asks first, deleting needs a confirmation" width="1040" height="680" loading="lazy" decoding="async">
+            <img class="asks-dialog" src="/automation/dialogs/architech-mcp-connector/revit-mcp/D450-review-reversible-dark.webp" alt="The review dialog, asking to approve one change" width="458" height="255" loading="lazy" decoding="async">
+          </div>
+          <h3>ArchiTECH MCP Connector</h3>
+          <p>Lets AI apps work in Revit, Rhino, SketchUp, AutoCAD and Blender.</p>
+          <span class="asks-go">Try it in your browser</span>
+        </a>
+        <a class="asks-item" href="/automation/plugins/architech-assistant/#try-demo">
+          <div class="asks-window asks-chat">
+            <img src="/automation/media/assistant/chat-ask.webp" alt="The Assistant lists the six doors on Level 2 without a fire rating" width="840" height="470" loading="lazy" decoding="async">
+            <img class="asks-answer" src="/automation/media/assistant/chat-change.webp" alt="After a yes, it sets the rating on all six doors and reads them back" width="840" height="430" loading="lazy" decoding="async">
+          </div>
+          <h3>ArchiTECH Assistant</h3>
+          <p>Ask the open Revit model a question, then let it make the change.</p>
+          <span class="asks-go">Try it in your browser</span>
+        </a>
+        <a class="asks-item asks-wide" href="/automation/plugins/architech-i3d/#try-demo">
+          <div class="asks-window asks-made">
+            <img src="/img/home-i3d-gargoyle-1200.webp" srcset="/img/home-i3d-gargoyle-640.webp 640w, /img/home-i3d-gargoyle-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" alt="The 3D model ArchiTECH I3D made: a stone gargoyle for Notre‑Dame, seen from another side" width="1200" height="1029" loading="lazy" decoding="async">
+            <img class="asks-from" src="/img/home-i3d-gargoyle-picture-360.webp" alt="The one picture it was made from" width="360" height="266" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <h3>ArchiTECH I3D</h3>
+            <p>One picture in, a 3D model at real size out, on your own computer. It made this gargoyle from the picture in the corner. The model goes into Revit, SketchUp, Rhino, 3ds Max or AutoCAD.</p>
+            <span class="asks-go">Try it in your browser</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="wall" aria-labelledby="wall-title">
+      <div class="wall-view" aria-hidden="true">
+        <div class="wall-plane">
+          <div><img src="/automation/dialogs/real/sheet-manager-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/arch-sentinel/model-health/D419-findings-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/graphic-overviews-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/arch-folio/sheet-export/D072-main-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/view-manager-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/match-opening-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"></div>
+          <div><img src="/automation/dialogs/arch-forge/parameter-manager/D207-parameters-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/room-to-view-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/arch-sentinel/warnings-inspector/D366-warnings-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/template-manager-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/compliance-guard-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/structural-qa-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"></div>
+          <div><img src="/automation/dialogs/real/auto-dimension-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/arch-folio/template-manager/D120-transfer-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/family-name-editor-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/arch-sentinel/workset-manager/D404-workset-rows-dark-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/update-schedule-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><img src="/automation/dialogs/real/detail-view-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+      <div class="wall-copy">
+        <h2 id="wall-title">{{revitTools}} Revit add-ins for the repeats</h2>
+        <p>Sheets, parameters, finishes, warnings: the same clicks on every project. These are the real windows.</p>
+        <div class="actions">
+          <a class="cta cta-solid" href="/automation/plugins/">See all {{products}} products</a>
+          <a class="cta cta-line" href="/automation/demos/">Look inside the windows</a>
+        </div>
+      </div>
     </section>
 
     <section class="work" aria-labelledby="work-title">
@@ -201,26 +292,6 @@
           <img src="/automation/dialogs/architech-mcp-connector/revit-mcp/D441-home-dark.webp" alt="The ArchiTECH MCP Connector, which lets AI apps work in Revit and asks before it changes anything" width="1040" height="680" loading="lazy" decoding="async">
         </li>
       </ul>
-    </section>
-
-    <section class="tools" aria-labelledby="tools-title">
-      <div class="head">
-        <h2 id="tools-title">Then I automate the repeats</h2>
-        <p>Numbering sheets, filling parameters, checking a model: the same clicks on every project. So I wrote {{revitTools}} Revit add-ins that do them, {{desktopAppsPhrase}} and {{connectorsPhrase}}. These are their real windows.</p>
-      </div>
-      <ul class="windows">
-        <li><a href="/automation/demos/room-to-view/">
-          <img src="/automation/dialogs/real/room-to-view.webp" srcset="/automation/dialogs/real/room-to-view-720.webp 720w, /automation/dialogs/real/room-to-view.webp 1180w" sizes="(max-width: 860px) 92vw, 60vw" alt="The Room to View window with a list of rooms to make views for" width="1180" height="820" loading="lazy" decoding="async">
-          <strong>Room to View</strong><span>Plans, elevations and sheets for every ticked room</span></a></li>
-        <li><a href="/automation/demos/parameter-manager/">
-          <img src="/automation/dialogs/arch-forge/parameter-manager/D207-parameters-dark.webp" srcset="/automation/dialogs/arch-forge/parameter-manager/D207-parameters-dark-720.webp 720w, /automation/dialogs/arch-forge/parameter-manager/D207-parameters-dark.webp 1240w" sizes="(max-width: 860px) 92vw, 30vw" alt="The Parameter Manager window with a table of project parameters" width="1240" height="660" loading="lazy" decoding="async">
-          <strong>Parameter Manager</strong><span>Define and bind project parameters</span></a></li>
-        <li><a href="/automation/plugins/architech-i3d/#try-demo">
-          <img src="/img/home-i3d-chair-1060.webp" srcset="/img/home-i3d-chair-640.webp 640w, /img/home-i3d-chair-1060.webp 1060w" sizes="(max-width: 860px) 92vw, 30vw" alt="ArchiTECH I3D: the 3D preview of a lounge chair made from one product photo" width="1060" height="778" loading="lazy" decoding="async">
-          <strong>ArchiTECH I3D</strong><span>One product photo, now a sized 3D chair</span></a></li>
-      </ul>
-      <p class="tools-try">Try three of them in your browser: <a href="/automation/plugins/architech-i3d/#try-demo">I3D</a>, <a href="/automation/plugins/architech-assistant/#try-demo">the Assistant</a> and <a href="/automation/plugins/revit-mcp/#try-demo">the MCP Connector</a>.</p>
-      <a class="cta cta-line" href="/automation/plugins/">See all {{products}} products</a>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -318,7 +389,7 @@
         </svg>
       </a>
       <a class="ax-foot-top" href="#top">Back to top</a>
-      <p>Portfolio of Navneet Singh, New Delhi. All images are visualisations, not photographs. Autodesk and Revit are trademarks of Autodesk, Inc.</p>
+      <p>Portfolio of Navneet Singh, New Delhi. All images are visualisations, not photographs. Some are finished with AI. Autodesk and Revit are trademarks of Autodesk, Inc.</p>
     </div>
     <!-- HOOK(contact-form): Navneet has not chosen a form service. Do not post this anywhere and do not add analytics. -->
     <div id="contact-form" data-form="unconfigured" hidden></div>
@@ -329,38 +400,113 @@
       // The type files wait until the opening picture has painted, so they are not on the critical path.
       const fonts = document.getElementById('site-fonts');
       const line = document.querySelector('.hero-line');
-      const real = document.querySelector('.hero-real img');
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       const ready = image => image.complete ? Promise.resolve() : new Promise(done => ['load', 'error'].forEach(type => image.addEventListener(type, done, { once: true })));
       ready(line).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { fonts.media = 'all'; })));
 
-      // The opening: the drawing turns into the finished image once, then follows the visitor's hand.
+      // The opening: a drawing turns into the finished image, then follows the visitor's hand.
       const stage = document.querySelector('[data-draw]');
       const input = stage.querySelector('input');
-      let run = 0;
-      const set = at => stage.style.setProperty('--at', at + '%');
-      input.addEventListener('input', () => { cancelAnimationFrame(run); run = 0; set(input.value); });
+      const scenes = [...stage.querySelectorAll('.hero-scene')];
+      const names = [...stage.querySelectorAll('.hero-names button')];
+      const link = stage.querySelector('.hero-names a');
+      const credit = stage.querySelector('.hero-credit');
+      const pictures = scene => Promise.all([...scene.querySelectorAll('img')].map(ready));
+      let at = 40, run = 0, on = 0, turn = 0, next = 0;
+      const set = value => { at = Number(value); input.value = at; stage.style.setProperty('--at', at + '%'); };
+      const slide = (to, ms, wait = 0) => new Promise(done => {
+        cancelAnimationFrame(run);
+        if (still.matches) { set(to); done(); return; }
+        const from = at, start = performance.now() + wait;
+        const step = now => {
+          const t = Math.min(1, Math.max(0, (now - start) / ms));
+          set(from + (to - from) * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+          if (t < 1) run = requestAnimationFrame(step); else done();
+        };
+        run = requestAnimationFrame(step);
+      });
+      const show = async index => {
+        clearTimeout(next);
+        if (index === on) return;
+        const mine = ++turn;
+        on = index;
+        names.forEach((name, i) => name.setAttribute('aria-pressed', i === index));
+        link.href = names[index].dataset.to;
+        scenes[index].hidden = false;
+        await Promise.all([pictures(scenes[index]), slide(100, 900)]);
+        if (mine !== turn) return;
+        scenes.forEach((scene, i) => scene.classList.toggle('is-on', i === index));
+        credit.hidden = index !== 1;
+        slide(40, 2000, 450);
+      };
+      names.forEach((name, index) => name.addEventListener('click', () => show(index)));
+      input.addEventListener('input', () => { clearTimeout(next); cancelAnimationFrame(run); set(input.value); });
       if (!still.matches) {
         set(100);
-        Promise.all([ready(line), ready(real)]).then(() => {
-          if (input.value !== '40') { set(input.value); return; }
-          const start = performance.now() + 500;
-          const step = now => {
-            const t = Math.min(1, Math.max(0, (now - start) / 2200));
-            set(100 - 60 * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
-            run = t < 1 ? requestAnimationFrame(step) : 0;
-          };
-          run = requestAnimationFrame(step);
+        pictures(scenes[0]).then(() => slide(40, 2200, 500)).then(() => {
+          // Once, if nobody has touched the picture: the second building.
+          next = setTimeout(() => { if (scrollY < innerHeight / 2 && !document.hidden) show(1); }, 5000);
         });
       }
+
+      // The Stryge: scrolling builds it from the picture, turns it and puts it on the gallery.
+      {
+        const turns = document.querySelector('[data-turns]');
+        const stage = turns.querySelector('.turns-stage');
+        const canvas = turns.querySelector('canvas');
+        const steps = [...turns.querySelectorAll('.turns-steps li')];
+        const COUNT = 60, frames = [];
+        const wide = matchMedia('(max-width: 860px)').matches ? 400 : 720, tall = wide * 1.25;
+        const pen = canvas.getContext('2d');
+        canvas.width = wide; canvas.height = tall;
+        const part = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
+        const loaded = index => frames[index] && frames[index].complete && frames[index].naturalWidth;
+        let shown = -1;
+        const paint = () => {
+          const box = turns.getBoundingClientRect();
+          const p = still.matches ? 1 : part(-box.top, 0, box.height - innerHeight);
+          const q = part(p, .04, .74), r = part(p, .75, .93);
+          let index = Math.round(q * (COUNT - 1));
+          while (index > 0 && !loaded(index)) index--;
+          if (index !== shown && loaded(index)) {
+            shown = index;
+            pen.clearRect(0, 0, wide, tall);
+            pen.drawImage(frames[index], 0, 0, wide, tall);
+            // The picture gives way from the floor up, as the mesh rises.
+            stage.style.setProperty('--gone', `${part(index, 0, (COUNT - 1) * .17) * 112 - 12}%`);
+          }
+          // The gallery appears around the statue, then the view steps back.
+          stage.style.setProperty('--place', part(r, 0, .5));
+          stage.style.setProperty('--model', 1 - part(r, .3, .6));
+          stage.style.setProperty('--back', r * r * (3 - 2 * r));
+          const step = q < .03 ? 0 : q < .25 ? 1 : q < .46 ? 2 : r < .15 ? 3 : 4;
+          steps.forEach((item, i) => { item.classList.toggle('is-on', i === step); item.classList.toggle('is-done', i < step); });
+        };
+        new IntersectionObserver((entries, observer) => {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          const load = i => { const image = new Image(); image.onload = paint; image.src = `/img/home-stryge/${String(i).padStart(2, '0')}-${wide}.webp`; frames[i] = image; };
+          paint();
+          if (still.matches) return;
+          // Every fourth frame first, so the movement is there early.
+          for (const start of [0, 2, 1, 3]) for (let i = start; i < COUNT; i += 4) load(i);
+          let waiting = false;
+          addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; paint(); }); } }, { passive: true });
+          addEventListener('resize', paint);
+        }, { rootMargin: '120% 0px' }).observe(turns);
+      }
+
+      // The windows arrive when they come into view.
+      const arrive = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); arrive.unobserve(entry.target); } }), { threshold: .45 });
+      document.querySelectorAll('.asks-window').forEach(element => arrive.observe(element));
 
       // What I bring: pointing at a line, or tabbing to it, shows its picture.
       document.querySelectorAll('[data-pick]').forEach(list => {
         const items = [...list.children];
-        const show = item => items.forEach(other => other.classList.toggle('is-on', other === item));
+        const pick = item => items.forEach(other => other.classList.toggle('is-on', other === item));
         items.forEach(item => {
-          item.addEventListener('pointerenter', () => show(item));
-          item.addEventListener('focusin', () => show(item));
+          item.addEventListener('pointerenter', () => pick(item));
+          item.addEventListener('focusin', () => pick(item));
         });
       });
     })();
