@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p3'
+const VERSION = 'p4'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -84,13 +84,13 @@ const THIRD = '(max-width: 800px) 45vw, 30vw'
 const grows = project => `style="view-transition-name: project-${project.slug}"`
 
 // Views of a building and the plan that shows where each was seen from. Used on the index and inside pages.
-function walk(project, { plan, stops }, link = false, grow = link) {
+function walk(project, { plan, stops, upright = false, frame }, link = false, grow = link) {
   if (!plan || !stops?.length) fail(project, 'a "walk" needs "plan" and "stops"')
-  const views = stops.map((stop, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, stop, '(max-width: 900px) 133vw, 74vw')}</div>`).join('\n          ')
+  const views = stops.map((stop, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, stop, upright ? '(max-width: 900px) 92vw, 46vw' : '(max-width: 900px) 133vw, 74vw')}</div>`).join('\n          ')
   const dots = stops.map((stop, i) => `<button type="button" class="walk-dot" tabindex="-1" data-stop="${i}" style="--u:${stop.x};--v:${stop.y};--turn:${stop.facing ?? 0}deg"${i ? '' : ' data-on'}></button>`).join('')
   const names = stops.map((stop, i) => `<button type="button" data-stop="${i}" aria-pressed="${i === 0}">${esc(stop.label)}</button>`).join('\n          ')
   const tag = link ? `a class="walk-stage" href="${project.url}"${grow ? ` ${grows(project)}` : ''}` : 'div class="walk-stage"'
-  return `<div class="walk" data-walk>
+  return `<div class="walk${upright ? ' walk-upright' : ''}" data-walk${frame ? ` style="--frame:${frame.join(' / ')}"` : ''}>
         <${tag}>
           ${views}
         </${link ? 'a' : 'div'}>
@@ -253,6 +253,36 @@ const blocks = {
         <span class="pj-tag">${esc(before.label)}</span><span class="pj-tag pj-tag-r">${esc(after.label)}</span>
       </div>`,
   walk: (project, block) => walk(project, block),
+  // One picture at a time in a fixed frame, chosen by name: a set of drawings, or the stages of one view.
+  // "sets" holds one or more frames; "half": true puts two side by side.
+  switch: (project, block) => block.sets.map(set => {
+    const [w, h] = set.ratio
+    return `<figure class="${set.half ? 'pj-half' : 'pj-full'}">
+        <div class="walk walk-only${set.drawing ? ' walk-drawing' : ''}" data-walk style="--frame:${w} / ${h}">
+          <div class="walk-stage">
+            ${set.items.map((item, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, item, set.half ? HALF : FULL)}</div>`).join('\n            ')}
+          </div>
+          ${set.items.length < 2 ? '' : `<div class="walk-names" role="group" aria-label="${esc(set.title ?? block.heading)}: choose a picture">
+            ${set.items.map((item, i) => `<button type="button" data-stop="${i}" aria-pressed="${i === 0}">${esc(item.label)}</button>`).join('\n            ')}
+          </div>`}
+        </div>
+        ${caption(set)}
+      </figure>`
+  }).join('\n      '),
+  // A model to turn by hand: "frames" pictures, /img/<slug>/<image>-00.webp and on, one full turn. The range input is the control.
+  // "beside" is a picture next to it.
+  turn: (project, block) => {
+    const base = `/img/${project.slug}/${block.image}-`
+    for (let i = 0; i < block.frames; i++) if (!existsSync(join(project.root, `${base}${String(i).padStart(2, '0')}.webp`))) fail(project, `${base}${String(i).padStart(2, '0')}.webp is missing`)
+    const [w, h] = webpSize(join(project.root, `${base}00.webp`))
+    const turn = `<div class="pj-turn" data-turn="${base}" data-frames="${block.frames}" style="--frame:${w} / ${h}">
+        <img src="${base}00.webp" width="${w}" height="${h}" alt="${esc(block.alt)}" loading="lazy" decoding="async">
+        <input type="range" min="0" max="${block.frames - 1}" value="0" step="1" aria-label="Turn the model" hidden>
+        <p aria-hidden="true" hidden>Drag to turn</p>
+      </div>`
+    return block.beside ? `<figure class="pj-half">${turn}${caption(block)}</figure>
+      <figure class="pj-half">${picture(project, block.beside, HALF)}${caption(block.beside)}</figure>` : turn
+  },
   text: (project, block) => `<div class="pj-text">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</div>`,
 }
 
@@ -268,15 +298,24 @@ export function nextProject(projects, project) {
     </nav>`
 }
 
+const anchor = name => name.normalize('NFD').replace(/[^\w ]/g, '').trim().toLowerCase().replace(/ +/g, '-')
+
 export function renderProject(projects, project, shell) {
   const { lead, facts = [], blocks: list = [], note, metaTitle, description } = project.page
   const groups = list.map(block => {
     if (!Object.hasOwn(blocks, block.type ?? '')) fail(project, `block "${block.type}" is not one of ${Object.keys(blocks).join(', ')}`)
+    const id = block.nav ? ` id="${anchor(block.nav)}"` : ''
     return `
-    <section class="pj-group${block.type === 'enter' ? ' pj-desk' : ''}">
-      ${block.heading ? `<h2>${esc(block.heading)}</h2>\n      ` : ''}${blocks[block.type](project, block)}
+    <section class="pj-group${block.type === 'enter' ? ' pj-desk' : ''}${block.sub ? ' pj-sub' : ''}"${id}>
+      ${block.heading ? `<${block.sub ? 'h3' : 'h2'}>${esc(block.heading)}</${block.sub ? 'h3' : 'h2'}>\n      ` : ''}${block.intro ? `<p class="pj-intro">${esc(block.intro)}</p>\n      ` : ''}${blocks[block.type](project, block)}
     </section>`
   }).join('')
+  // Blocks with "nav" are the chapters of a long page; their names stand under the facts.
+  const chapters = list.filter(block => block.nav)
+  const contents = chapters.length ? `
+    <nav class="pj-contents" aria-label="On this page">
+      ${chapters.map(block => `<a href="#${anchor(block.nav)}">${esc(block.nav)}</a>`).join('\n      ')}
+    </nav>` : ''
   const { background, text, accent } = project.theme ?? {}
   const style = [background && `--paper:${background}`, text && `--ink:${text}`, accent && `--brass-ink:${accent}`].filter(Boolean).join(';')
   const share = `/img/${project.slug}/share-1200x630.jpg`
@@ -298,7 +337,7 @@ export function renderProject(projects, project, shell) {
     </figure>
     <dl class="pj-facts">
       ${facts.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('\n      ')}
-    </dl>${groups}${note ? `
+    </dl>${contents}${groups}${note ? `
     <section class="pj-note">
       <h2>${esc(note.heading)}</h2>
       ${note.paragraphs.map(line => `<p>${esc(line)}</p>`).join('\n      ')}

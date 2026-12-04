@@ -41,9 +41,13 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 | `grid` | Three in a row, for close-ups |
 | `steps` | Numbered stages, such as drawing, model, finished image |
 | `compare` | `before` and `after` with a slider, each with a `label`. Same camera |
-| `walk` | The plan walk, inside the page |
+| `walk` | The plan walk, inside the page. `"upright": true` for 4:5 views beside a larger plan, `"frame": [3, 2]` for another picture format |
+| `switch` | One picture at a time, chosen by name: drawings, or the stages of one view. `sets`, each with `ratio`, `items` (`image`, `label`, `alt`) and, if wanted, `title`, `text`, `"half": true`, `"drawing": true` (drawings on white paper take the page colour) |
+| `turn` | A model to turn by dragging: `image` and `frames`, pictures `<image>-00.webp` and on, one full turn. `beside` puts a picture next to it |
 | `text` | `paragraphs` |
 | `enter` | One picture and `text` that lead to the project's 3D page (below) |
+
+On a long page, `"nav": "Architecture"` makes a block a chapter: its name appears in a row of links under the facts. `"sub": true` gives a block a smaller heading, for parts of a chapter. `intro` is a short paragraph under the heading.
 
 `theme` gives the page its own colours: `{"background": "#1d2422", "text": "#eef0ea", "accent": "#c9a36a"}`. Check that the text is easy to read.
 

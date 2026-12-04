@@ -52,7 +52,7 @@
 /* walk: the view, and the plan that says where it was seen from */
 .walk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px clamp(16px, 2.4vw, 36px); }
 .show-walk .walk { margin-top: clamp(24px, 4vh, 44px); }
-.walk-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--paper-2); }
+.walk-stage { position: relative; display: block; overflow: hidden; aspect-ratio: var(--frame, 16 / 9); background: var(--paper-2); }
 .walk-view { position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease); }
 .walk-view.is-on, .walk:not(:has(.is-on)) .walk-view:first-child { opacity: 1; }
 .walk .walk-view img { height: 100%; object-fit: cover; }
@@ -69,6 +69,16 @@
 .walk-names button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 400 1.02rem/1.2 var(--sans); white-space: nowrap; cursor: pointer; text-decoration: underline transparent 2px; text-underline-offset: 7px; transition: color .24s, text-decoration-color .24s; }
 .walk-names button:hover { color: var(--ink); text-decoration-color: var(--stone); }
 .walk-names button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--brass); }
+
+/* upright views beside a larger plan */
+.walk-upright { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.walk-upright .walk-stage { aspect-ratio: 4 / 5; }
+.walk-upright .walk-plan { width: min(100%, 560px); justify-self: center; }
+/* a frame without a plan: drawings, or the stages of one view */
+.walk-only { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.walk-only .walk-stage { aspect-ratio: var(--frame); }
+.walk-drawing .walk-stage { background: none; }
+.walk .walk-view:is(.walk-drawing *) img { object-fit: contain; background: none; mix-blend-mode: multiply; }
 
 /* wide and trio */
 .wide-stage { display: block; }
@@ -120,6 +130,20 @@
 .pj-steps figcaption { display: grid; gap: 4px; }
 .pj-steps strong { font: 500 1.5rem/1.2 var(--serif); }
 .pj-steps span { color: var(--ink-2); }
+.pj-contents { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.6vw, 40px); width: min(1400px, calc(100% - 2 * var(--gut))); margin: clamp(20px, 3vh, 32px) auto 0; }
+.pj-contents a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 400 1.05rem/1.2 var(--sans); text-decoration: underline var(--stone) 1px; text-underline-offset: 7px; transition: text-decoration-color .24s; }
+.pj-contents a:hover { text-decoration-color: var(--brass); }
+.pj-group[id] { scroll-margin-top: 96px; }
+.pj-group.pj-sub { margin-top: clamp(48px, 8vh, 88px); }
+.pj-sub > h3 { margin: 0 0 calc(-1 * clamp(8px, 1.5vh, 20px)); font: 500 clamp(1.6rem, 2.6vw, 2.3rem)/1.15 var(--serif); }
+.pj-intro { margin: 0; max-width: 58ch; font-size: clamp(1.05rem, 1.2vw, 1.18rem); line-height: 1.55; color: var(--ink-2); }
+.pj-turn { position: relative; aspect-ratio: var(--frame); }
+.pj .pj-turn img { width: 100%; height: 100%; object-fit: contain; background: none; }
+.pj-turn input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.pj-turn input:active { cursor: grabbing; }
+.pj-turn p { position: absolute; left: 50%; bottom: 12px; margin: 0; translate: -50% 0; padding: 6px 14px; background: rgba(23, 19, 17, .78); color: #f3eee6; pointer-events: none; transition: opacity .4s; }
+.pj-turn.is-turned p { opacity: 0; }
+.pj-turn:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
 .pj-text p { max-width: 62ch; margin: 0 0 1em; font-size: 1.15rem; }
 .pj-note { display: grid; gap: 14px; margin-top: clamp(64px, 11vh, 120px); }
 .pj-note p { margin: 0; max-width: 68ch; }
@@ -138,6 +162,9 @@
   .walk-plan { width: auto; aspect-ratio: var(--plan); }
   .walk .walk-wide { display: block; }
   .walk .walk-tall { display: none; }
+  .walk-upright .walk-stage { margin-inline: 0; aspect-ratio: 4 / 5; }
+  .walk-upright .walk-plan { width: auto; }
+  .walk-only .walk-stage { margin-inline: 0; aspect-ratio: var(--frame); }
   .walk-dot { --north: 0deg; left: calc(var(--u) * 100%); top: calc(var(--v) * 100%); }
   .walk-dot[data-on]::after { width: 46px; height: 46px; margin-top: -23px; }
   .walk-names { grid-row: 2; flex-wrap: nowrap; gap: 22px; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scrollbar-width: none; }

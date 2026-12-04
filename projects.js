@@ -43,6 +43,49 @@
     set();
   });
 
+  // Turn: pulling across the picture turns the model. The frames load when the model comes near, the turn starts at once with those that are there.
+  document.querySelectorAll('[data-turn]').forEach(box => {
+    const [img, input, hint] = [box.querySelector('img'), box.querySelector('input'), box.querySelector('p')];
+    const count = Number(box.dataset.frames);
+    const frames = Array.from({ length: count }, (_, i) => `${box.dataset.turn}${String(i).padStart(2, '0')}.webp`);
+    const ready = new Map();
+    const show = () => {
+      const want = Number(input.value) % count;
+      for (let d = 0; d <= count / 2; d++) {                       // the nearest frame that has loaded
+        const hit = ready.get((want + d) % count) ?? ready.get((want - d + count) % count);
+        if (hit) { if (img.src !== hit.src) img.src = hit.src; return; }
+      }
+    };
+    const load = i => {
+      const frame = new Image();
+      frame.src = frames[i];
+      return frame.decode().then(() => { ready.set(i, frame); show(); }, () => {});
+    };
+    // Pulling moves the model under the finger, wherever the pull starts; arrow keys use the input itself.
+    let from = null;
+    input.addEventListener('pointerdown', event => { from = { x: event.clientX, value: Number(input.value) }; });
+    const pull = event => {
+      if (!from) return;
+      const turn = from.value - (event.clientX - from.x) / box.clientWidth * count;
+      input.value = String(((Math.round(turn) % count) + count) % count);
+      if (Math.abs(event.clientX - from.x) > 8) box.classList.add('is-turned');
+      show();
+    };
+    addEventListener('pointermove', pull, { passive: true });
+    input.addEventListener('input', () => { if (from) input.value = String(from.value); else { box.classList.add('is-turned'); show(); } });
+    addEventListener('pointerup', event => { pull(event); from = null; });
+    addEventListener('pointercancel', () => { from = null; });        // the visitor is scrolling the page
+    const start = new IntersectionObserver(async entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      start.disconnect();
+      const order = [4, 2, 1].flatMap(step => frames.map((_, i) => i).filter(i => i % step === 0 && (step === 4 || i % (step * 2))));
+      await load(0);
+      input.hidden = hint.hidden = false;
+      for (let i = 0; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).filter(n => n).map(load));
+    }, { rootMargin: '600px' });
+    start.observe(box);
+  });
+
   // Dusk: evening falls while the picture crosses the screen. With reduced motion it stays day.
   const dusks = [...document.querySelectorAll('[data-dusk]')];
   if (!dusks.length) return;

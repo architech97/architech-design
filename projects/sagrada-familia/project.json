@@ -49,7 +49,7 @@
       ],
       [
         "My role",
-        "Research, 3D reconstruction, visualisation and presentation"
+        "Research, 3D reconstruction, drawings, visualisation and presentation"
       ],
       [
         "Scale",
@@ -57,20 +57,80 @@
       ],
       [
         "Deliverables",
-        "One model inside and out, with the city around it, and seventeen finished views"
+        "One model inside and out with the city around it, its plan, sections and elevations, and 28 views"
       ]
     ],
     "blocks": [
       {
         "type": "pictures",
-        "heading": "In the city",
+        "nav": "City and landscape",
+        "heading": "City and landscape",
+        "intro": "The basilica fills one block of the Eixample. A park lies on either side, and the planned stairs bridge the street in front of the main entrance.",
         "items": [
           {
             "image": "city",
-            "alt": "Aerial view of the finished basilica between its two parks, in the grid of Barcelona",
-            "title": "Two parks, one block",
-            "text": "The basilica fills one block of the Eixample, with a park on either side."
+            "alt": "Aerial view of the finished basilica between its two parks, in the grid of Barcelona"
           },
+          {
+            "image": "site",
+            "alt": "The basilica, its two parks and the surrounding blocks from straight above, with scale bar and north arrow",
+            "title": "Site plan",
+            "text": "Taken straight from the model. Plaça de la Sagrada Família is above, Plaça de Gaudí with its pond below, the Glory stairs to the left."
+          }
+        ]
+      },
+      {
+        "type": "walk",
+        "sub": true,
+        "heading": "Round the basilica",
+        "frame": [
+          3,
+          2
+        ],
+        "plan": {
+          "image": "site",
+          "ratio": 1.5
+        },
+        "stops": [
+          {
+            "label": "Above the Glory stairs",
+            "image": "stairs",
+            "alt": "The Glory stairs, the basilica and the city from above the houses in the south",
+            "x": 0.1441,
+            "y": 0.224,
+            "facing": 30.4
+          },
+          {
+            "label": "Passion square",
+            "image": "plaza",
+            "alt": "The Passion side and the square in front of it from above the trees",
+            "x": 0.4062,
+            "y": 0.0301,
+            "facing": 73.0
+          },
+          {
+            "label": "Towards the sea",
+            "image": "sea",
+            "alt": "Aerial view over the basilica and the city towards the sea",
+            "x": 0.9692,
+            "y": 0.0399,
+            "facing": 148.7
+          },
+          {
+            "label": "Towards the hills",
+            "image": "hills",
+            "alt": "The basilica rising from the city with the hills behind",
+            "x": 0.0306,
+            "y": 0.7651,
+            "facing": 337.5
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "sub": true,
+        "heading": "From the street",
+        "items": [
           {
             "image": "pond",
             "alt": "The Nativity front and all the towers seen across the pond of Plaça de Gaudí",
@@ -84,61 +144,203 @@
             "title": "From Avinguda de Gaudí",
             "text": "The towers step up towards the centre: apostles, evangelists, Mary, Jesus.",
             "half": true
+          }
+        ]
+      },
+      {
+        "type": "switch",
+        "nav": "Architecture",
+        "heading": "Architecture",
+        "intro": "Plan, sections and elevations are cut straight from the model. Sections and elevations share one scale.",
+        "sets": [
+          {
+            "ratio": [
+              168,
+              116
+            ],
+            "drawing": true,
+            "title": "Floor plan",
+            "text": "Five aisles and a transept, with the altar under the apse on the right. Cut three metres above the floor.",
+            "items": [
+              {
+                "image": "drawing-plan",
+                "label": "Plan",
+                "alt": "Floor plan of the basilica with five aisles, transept, apse and the three porches, with scale bar and north arrow"
+              }
+            ]
           },
           {
-            "image": "sea",
-            "alt": "Aerial view over the basilica and the city towards the sea",
-            "title": "Towards the sea",
-            "text": "From the north-west, over the roofs of the Eixample to the harbour."
+            "ratio": [
+              176,
+              195
+            ],
+            "half": true,
+            "drawing": true,
+            "title": "Sections",
+            "text": "Nave vaults at 45 m, crossing at 60 m, apse at 75 m, and the hollow towers above them.",
+            "items": [
+              {
+                "image": "drawing-section-long",
+                "label": "Along the nave",
+                "alt": "Section along the nave with the branching columns, the crossing, the apse and the towers of Jesus and Mary"
+              },
+              {
+                "image": "drawing-section-cross",
+                "label": "Across the transept",
+                "alt": "Section across the transept with the tower of Jesus above the crossing"
+              }
+            ]
+          },
+          {
+            "ratio": [
+              176,
+              195
+            ],
+            "half": true,
+            "drawing": true,
+            "title": "Elevations",
+            "text": "Twelve towers for the apostles, four for the evangelists, one for Mary, one for Jesus.",
+            "items": [
+              {
+                "image": "drawing-elevation-nativity",
+                "label": "Nativity",
+                "alt": "Elevation of the Nativity side"
+              },
+              {
+                "image": "drawing-elevation-passion",
+                "label": "Passion",
+                "alt": "Elevation of the Passion side"
+              },
+              {
+                "image": "drawing-elevation-glory",
+                "label": "Glory",
+                "alt": "Elevation of the Glory front"
+              },
+              {
+                "image": "drawing-elevation-apse",
+                "label": "Apse",
+                "alt": "Elevation of the apse"
+              }
+            ]
           }
         ]
       },
       {
         "type": "pictures",
-        "heading": "Inside",
+        "nav": "Façades",
+        "heading": "Façades",
+        "intro": "Three fronts for birth, death and glory. Each has its own stone, its own sculptors and four bell towers.",
         "items": [
           {
+            "image": "front-nativity",
+            "alt": "The Nativity front with its brown stone portals, green cypress and the pale central towers behind",
+            "title": "Nativity front",
+            "text": "The oldest front, the only one Gaudí saw rise. Three portals under a cypress full of white doves.",
+            "half": true
+          },
+          {
+            "image": "detail-nativity",
+            "alt": "Carved figures and stalactite-like stone round the portals of the Nativity front",
+            "title": "Nativity portals",
+            "text": "Stone that seems to drip, with figures in every niche.",
+            "half": true
+          },
+          {
+            "image": "front-passion",
+            "alt": "The Passion front with leaning bone-like columns under a steep gable",
+            "title": "Passion front",
+            "text": "Bare stone. Six leaning columns hold the porch, eighteen smaller ones the gable above it.",
+            "half": true
+          },
+          {
+            "image": "detail-passion",
+            "alt": "Angular stone figures between the leaning columns of the Passion front",
+            "title": "Passion porch",
+            "text": "The last days of Christ, told in hard-edged figures.",
+            "half": true
+          },
+          {
+            "image": "front-glory",
+            "alt": "The planned Glory front with a porch of branching columns, hanging lanterns and broad stairs",
+            "title": "Glory front",
+            "text": "The main entrance, still to be built. The porch and its lanterns follow the published design.",
+            "half": true
+          },
+          {
+            "image": "detail-glory",
+            "alt": "Porch of the Glory front with branching columns and gold letters on the lanterns above",
+            "title": "Glory porch",
+            "text": "The words of the Creed run round the lanterns.",
+            "half": true
+          }
+        ]
+      },
+      {
+        "type": "walk",
+        "nav": "Interior",
+        "heading": "Interior",
+        "upright": true,
+        "intro": "Columns branch like trees and carry the vaults. The glass is blue and green to the east for the morning, orange and red to the west for the evening.",
+        "plan": {
+          "image": "plan",
+          "ratio": 1.4483
+        },
+        "stops": [
+          {
+            "label": "Nave",
             "image": "nave",
             "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse",
-            "title": "Nave",
-            "text": "Columns branch like trees and carry vaults 45 m above the floor.",
-            "half": true
+            "x": 0.3714,
+            "y": 0.5,
+            "facing": 0.0
           },
           {
+            "label": "Altar",
             "image": "altar",
             "alt": "Visitors in front of the altar steps, with the golden apse rising behind",
-            "title": "Altar",
-            "text": "Beyond the red columns of the crossing, the apse climbs to 75 m.",
-            "half": true
+            "x": 0.494,
+            "y": 0.5,
+            "facing": 0.0
           },
           {
+            "label": "Passion side",
             "image": "passion",
             "alt": "The transept towards the Passion front, with warm stained glass above the door",
-            "title": "Passion side",
-            "text": "To the west the glass is yellow, orange and red, for the evening sun.",
-            "half": true
+            "x": 0.5833,
+            "y": 0.6767,
+            "facing": 270.0
           },
           {
+            "label": "Nativity side",
             "image": "nativity",
             "alt": "The transept towards the Nativity front, with blue and green stained glass above the door",
-            "title": "Nativity side",
-            "text": "To the east it is blue and green, for the morning.",
-            "half": true
+            "x": 0.5833,
+            "y": 0.3233,
+            "facing": 90.0
           },
           {
+            "label": "Evening glass",
             "image": "glass",
             "alt": "Orange light from stained glass on a stone wall, with grey columns, benches and visitors",
-            "title": "Evening glass",
-            "text": "Low sun through the west windows colours the wall and the floor.",
-            "half": true
+            "x": 0.3824,
+            "y": 0.5431,
+            "facing": 270.0
           },
           {
+            "label": "Gallery",
             "image": "choir",
             "alt": "View from a high gallery down the nave to the altar",
-            "title": "From the gallery",
-            "text": "The whole length of the nave from above the Glory door.",
-            "half": true
-          },
+            "x": 0.3482,
+            "y": 0.5,
+            "facing": 0.0
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "sub": true,
+        "heading": "Looking up",
+        "items": [
           {
             "image": "crossing",
             "alt": "View straight up at the crossing, where four red columns meet the vaults",
@@ -157,8 +359,27 @@
       },
       {
         "type": "grid",
-        "heading": "Close-ups",
+        "nav": "Details",
+        "heading": "Details",
         "items": [
+          {
+            "image": "detail-crowns",
+            "alt": "The tops of the central towers with evangelist figures, the star and the cross",
+            "title": "Crowns of the central towers",
+            "text": ""
+          },
+          {
+            "image": "detail-apostle",
+            "alt": "Stone louvres and openings of the Nativity bell towers close up",
+            "title": "Bell towers",
+            "text": ""
+          },
+          {
+            "image": "detail-flank",
+            "alt": "Windows, gables and fruit finials along the nave wall",
+            "title": "Nave wall",
+            "text": ""
+          },
           {
             "image": "detail-columns",
             "alt": "Feet of a sandstone and a granite column on the polished floor",
@@ -180,8 +401,26 @@
         ]
       },
       {
+        "type": "turn",
+        "nav": "3D model",
+        "heading": "3D model",
+        "image": "turn",
+        "frames": 40,
+        "intro": "One model holds the outside, the inside, the crypt and the city.",
+        "alt": "The whole basilica as a plain stone-coloured 3D model, seen from above the Glory stairs",
+        "title": "All round",
+        "text": "The whole building in one plain material.",
+        "beside": {
+          "image": "cutaway",
+          "alt": "The 3D model cut open along the nave, with the cut surfaces in dark red",
+          "title": "Cut open",
+          "text": "The near half is taken away. Dark red marks the inside of walls, vaults and towers."
+        }
+      },
+      {
         "type": "steps",
-        "heading": "From model to image",
+        "nav": "Model to image",
+        "heading": "From model to finished image",
         "items": [
           {
             "image": "stage-model",
@@ -204,7 +443,65 @@
         ]
       },
       {
+        "type": "switch",
+        "sub": true,
+        "heading": "The same view, three times",
+        "sets": [
+          {
+            "ratio": [
+              4,
+              5
+            ],
+            "half": true,
+            "title": "Nave",
+            "items": [
+              {
+                "image": "nave-model",
+                "label": "Model",
+                "alt": "The nave as a plain 3D model"
+              },
+              {
+                "image": "nave-render",
+                "label": "Render",
+                "alt": "Plain render of the nave"
+              },
+              {
+                "image": "nave",
+                "label": "Finished image",
+                "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
+              }
+            ]
+          },
+          {
+            "ratio": [
+              4,
+              5
+            ],
+            "half": true,
+            "title": "Nativity front",
+            "items": [
+              {
+                "image": "front-nativity-model",
+                "label": "Model",
+                "alt": "The Nativity front as a plain 3D model"
+              },
+              {
+                "image": "front-nativity-render",
+                "label": "Render",
+                "alt": "Plain render of the Nativity front"
+              },
+              {
+                "image": "front-nativity",
+                "label": "Finished image",
+                "alt": "The Nativity front with its brown stone portals, green cypress and the pale central towers behind"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "type": "compare",
+        "sub": true,
         "heading": "Render and finished image",
         "before": {
           "image": "hills-render",
@@ -222,8 +519,8 @@
       "heading": "What is exact, and what is not",
       "paragraphs": [
         "The basilica is an interpretation from published dimensions, drawings and photographs, not a survey. Tower and vault heights are within about two metres of the published figures. The Glory front and other unbuilt parts follow the published design and may still change. Four buildings opposite are left out to make room for its planned stairs.",
-        "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. Near the basilica, buildings and streets stand where they are on the map. Their facades, the trees and the people are invented.",
-        "The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. Map data © OpenStreetMap contributors."
+        "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. In the sections, the wall thickness of the towers is schematic. Near the basilica, buildings and streets stand where they are on the map. Their façades, the trees and the people are invented.",
+        "The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The drawings, the site plan, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
       ]
     }
   }
