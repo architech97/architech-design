@@ -1,0 +1,230 @@
+{
+  "order": 3,
+  "title": "Sagrada Família",
+  "place": "Barcelona",
+  "kind": "3D reconstruction",
+  "summary": "Gaudí's basilica as it will look when finished, with all eighteen towers, modelled inside and out and set in the real city.",
+  "open": "See the basilica",
+  "hero": {
+    "image": "vaults",
+    "alt": "View up from the nave into branching columns and star-shaped vaults, with the golden apse beyond"
+  },
+  "home": {
+    "image": "nave",
+    "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
+  },
+  "display": {
+    "type": "trio",
+    "pictures": [
+      {
+        "image": "nave",
+        "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
+      },
+      {
+        "image": "city",
+        "alt": "Aerial view of the finished basilica between its two parks, in the grid of Barcelona"
+      },
+      {
+        "image": "vaults",
+        "alt": "View up from the nave into branching columns and star-shaped vaults, with the golden apse beyond"
+      }
+    ]
+  },
+  "page": {
+    "metaTitle": "Sagrada Família, 3D reconstruction · ArchiTECH Design",
+    "description": "Gaudí's Sagrada Família as it will look when finished, modelled in 3D inside and out and set in Barcelona. By Navneet Singh, architect.",
+    "lead": "Gaudí's basilica as it will look when finished. The built parts follow the building, the rest follows the published design.",
+    "facts": [
+      [
+        "Project",
+        "3D reconstruction, completed state"
+      ],
+      [
+        "Location",
+        "Eixample, Barcelona"
+      ],
+      [
+        "Status",
+        "Independent study, not a commission. Every image is a visualisation, not a photograph."
+      ],
+      [
+        "My role",
+        "Research, 3D reconstruction, visualisation and presentation"
+      ],
+      [
+        "Scale",
+        "Eighteen towers, the tallest 172.5 m. Vaults at 30, 45, 60 and 75 m."
+      ],
+      [
+        "Deliverables",
+        "One model inside and out, with the city around it, and seventeen finished views"
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "pictures",
+        "heading": "In the city",
+        "items": [
+          {
+            "image": "city",
+            "alt": "Aerial view of the finished basilica between its two parks, in the grid of Barcelona",
+            "title": "Two parks, one block",
+            "text": "The basilica fills one block of the Eixample, with a park on either side."
+          },
+          {
+            "image": "pond",
+            "alt": "The Nativity front and all the towers seen across the pond of Plaça de Gaudí",
+            "title": "From the pond",
+            "text": "The Nativity front from Plaça de Gaudí. The cross on the tower of Jesus Christ stands at 172.5 m.",
+            "half": true
+          },
+          {
+            "image": "avenue",
+            "alt": "The towers rising above the houses and trees of Avinguda de Gaudí",
+            "title": "From Avinguda de Gaudí",
+            "text": "The towers step up towards the centre: apostles, evangelists, Mary, Jesus.",
+            "half": true
+          },
+          {
+            "image": "sea",
+            "alt": "Aerial view over the basilica and the city towards the sea",
+            "title": "Towards the sea",
+            "text": "From the north-west, over the roofs of the Eixample to the harbour."
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "heading": "Inside",
+        "items": [
+          {
+            "image": "nave",
+            "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse",
+            "title": "Nave",
+            "text": "Columns branch like trees and carry vaults 45 m above the floor.",
+            "half": true
+          },
+          {
+            "image": "altar",
+            "alt": "Visitors in front of the altar steps, with the golden apse rising behind",
+            "title": "Altar",
+            "text": "Beyond the red columns of the crossing, the apse climbs to 75 m.",
+            "half": true
+          },
+          {
+            "image": "passion",
+            "alt": "The transept towards the Passion front, with warm stained glass above the door",
+            "title": "Passion side",
+            "text": "To the west the glass is yellow, orange and red, for the evening sun.",
+            "half": true
+          },
+          {
+            "image": "nativity",
+            "alt": "The transept towards the Nativity front, with blue and green stained glass above the door",
+            "title": "Nativity side",
+            "text": "To the east it is blue and green, for the morning.",
+            "half": true
+          },
+          {
+            "image": "glass",
+            "alt": "Orange light from stained glass on a stone wall, with grey columns, benches and visitors",
+            "title": "Evening glass",
+            "text": "Low sun through the west windows colours the wall and the floor.",
+            "half": true
+          },
+          {
+            "image": "choir",
+            "alt": "View from a high gallery down the nave to the altar",
+            "title": "From the gallery",
+            "text": "The whole length of the nave from above the Glory door.",
+            "half": true
+          },
+          {
+            "image": "crossing",
+            "alt": "View straight up at the crossing, where four red columns meet the vaults",
+            "title": "Under the crossing",
+            "text": "Straight up from the middle. The four red columns carry the central tower.",
+            "half": true
+          },
+          {
+            "image": "nave-vault",
+            "alt": "View straight up at the skylights and mosaic lines of the nave vault",
+            "title": "Nave vault",
+            "text": "Each star lets daylight in through its centre.",
+            "half": true
+          }
+        ]
+      },
+      {
+        "type": "grid",
+        "heading": "Close-ups",
+        "items": [
+          {
+            "image": "detail-columns",
+            "alt": "Feet of a sandstone and a granite column on the polished floor",
+            "title": "Four stones",
+            "text": ""
+          },
+          {
+            "image": "detail-knots",
+            "alt": "Columns splitting into branches at oval knots below the vaults",
+            "title": "Where columns branch",
+            "text": ""
+          },
+          {
+            "image": "detail-canopy",
+            "alt": "Gilded canopy with lamps, vines and a crucifix above the altar",
+            "title": "Canopy over the altar",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "From model to image",
+        "items": [
+          {
+            "image": "stage-model",
+            "title": "Model",
+            "text": "Basilica, trees and houses in one plain material.",
+            "alt": "The basilica and the trees by the pond as a plain clay-coloured 3D model"
+          },
+          {
+            "image": "stage-render",
+            "title": "Render",
+            "text": "Stone, water and daylight, with wear on every surface.",
+            "alt": "Plain render of the basilica across the pond"
+          },
+          {
+            "image": "stage-final",
+            "title": "Finished image",
+            "text": "Light, trees, people and surfaces finished with AI, then aligned with the render.",
+            "alt": "Finished image of the basilica across the pond"
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "heading": "Render and finished image",
+        "before": {
+          "image": "hills-render",
+          "label": "Render",
+          "alt": "Plain render of the basilica and the city with the hills behind"
+        },
+        "after": {
+          "image": "hills",
+          "label": "Finished image",
+          "alt": "Finished image of the basilica and the city with the hills behind"
+        }
+      }
+    ],
+    "note": {
+      "heading": "What is exact, and what is not",
+      "paragraphs": [
+        "The basilica is an interpretation from published dimensions, drawings and photographs, not a survey. Tower and vault heights are within about two metres of the published figures. The Glory front and other unbuilt parts follow the published design and may still change. Four buildings opposite are left out to make room for its planned stairs.",
+        "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. Near the basilica, buildings and streets stand where they are on the map. Their facades, the trees and the people are invented.",
+        "The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. Map data © OpenStreetMap contributors."
+      ]
+    }
+  }
+}
