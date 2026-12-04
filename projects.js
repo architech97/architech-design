@@ -86,6 +86,70 @@
     start.observe(box);
   });
 
+  // Marks: choosing a drawing. The places on it work like the plan walk above.
+  document.querySelectorAll('[data-marks]').forEach(box => {
+    const tabs = [...box.querySelectorAll('[data-sheet]')];
+    const sheets = [...box.querySelectorAll('.marks-sheet')];
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      tabs.forEach((other, n) => other.setAttribute('aria-pressed', String(n === i)));
+      sheets.forEach((sheet, n) => { sheet.hidden = n !== i; });
+    }));
+  });
+
+  // Cut: pulling the line through section and plan changes the cross-section. Arrow keys use the input itself.
+  document.querySelectorAll('[data-cut]').forEach(box => {
+    const [pull, input, across] = [box.querySelector('.cut-pull'), box.querySelector('input'), box.querySelector('.cut-across')];
+    const [title, text] = [box.querySelector('.cut-words h3'), box.querySelector('.cut-words p')];
+    const places = JSON.parse(box.dataset.places);
+    const count = Number(box.dataset.frames);
+    const [from, to] = ['--from', '--to'].map(name => Number(box.style.getPropertyValue(name)));
+    const frames = Array.from({ length: count }, (_, i) => `${box.dataset.cut}${String(i).padStart(2, '0')}.webp`);
+    const ready = new Map();
+    const show = () => {
+      const want = Number(input.value);
+      box.style.setProperty('--cut', want / (count - 1));
+      const place = places.findLast(item => item.frame <= want);
+      if (title.textContent !== place.label) { title.textContent = place.label; text.textContent = place.text; input.setAttribute('aria-valuetext', place.label); }
+      for (let d = 0; d < count; d++) {                            // the nearest cross-section that has loaded
+        const hit = ready.get(want - d) ?? ready.get(want + d);
+        if (hit) { if (across.src !== hit.src) across.src = hit.src; return; }
+      }
+    };
+    const load = i => {
+      const frame = new Image();
+      frame.src = frames[i];
+      return frame.decode().then(() => { ready.set(i, frame); show(); }, () => {});
+    };
+    let held = false;
+    const move = event => {
+      const area = pull.getBoundingClientRect();
+      const share = ((event.clientX - area.left) / area.width - from) / (to - from);
+      input.value = String(Math.round(Math.min(1, Math.max(0, share)) * (count - 1)));
+      show();
+    };
+    pull.addEventListener('pointerdown', event => {
+      if (input.hidden || event.button) return;
+      held = true;
+      pull.setPointerCapture(event.pointerId);
+      input.focus({ preventScroll: true, focusVisible: false });
+      move(event);
+      event.preventDefault();
+    });
+    pull.addEventListener('pointermove', event => { if (held) move(event); });
+    ['pointerup', 'pointercancel'].forEach(name => pull.addEventListener(name, () => { held = false; }));
+    input.addEventListener('input', show);
+    const start = new IntersectionObserver(async entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      start.disconnect();
+      await load(Number(input.value));
+      input.hidden = false;
+      box.classList.add('is-ready');
+      const order = [4, 2, 1].flatMap(step => frames.map((_, i) => i).filter(i => i % step === 0 && (step === 4 || i % (step * 2))));
+      for (let i = 0; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).filter(n => !ready.has(n)).map(load));
+    }, { rootMargin: '600px' });
+    start.observe(box);
+  });
+
   // Dusk: evening falls while the picture crosses the screen. With reduced motion it stays day.
   const dusks = [...document.querySelectorAll('[data-dusk]')];
   if (!dusks.length) return;

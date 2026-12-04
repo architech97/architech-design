@@ -44,6 +44,9 @@ For a `walk`, `x` and `y` are the share of the plan picture from the left and th
 | `walk` | The plan walk, inside the page. `"upright": true` for 4:5 views beside a larger plan, `"frame": [3, 2]` for another picture format |
 | `switch` | One picture at a time, chosen by name: drawings, or the stages of one view. `sets`, each with `ratio`, `items` (`image`, `label`, `alt`) and, if wanted, `title`, `text`, `"half": true`, `"drawing": true` (drawings on white paper take the page colour) |
 | `turn` | A model to turn by dragging: `image` and `frames`, pictures `<image>-00.webp` and on, one full turn. `beside` puts a picture next to it |
+| `layers` | One view built up step by step beside a list: `items` with `image`, `label`, `text`, `alt`, all from one camera |
+| `cut` | A long section over its plan with a line to pull, and the cross-section at the line. `section`, `plan` (both as wide as each other, same scale), `across` and `frames` (pictures `<across>-00.webp` and on), `from` and `to` (where the first and last cut lie, as shares of the section's width), `start`, `acrossAlt`, and `places` with `frame`, `label`, `text` |
+| `marks` | Drawings with marked places; each mark shows its picture. `ratio` of the frame, and `sheets` with `label`, `image`, `alt`, `ratio` and `spots` (`x`, `y` from 0 to 1 on the drawing, `image`, `title`, `text`, `alt`, and if wanted `label` and `facing` in degrees). `"wide": true` puts the picture under the drawing |
 | `text` | `paragraphs` |
 | `enter` | One picture and `text` that lead to the project's 3D page (below) |
 

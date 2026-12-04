@@ -15,13 +15,13 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="walk.css?v=93d83eb2">
+  <link rel="stylesheet" href="walk.css?v=eb44743e">
 </head>
 <body>
   <canvas id="view" tabindex="0" aria-label="3D view of Notre-Dame. Drag to look around, use the arrow keys or W, A, S, D to walk."></canvas>
 
   <main id="intro">
-    <img src="poster.webp?v=93d83eb2" alt="" width="1920" height="1080" fetchpriority="high">
+    <img src="poster.webp?v=eb44743e" alt="" width="1920" height="1080" fetchpriority="high">
     <div>
       <h1>Walk through Notre-Dame</h1>
       <p>The square, the streets, the façades and the whole interior, built in 3D and lit like a December afternoon. Go where you like, and look for the 18 details.</p>
@@ -61,11 +61,11 @@
   <div id="fade" aria-hidden="true"></div>
 
   <noscript><p>The walk needs JavaScript. The <a href="/design/notre-dame/">project page</a> shows the same model in pictures.</p></noscript>
-  <script>window.WALK_VERSION = '93d83eb2'</script>
+  <script>window.WALK_VERSION = 'eb44743e'</script>
   <script type="module">
     // phones and tablets get the message and load no model
     if (matchMedia('(hover: none), (pointer: coarse)').matches) document.body.classList.add('is-phone')
-    else import('./walk.js?v=93d83eb2')
+    else import('./walk.js?v=eb44743e')
   </script>
 </body>
 </html>

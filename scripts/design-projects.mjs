@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p4'
+const VERSION = 'p5'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -283,6 +283,54 @@ const blocks = {
     return block.beside ? `<figure class="pj-half">${turn}${caption(block)}</figure>
       <figure class="pj-half">${picture(project, block.beside, HALF)}${caption(block.beside)}</figure>` : turn
   },
+  // One view of a place, built up layer by layer. Same camera for every picture.
+  layers: (project, block) => `<div class="pj-layers" data-walk style="--frame:${(block.ratio ?? [16, 9]).join(' / ')}">
+        <div class="walk-stage">
+          ${block.items.map((item, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, item, FULL)}</div>`).join('\n          ')}
+        </div>
+        <div class="walk-names" role="group" aria-label="${esc(block.heading)}: choose a layer">
+          ${block.items.map((item, i) => `<button type="button" data-stop="${i}" aria-pressed="${i === 0}"><strong>${esc(item.label)}</strong><span>${esc(item.text)}</span></button>`).join('\n          ')}
+        </div>
+      </div>`,
+  // A long section over its plan. Pulling the line through both changes the cross-section beside them.
+  // "from" and "to" are the places of the first and last cross-section, as shares of the long section's width.
+  cut: (project, block) => {
+    const base = `/img/${project.slug}/${block.across}-`
+    const at = i => `${base}${String(i).padStart(2, '0')}.webp`
+    for (let i = 0; i < block.frames; i++) if (!existsSync(join(project.root, at(i)))) fail(project, `${at(i)} is missing`)
+    const start = block.start ?? 0
+    const [w, h] = webpSize(join(project.root, at(start)))
+    const place = block.places.findLast(item => item.frame <= start)
+    return `<div class="pj-cut" data-cut="${base}" data-frames="${block.frames}" data-places="${esc(JSON.stringify(block.places))}" style="--from:${block.from};--to:${block.to};--cut:${start / (block.frames - 1)}">
+        <div class="cut-pull">
+          ${picture(project, block.section, '(max-width: 800px) 92vw, 62vw')}
+          ${picture(project, block.plan, '(max-width: 800px) 92vw, 62vw')}
+          <i class="cut-line" aria-hidden="true"></i>
+          <input type="range" min="0" max="${block.frames - 1}" value="${start}" step="1" aria-label="Move the cut from west to east" aria-valuetext="${esc(place.label)}" hidden>
+        </div>
+        <img class="cut-across" src="${at(start)}" width="${w}" height="${h}" alt="${esc(block.acrossAlt)}" loading="lazy" decoding="async">
+        <div class="cut-words"><h3>${esc(place.label)}</h3><p>${esc(place.text)}</p></div>
+      </div>`
+  },
+  // Drawings with marked places; a mark shows the picture taken there. All drawings of a block share one scale.
+  // "wide": true puts the picture under the drawing instead of beside it. "facing" on a mark adds the direction of view.
+  marks: (project, block) => `<div class="pj-marks${block.wide ? ' marks-wide' : ''}" data-marks>
+        ${block.sheets.length < 2 ? '' : `<div class="marks-tabs" role="group" aria-label="${esc(block.heading)}: choose a drawing">
+          ${block.sheets.map((sheet, i) => `<button type="button" data-sheet="${i}" aria-pressed="${i === 0}">${esc(sheet.label)}</button>`).join('\n          ')}
+        </div>`}
+        ${block.sheets.map((sheet, i) => `<div class="marks-sheet" data-walk${i ? ' hidden' : ''}>
+          <div class="marks-drawing" style="--frame:${block.ratio.join(' / ')}"><div style="aspect-ratio:${sheet.ratio.join(' / ')}">
+            ${picture(project, sheet, block.wide ? FULL : '(max-width: 900px) 92vw, 56vw')}
+            ${sheet.spots.map((spot, n) => `<button type="button" class="walk-dot${spot.facing === undefined ? '' : ' is-facing'}" data-stop="${n}" aria-label="${esc(spot.title)}" style="--u:${spot.x};--v:${spot.y}${spot.facing === undefined ? '' : `;--turn:${spot.facing}deg`}"${n ? '' : ' data-on'}></button>`).join('')}
+          </div></div>
+          <div class="marks-views">
+            ${sheet.spots.map((spot, n) => `<figure class="walk-view" data-stop="${n}"${n ? ' hidden' : ''}>${picture(project, spot, block.wide ? FULL : HALF)}<figcaption><h3>${esc(spot.title)}</h3><p>${esc(spot.text)}</p></figcaption></figure>`).join('\n            ')}
+          </div>
+          <div class="walk-names" role="group" aria-label="Choose a place on the drawing"${sheet.spots.length < 2 ? ' hidden' : ''}>
+            ${sheet.spots.map((spot, n) => `<button type="button" data-stop="${n}" aria-pressed="${n === 0}">${esc(spot.label ?? spot.title)}</button>`).join('\n            ')}
+          </div>
+        </div>`).join('\n        ')}
+      </div>`,
   text: (project, block) => `<div class="pj-text">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</div>`,
 }
 
