@@ -65,6 +65,15 @@ body:not(.is-walking) #mark { display: none; }
 #card p { margin: 8px 0 16px; }
 #card-close { background: var(--paper); color: var(--ink); }
 
+#hour { right: var(--gap); bottom: var(--low); display: block; width: 240px; padding: 10px 16px 12px; background: rgba(23, 19, 17, .82); }
+#hour > span { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+#hour output { margin-left: auto; font-variant-numeric: tabular-nums; }
+#hour kbd { min-width: 22px; height: 22px; margin-right: 4px; padding: 0 4px; font-size: .85rem; }
+#hour input { display: block; width: 100%; height: 24px; margin: 6px 0 0; -webkit-appearance: none; appearance: none; background: linear-gradient(90deg, #e8c9a0, #cfdcec 28%, #f4f1e8 50%, #efcf96 76%, #d0702f) center / 100% 6px no-repeat; cursor: pointer; }
+#hour input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 24px; border: 0; background: var(--paper); }
+#hour input::-moz-range-thumb { width: 16px; height: 24px; border: 0; border-radius: 0; background: var(--paper); }
+[data-mode="look"] #hour { display: none !important; }
+
 /* places */
 #places, #keys { touch-action: pan-y; }
 #places { position: fixed; inset: 0; z-index: 4; overflow: auto; padding: 20px clamp(16px, 4vw, 64px) 48px; background: rgba(23, 19, 17, .95); overscroll-behavior: contain; }
@@ -122,6 +131,7 @@ body:not(.is-walking) #mark { display: none; }
   #intro::before { background: linear-gradient(0deg, rgba(23, 19, 17, .95) 35%, rgba(23, 19, 17, 0)); }
   body:not(.is-touch) #open-map { width: 104px; height: 104px; bottom: calc(var(--low) + 64px); }
   body:not(.is-touch) #open-keys { display: none; }
+  body:not(.is-touch) #hour { bottom: calc(var(--low) + 64px); width: 190px; }
 }
 @media (max-height: 560px) {
   #intro { overflow: auto; }
@@ -140,7 +150,10 @@ body:not(.is-walking) #mark { display: none; }
 .is-touch :is(header.hud a, header.hud button) { padding: 0 14px; font-size: .95rem; }
 .is-touch :is(header.hud .back, header.hud #full) { width: 44px; padding: 0; gap: 0; font-size: 0; }
 .is-touch #open-map { left: auto; right: var(--right); top: 12px; bottom: auto; width: 108px; height: 108px; }
-.is-touch #help { top: 64px; padding: 6px 14px; font-size: .95rem; }
+.is-touch #hour { right: auto; left: calc(var(--left) + 276px); top: 12px; bottom: auto; width: 176px; min-height: 44px; padding: 4px 12px; }
+.is-touch #hour span { font-size: .85rem; line-height: 1.2; }
+.is-touch #hour input { margin: 0; }
+.is-touch #help { top: 72px; padding: 6px 14px; font-size: .95rem; }
 .is-touch #toast { top: 64px; white-space: nowrap; }
 .is-touch #offer { left: calc(50% + 46px); top: 52%; min-height: 48px; max-width: 24%; padding: 8px 16px; line-height: 1.2; white-space: normal; }
 .is-touch #stick { display: block; left: calc(var(--left) + 88px); top: calc(var(--h) - 92px); width: 116px; height: 116px; margin: -58px; border: 2px solid rgba(255, 255, 255, .5); border-radius: 50%; background: rgba(23, 19, 17, .2); pointer-events: none; transition: opacity .25s; }

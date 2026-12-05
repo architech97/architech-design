@@ -2,6 +2,8 @@
 
 /* ---------- index ---------- */
 .work { --edge: max(var(--gut), calc((100% - 1400px) / 2)); }
+.work, .pj { font-weight: 400; }
+.work p, .pj p { text-wrap: pretty; }
 .work img, .pj img { display: block; width: 100%; height: auto; background: var(--paper-2); }
 .work h1 { margin: 0; font: 500 clamp(2.9rem, 7vw, 6.2rem)/.95 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
 .work-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 80px); align-items: end; padding: clamp(20px, 4vh, 48px) var(--edge) clamp(24px, 4vh, 40px); }
@@ -307,6 +309,9 @@
   .marks-wide .walk-names { grid-column: 1; grid-row: 2; }
   .pj .marks-wide .marks-views img { aspect-ratio: 3 / 2; }
   .marks-sheet .walk-names { grid-row: 2; }
+  /* ten places on a phone-wide drawing stand too close to press: the marks only show where a place is, the names below are the buttons */
+  .marks-wide .walk-dot { pointer-events: none; }
+  .marks-wide .walk-dot:not([data-on])::before { inset: 14px; }
   .marks-drawing .walk-dot { left: calc(var(--u) * 100%); top: calc(var(--v) * 100%); }
   .marks-drawing .walk-dot::before { inset: 12px; }
   .pj-layers { grid-template-columns: minmax(0, 1fr); }

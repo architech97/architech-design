@@ -15,6 +15,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 721px)');
   let previousY = Math.max(0, window.scrollY);
+  let goingUp = false;
   let height = chrome.getBoundingClientRect().height;
   let frame = 0;
   let scrollLock = null;
@@ -25,12 +26,14 @@
     const pinned = motion.matches || dialog?.open || chrome.contains(document.activeElement) || y <= height;
     if (pinned) chrome.dataset.hidden = 'false';
     else if (y !== previousY) chrome.dataset.hidden = String(y > previousY);
+    if (y !== previousY) goingUp = y < previousY;
     previousY = y;
-    if (backTop) backTop.hidden = y < window.innerHeight * .8;
     // At the end of the page the arrow rests level with the footer's logo instead of floating over the links.
     const mark = footerMark?.getBoundingClientRect();
     const rest = mark && backTop ? window.innerHeight - (mark.top + mark.bottom) / 2 - 22 : 0;
     root.style.setProperty('--back-top-bottom', Math.max(24, rest) + 'px');
+    // On a phone it would cover the ends of lines, so there it comes only on the way up, and at the end of the page.
+    if (backTop) backTop.hidden = y < window.innerHeight * .8 || (!desktop.matches && !goingUp && rest < 24 && document.activeElement !== backTop);
   };
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(update);

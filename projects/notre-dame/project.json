@@ -202,7 +202,7 @@
             "image": "north-nave",
             "alt": "3D view along the rue du Cloître-Notre-Dame beside the nave of Notre-Dame",
             "title": "The north street",
-            "text": "The rue du Cloître-Notre-Dame runs close beside the nave. The spire reaches 96 metres.",
+            "text": "The rue du Cloître-Notre-Dame is named after the cloister, the walled quarter where the cathedral's canons lived.",
             "half": true
           }
         ]
@@ -214,7 +214,7 @@
         "image": "walk-still",
         "film": "walk",
         "alt": "A visitor in a dark coat stands on the square in front of Notre-Dame in the interactive 3D model",
-        "text": "Cross the square, follow the streets round the cathedral, go in by the west door and look for the eighteen details. It runs in your browser, loads about 38 MB and works with a keyboard and mouse or on a phone held sideways."
+        "text": "Cross the square, follow the streets round the cathedral, go in by the west door and look for the eighteen details. Move the time of day and watch the sun go round the building. It runs in your browser, loads about 41 MB and works with a keyboard and mouse or on a phone held sideways."
       },
       {
         "type": "apart",
@@ -304,7 +304,7 @@
           {
             "frame": 16,
             "label": "Crossing and transept",
-            "text": "The spire stands over the crossing and ends 96 metres above the floor. A rose almost 13 metres wide lights each end of the transept."
+            "text": "The spire rises straight over the crossing. A rose almost 13 metres wide lights each end of the transept."
           },
           {
             "frame": 21,
@@ -435,7 +435,7 @@
                 "image": "north-nave",
                 "alt": "3D view along the rue du Cloître-Notre-Dame beside the nave of Notre-Dame",
                 "title": "Along the street",
-                "text": "The rue du Cloître-Notre-Dame runs close beside the nave. The spire reaches 96 metres.",
+                "text": "The rue du Cloître-Notre-Dame is named after the cloister, the walled quarter where the cathedral's canons lived.",
                 "x": 0.661,
                 "y": 0.8878
               }
@@ -477,7 +477,7 @@
         "type": "marks",
         "nav": "Interior",
         "heading": "Inside",
-        "intro": "Each mark is a place to stand. Choose one to see the view from there.",
+        "intro": "Ten places to stand, marked on the long section. Choose one to see the view from there.",
         "wide": true,
         "ratio": [
           1420,
