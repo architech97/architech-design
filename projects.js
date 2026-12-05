@@ -69,10 +69,11 @@
       button.setAttribute('aria-expanded', 'true'); card.hidden = false; open = { button, card };
       if (matchMedia('(max-width: 720px)').matches) return;
       const frame = button.parentElement, x = parseFloat(button.style.getPropertyValue('--x')), y = parseFloat(button.style.getPropertyValue('--y'));
-      const w = card.offsetWidth, h = card.offsetHeight, W = frame.offsetWidth, H = frame.offsetHeight;
-      let left = x * W + (x > .55 ? -w - 30 : 30), top = y * H - h / 2;
-      card.style.left = Math.max(8, Math.min(W - w - 8, left)) + 'px';
-      card.style.top = Math.max(8, Math.min(Math.max(8, H - h - 8), top)) + 'px';
+      // The card sits in the view, the frame may be narrower and centred in it: measure from the frame's own corner.
+      const w = card.offsetWidth, h = card.offsetHeight, W = frame.offsetWidth, H = frame.offsetHeight, X = frame.offsetLeft, Y = frame.offsetTop, V = frame.parentElement.offsetWidth;
+      const left = X + x * W + (x > .55 ? -w - 30 : 30), top = Y + y * H - h / 2;
+      card.style.left = Math.max(8, Math.min(V - w - 8, left)) + 'px';
+      card.style.top = Math.max(Y + 8, Math.min(Math.max(Y + 8, Y + H - h - 8), top)) + 'px';
     };
     box.addEventListener('click', event => {
       const spot = event.target.closest('.spot'), name = event.target.closest('button[data-view]');
