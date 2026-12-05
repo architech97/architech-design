@@ -188,11 +188,20 @@
   let lastClock = '';
   function heroUpdate(y) {
     if (reduce) return;
-    const p = progressOf('hero', y);
-    const dusk = clamp((p - .08) / .52);
-    if (!track.hero.classList.contains('has-gl')) { night.style.opacity = dusk; heroImgs.forEach(i => i.style.transform = `scale(${(1.04 - .04 * p).toFixed(3)})`); }
-    heroCopy.style.transform = `translate3d(0,${(-p * 90).toFixed(1)}px,0)`;
-    heroCopy.style.opacity = 1 - clamp((p - .55) / .4);
+    const portrait = innerWidth / innerHeight <= 0.82;
+    const p = portrait ? 0 : progressOf('hero', y);
+    const dusk = portrait ? 0 : clamp((p - .08) / .52);
+    if (!track.hero.classList.contains('has-gl')) {
+      night.style.opacity = dusk;
+      heroImgs.forEach(i => i.style.transform = portrait ? 'none' : `scale(${(1.04 - .04 * p).toFixed(3)})`);
+    }
+    if (portrait) {
+      heroCopy.style.transform = 'none';
+      heroCopy.style.opacity = 1;
+    } else {
+      heroCopy.style.transform = `translate3d(0,${(-p * 90).toFixed(1)}px,0)`;
+      heroCopy.style.opacity = 1 - clamp((p - .55) / .4);
+    }
     const a = Math.PI * (1 - (.55 + dusk * .45));
     const mins = 16 * 60 + 40 + Math.round(dusk * 205);
     const s = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
@@ -255,16 +264,16 @@
 
   /* ---------- plan explorer ---------- */
   const FLOORS = [
-    { name: 'Ground floor', slide: '/img/cs-plan-0-859.webp', drawing: '/img/cs-drawing-0-1280.webp', rooms: [
+    { name: 'Ground floor', slide: '/img/cs-plan-0-859.webp', drawing: '/img/cs-drawing-0-1910.webp', drawW: 1910, drawH: 1541, rooms: [
       [1, 'Entry vestibule', '', 485, 200], [2, 'Living room', '23′ × 19′', 707, 160], [3, 'Dining area', '23′ × 15′3″', 727, 325],
       [4, 'Mandir', '', 485, 110], [5, 'Kitchen', '', 988, 155], [6, 'Master bedroom lounge', '11′5″ × 11′9″', 483, 357],
       [7, 'Master bedroom', '15′2″ × 18′7″', 330, 520], [8, 'Master toilet', '10′10″ × 8′11″', 527, 478], [9, 'Dresser', '10′2″ × 11′5″', 325, 358],
       [10, 'Bedroom', '13′7″ × 16′8″', 713, 505], [11, 'Toilet', '10′7″ × 8′11″', 527, 598], [12, 'Common toilet', '5′5″ × 9′7″', 807, 568]] },
-    { name: 'First floor', slide: '/img/cs-plan-1-859.webp', drawing: '/img/cs-drawing-1-1280.webp', rooms: [
+    { name: 'First floor', slide: '/img/cs-plan-1-859.webp', drawing: '/img/cs-drawing-1-1660.webp', drawW: 1660, drawH: 1413, rooms: [
       [1, 'Family lounge', '19′5″ × 17′8″', 722, 310], [2, 'Vestibule', '', 570, 410], [3, 'Bedroom', '15′2″ × 13′9″', 415, 368],
       [3, 'Bedroom', '15′2″ × 16′8″', 360, 520], [3, 'Bedroom', '13′7″ × 16′8″', 698, 520], [4, 'Toilet', '6′6″ × 10′10″', 556, 300],
       [4, 'Toilet', '6′3″ × 10′7″', 535, 566], [4, 'Toilet', '5′5″ × 10′7″', 852, 566], [5, 'Terrace', '', 960, 124]] },
-    { name: 'Second floor', slide: '/img/cs-plan-2-859.webp', drawing: '/img/cs-drawing-2-1280.webp', rooms: [
+    { name: 'Second floor', slide: '/img/cs-plan-2-859.webp', drawing: '/img/cs-drawing-2-1535.webp', drawW: 1535, drawH: 1340, rooms: [
       [1, 'Terrace', '', 425, 445], [2, 'Home theatre', '', 702, 121], [3, 'Gaming zone', '', 767, 316],
       [4, 'Bedroom', '13′7″ × 16′8″', 681, 546], [5, 'Toilet', '5′5″ × 10′7″', 842, 604]] }
   ];
@@ -282,7 +291,7 @@
     tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === f))); moveInk();
     const apply = () => {
       render.src = F.slide; render.alt = `Rendered ${F.name.toLowerCase()} plan with numbered rooms`;
-      drawing.src = F.drawing; drawing.alt = `${F.name} technical drawing`;
+      drawing.src = F.drawing; drawing.width = F.drawW; drawing.height = F.drawH; drawing.alt = `${F.name} technical drawing`;
       caption.textContent = `${F.name} · ${card.classList.contains('flipped') ? 'technical drawing' : 'rendered plan'}`;
       list.innerHTML = F.rooms.map(r => `<li tabindex="0"><i>${String(r[0]).padStart(2, '0')}</i><span>${r[1]}</span><em>${r[2]}</em></li>`).join('');
       pins.innerHTML = F.rooms.map(r => `<button class="pin" style="left:${((r[3] - 241) / 859 * 100).toFixed(2)}%;top:${(r[4] / 700 * 100).toFixed(2)}%" data-cursor="View">${r[0]}<span class="pin-tip">${r[1]}${r[2] ? ' · ' + r[2] : ''}</span></button>`).join('');
@@ -453,7 +462,7 @@
     const bootHeavy = () => {
       if (!document.documentElement.dataset.heroMod) {
         document.documentElement.dataset.heroMod = '1';
-        import('/hero.js?v=pf2');
+        import('/hero.js?v=vk4');
       }
       const section = $('#dwelling');
       if (!section || document.documentElement.dataset.sceneWatch) return;
