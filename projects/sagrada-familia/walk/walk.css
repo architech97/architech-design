@@ -86,7 +86,7 @@ body:not(.is-walking) #mark { display: none; }
 .details button { display: block; padding: 0; border: 0; background: none; text-align: left; line-height: 1.25; }
 .details img { display: block; width: 100%; height: auto; margin-bottom: 8px; filter: grayscale(1) brightness(.6); transition: filter .3s; }
 .details .is-found img, .details button:hover img { filter: none; }
-#fade { position: fixed; inset: 0; z-index: 3; background: var(--night); opacity: 0; pointer-events: none; transition: opacity .32s; }
+#fade { position: fixed; inset: 0; z-index: 3; background: var(--night); opacity: 0; pointer-events: none; transition: opacity .18s; }
 #fade.on { opacity: 1; }
 
 /* the list of controls */
@@ -127,8 +127,9 @@ body:not(.is-walking) #mark { display: none; }
 @media (max-width: 760px) {
   body:not(.is-touch) :is(#list, .sheet) { grid-template-columns: 1fr; }
   #intro::before { background: linear-gradient(0deg, rgba(23, 19, 17, .95) 35%, rgba(23, 19, 17, 0)); }
+  body:not(.is-touch) header.hud :is(a, button) { padding: 0 11px; font-size: .92rem; }
+  body:not(.is-touch) .wide { display: none; }
   body:not(.is-touch) #open-map { width: 104px; height: 104px; bottom: calc(var(--low) + 64px); }
-  body:not(.is-touch) #open-keys { display: none; }
   body:not(.is-touch) #hour { bottom: calc(var(--low) + 64px); width: 190px; }
 }
 @media (max-height: 560px) {
