@@ -235,11 +235,6 @@ h2 { font: 500 clamp(2.5rem, 5.4vw, 5.2rem)/.98 var(--serif); letter-spacing: -.
 .nw { white-space: nowrap; }
 body > .ax-footer { padding-top: var(--s-5); }
 
-/* The footer's mail line. */
-.mail-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.mail-fallback a { overflow-wrap: anywhere; }
-.copy-email { min-height: 32px; padding: 4px 10px; border: 1px solid currentColor; background: transparent; color: inherit; font: 500 .75rem/1 var(--sans); cursor: pointer; }
-.mail-note { margin: 8px 0 0; max-width: 38em; color: var(--on-dark-2); font: 400 .82rem/1.45 var(--sans); }
 
 @media (max-width: 1100px) {
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }

@@ -11,6 +11,7 @@
   const closeButton = dialog?.querySelector('.ax-menu-close');
   const backTop = document.querySelector('.ax-back-top');
   const footerBase = document.querySelector('.ax-foot-base');
+  const footerMark = footerBase?.querySelector('.ax-foot-mark');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 721px)');
   let previousY = Math.max(0, window.scrollY);
@@ -26,8 +27,10 @@
     else if (y !== previousY) chrome.dataset.hidden = String(y > previousY);
     previousY = y;
     if (backTop) backTop.hidden = y < window.innerHeight * .8;
-    const footerTop = footerBase?.getBoundingClientRect().top ?? window.innerHeight;
-    root.style.setProperty('--back-top-bottom', Math.max(24, window.innerHeight - footerTop + 16) + 'px');
+    // At the end of the page the arrow rests level with the footer's logo instead of floating over the links.
+    const mark = footerMark?.getBoundingClientRect();
+    const rest = mark && backTop ? window.innerHeight - (mark.top + mark.bottom) / 2 - 22 : 0;
+    root.style.setProperty('--back-top-bottom', Math.max(24, rest) + 'px');
   };
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(update);

@@ -1,25 +1,15 @@
-/* Mailto stays the send path. This only copies the address and says so when no mail app opens.
+/* A click on the email address copies it and says so in its place for a moment.
+   If copying is not allowed, or without this script, the link opens the mail program as usual.
    A future form posts into #contact-form[data-form="unconfigured"]; nothing here submits. */
 (() => {
-  const note = 'If no mail app opens, copy the address and paste it into any mail program.'
-  const copied = 'Email address copied.'
-  const failed = 'Select the address and copy it from your browser menu.'
-
-  const statusFor = (node) => {
-    const root = node.closest('section, footer, main, .ax-foot-col') || document.body
-    return root.querySelector('[data-mail-status]')
-  }
-
   const write = async (value) => {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(value)
-      return true
+      try { await navigator.clipboard.writeText(value); return true } catch { /* try the older way */ }
     }
     const field = document.createElement('textarea')
     field.value = value
     field.setAttribute('readonly', '')
-    field.style.position = 'fixed'
-    field.style.left = '-999px'
+    field.style.cssText = 'position:fixed;top:0;left:-999px'
     document.body.appendChild(field)
     field.select()
     let ok = false
@@ -28,35 +18,29 @@
     return ok
   }
 
-  document.querySelectorAll('[data-copy-email]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const value = button.getAttribute('data-copy-email') || ''
-      const live = statusFor(button)
-      const label = button.textContent
-      let ok = false
-      try { ok = await write(value) } catch { ok = false }
-      if (live) live.textContent = ok ? copied : failed
-      if (ok) button.textContent = 'Copied'
-      window.setTimeout(() => {
-        button.textContent = label
-        if (live && live.textContent === copied) live.textContent = note
-      }, 2500)
-    })
-  })
+  const live = document.createElement('span')
+  live.setAttribute('role', 'status')
+  live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'
+  document.body.appendChild(live)
 
-  document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const live = statusFor(link)
-      if (!live) return
-      let left = false
-      const mark = () => { left = true }
-      window.addEventListener('blur', mark, { once: true })
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') left = true
-      }, { once: true })
-      window.setTimeout(() => {
-        if (!left && document.visibilityState === 'visible') live.textContent = 'No mail app opened. Copy the address and paste it into any mail program.'
-      }, 1600)
+  document.querySelectorAll('a[data-copy-email]').forEach((link) => {
+    const address = link.dataset.copyEmail
+    let timer = 0
+    link.title = 'Click to copy'
+    link.addEventListener('click', async (event) => {
+      event.preventDefault()
+      if (!await write(address)) { window.location.href = link.href; return }
+      link.focus({ preventScroll: true })
+      if (!timer) link.style.minWidth = `${link.getBoundingClientRect().width}px` // nothing beside it moves
+      link.textContent = 'Copied'
+      live.textContent = 'Email address copied'
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        link.textContent = address
+        link.style.minWidth = ''
+        live.textContent = ''
+        timer = 0
+      }, 1800)
     })
   })
 })()

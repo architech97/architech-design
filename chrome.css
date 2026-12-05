@@ -51,7 +51,7 @@ html { scroll-behavior: smooth; }
 .ax-chrome { position: sticky; top: 0; z-index: 50; background: var(--paper); transform: translateY(0); transition: transform 200ms var(--ease); }
 .ax-chrome[data-hidden="true"] { transform: translateY(-100%); }
 .ax-chrome:focus-within { transform: translateY(0); }
-.ax-chrome :focus-visible, .ax-mobile-menu :focus-visible, .ax-foot-mark:focus-visible, .ax-foot-top:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ax-chrome :focus-visible, .ax-mobile-menu :focus-visible, .ax-foot-mark:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 /* Header: one row everywhere; Automation adds its own second row. */
 .ax-header { position: relative; z-index: 40; font-family: var(--sans); color: var(--ink); }
@@ -100,8 +100,8 @@ html { scroll-behavior: smooth; }
   .ax-mobile-section { display: none; }
 }
 
-/* Shared return control; scripts raise it above the footer's legal/base row. */
-.ax-back-top { box-sizing: border-box; position: fixed; right: 24px; bottom: var(--back-top-bottom, 24px); z-index: 45; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 10px; border: 1px solid var(--paper); border-radius: 2px; background: var(--night); color: var(--paper); text-decoration: none; }
+/* Shared return control; chrome-nav.js lets it come to rest beside the logo in the footer. */
+.ax-back-top { box-sizing: border-box; position: fixed; right: var(--gut); bottom: var(--back-top-bottom, 24px); z-index: 45; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 10px; border: 1px solid var(--paper); border-radius: 2px; background: var(--night); color: var(--paper); text-decoration: none; }
 .ax-back-top[hidden] { display: none; }
 .ax-back-top svg { width: 22px; height: 22px; }
 .ax-back-top:hover { background: var(--taupe-d); }
@@ -120,31 +120,39 @@ html { scroll-behavior: smooth; }
 .ax-footer :focus-visible { outline-color: var(--focus-dark); }
 .ax-footer a { color: var(--on-dark); text-decoration: none; }
 .ax-footer a:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-.ax-foot-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); max-width: 1520px; margin-inline: auto; }
-.ax-foot-lead { grid-column: 1 / span 5; }
+/* First how to reach me, then the links in short groups, then the base line where the return arrow comes to rest. */
+.ax-foot-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); max-width: 1520px; margin-inline: auto; }
+.ax-foot-lead { grid-column: 1 / span 6; }
 .ax-foot-line { margin: 0; color: var(--on-dark); font: 500 clamp(2rem, 3.6vw, 3.5rem)/1 var(--serif); letter-spacing: -.03em; max-width: 14ch; text-wrap: balance; }
-.ax-foot-reply { margin: var(--s-3) 0 0; }
-.ax-foot-col { grid-column: span 2; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ax-foot-lead + .ax-foot-col { grid-column: 7 / span 2; }
+.ax-foot-mail { margin: var(--s-4) 0 0; font: 300 clamp(1.25rem, 1.7vw, 1.625rem)/1.3 var(--sans); }
+.ax-foot-mail a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--on-dark-2); text-decoration-thickness: 1px; text-underline-offset: .35em; overflow-wrap: anywhere; }
+.ax-foot-mail a:hover { text-decoration-color: currentColor; text-underline-offset: .35em; }
+.ax-foot-tel { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin: var(--s-1) 0 0; }
+.ax-foot-tel a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.ax-foot-reply { margin: var(--s-1) 0 0; }
+.ax-foot-col { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.ax-foot-lead + .ax-foot-col:nth-last-child(2) { grid-column: 9 / span 2; }
 .ax-foot-h { margin: 0 0 var(--s-1); color: var(--on-dark-2); font: 400 .8125rem/1.4 var(--sans); }
 .ax-foot-col a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
-.ax-foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); max-width: 1520px; margin: var(--s-6) auto 0; padding-top: var(--s-3); border-top: .75px solid var(--chrome-footer-rule); font: 400 .8125rem/1.5 var(--sans); }
+.ax-foot-base { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-2) var(--s-5); max-width: 1520px; margin: var(--s-5) auto 0; padding: var(--s-3) 68px 0 0; border-top: .75px solid var(--chrome-footer-rule); font: 400 .8125rem/1.5 var(--sans); }
 .ax-foot-base p { margin: 0; max-width: 90ch; }
-.ax-foot-mark { display: inline-flex; align-items: center; color: var(--on-dark); }
+.ax-foot-mark { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); text-decoration: none; }
 .ax-foot-mark svg { display: block; flex: none; height: 40px; width: auto; }
-.ax-foot-mark, .ax-foot-top { min-height: 44px; text-decoration: none; }
-.ax-foot-top { display: inline-flex; align-items: center; white-space: nowrap; }
-.ax-foot-mark:focus-visible, .ax-foot-top:focus-visible { outline-color: var(--focus-dark); }
+.ax-foot-mark:focus-visible { outline-color: var(--focus-dark); }
 @media (max-width: 1000px) {
   .ax-foot-lead { grid-column: 1 / -1; }
-  .ax-foot-col, .ax-foot-lead + .ax-foot-col { grid-column: span 4; }
+  .ax-foot-col, .ax-foot-lead + .ax-foot-col:nth-last-child(2) { grid-column: span 4; }
 }
 @media (max-width: 640px) {
-  .ax-foot-col, .ax-foot-lead + .ax-foot-col { grid-column: span 6; }
-  .ax-foot-lead + .ax-foot-col { grid-column: 1 / -1; }
   .ax-footer { padding-top: var(--s-5); }
+  .ax-foot-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--s-2); }
+  .ax-foot-col, .ax-foot-lead + .ax-foot-col:nth-last-child(2) { grid-column: auto; gap: 0; }
+  .ax-foot-col a { min-height: 40px; }
+  /* A third group goes under the other two, on one line. */
+  .ax-foot-col + .ax-foot-col + .ax-foot-follow { grid-column: 1 / -1; flex-flow: row wrap; gap: 0 var(--s-3); }
+  .ax-foot-col + .ax-foot-col + .ax-foot-follow .ax-foot-h { flex-basis: 100%; margin: 0; }
+  .ax-foot-base { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); padding-right: 0; }
 }
-@media (max-width: 380px) { .ax-foot-col, .ax-foot-lead + .ax-foot-col { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) {
   :root { --t-ui: 0ms; --t-reveal: 0ms; --t-scene: 0ms; }
   /* Durations written in milliseconds, not the tokens, still have to stop. */

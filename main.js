@@ -188,15 +188,20 @@
   let lastClock = '';
   function heroUpdate(y) {
     if (reduce) return;
-    const p = progressOf('hero', y);
-    const dusk = clamp((p - .08) / .52);
+    const portrait = innerWidth / innerHeight <= 0.82;
+    const p = portrait ? 0 : progressOf('hero', y);
+    const dusk = portrait ? 0 : clamp((p - .08) / .52);
     if (!track.hero.classList.contains('has-gl')) {
       night.style.opacity = dusk;
-      const portrait = innerWidth / innerHeight <= 0.82;
       heroImgs.forEach(i => i.style.transform = portrait ? 'none' : `scale(${(1.04 - .04 * p).toFixed(3)})`);
     }
-    heroCopy.style.transform = `translate3d(0,${(-p * 90).toFixed(1)}px,0)`;
-    heroCopy.style.opacity = 1 - clamp((p - .55) / .4);
+    if (portrait) {
+      heroCopy.style.transform = 'none';
+      heroCopy.style.opacity = 1;
+    } else {
+      heroCopy.style.transform = `translate3d(0,${(-p * 90).toFixed(1)}px,0)`;
+      heroCopy.style.opacity = 1 - clamp((p - .55) / .4);
+    }
     const a = Math.PI * (1 - (.55 + dusk * .45));
     const mins = 16 * 60 + 40 + Math.round(dusk * 205);
     const s = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
@@ -457,7 +462,7 @@
     const bootHeavy = () => {
       if (!document.documentElement.dataset.heroMod) {
         document.documentElement.dataset.heroMod = '1';
-        import('/hero.js?v=vk3');
+        import('/hero.js?v=vk4');
       }
       const section = $('#dwelling');
       if (!section || document.documentElement.dataset.sceneWatch) return;
