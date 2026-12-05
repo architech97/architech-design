@@ -5,6 +5,10 @@
   "kind": "3D reconstruction",
   "summary": "Gaudí's basilica as it will look when finished, with all eighteen towers, modelled inside and out and set in the real city.",
   "open": "See the basilica",
+  "enter": {
+    "path": "walk/",
+    "label": "Walk through it in 3D"
+  },
   "hero": {
     "image": "vaults",
     "alt": "View up from the nave into branching columns and star-shaped vaults, with the golden apse beyond",
@@ -502,6 +506,15 @@
         ]
       },
       {
+        "type": "enter",
+        "nav": "Walk",
+        "heading": "Walk through it",
+        "image": "walk-still",
+        "film": "walk",
+        "alt": "The nave in evening light in the interactive 3D model, with orange and red light from the windows on the columns and benches",
+        "text": "Start by the pond, go in by the Nativity door and move the sun from morning to evening to see the coloured light cross the nave. There are sixteen details to find. It runs in your browser, loads about 39 MB and works with a keyboard and mouse or on a phone held sideways."
+      },
+      {
         "type": "pictures",
         "nav": "City and landscape",
         "heading": "City and landscape",
@@ -936,7 +949,7 @@
       "paragraphs": [
         "The basilica is an interpretation from published dimensions, drawings and photographs, not a survey. Tower and vault heights are within about two metres of the published figures. The Glory front and other unbuilt parts follow the published design and may still change. Four buildings opposite are left out to make room for its planned stairs.",
         "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. In the sections, the wall thickness of the towers is schematic. Near the basilica, buildings and streets stand where they are on the map. Their façades, the trees and the people are invented.",
-        "The building years show which parts stood by each date, with the heights of the model. Scaffolding and unfinished states between the dates are left out, and parts that took decades, such as the cloister, appear in one step. The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The morning and evening light of the opening is calculated from the model and laid over the finished image. The drawings, the site plan, the building years, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
+        "The building years show which parts stood by each date, with the heights of the model. Scaffolding and unfinished states between the dates are left out, and parts that took decades, such as the cloister, appear in one step. The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The morning and evening light of the opening is calculated from the model and laid over the finished image. The walk uses a lighter version of the model, with simplified carving. The drawings, the site plan, the building years, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
       ]
     }
   }

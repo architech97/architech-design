@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Walk through the Sagrada Família | ArchiTECH</title>
+  <meta name="description" content="Walk through a 3D model of the completed Sagrada Família and the streets round it: three façades, the nave in coloured light from morning to evening, and 16 details.">
+  <meta name="theme-color" content="#171311">
+  <link rel="canonical" href="https://architechdesign.in/design/sagrada-familia/walk/">
+  <meta property="og:title" content="Walk through the Sagrada Família">
+  <meta property="og:description" content="The completed basilica, its three façades and the coloured light inside, in your browser.">
+  <meta property="og:image" content="https://architechdesign.in/design/sagrada-familia/walk/share.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="walk.css?v=d773429c">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="3D view of the Sagrada Família. Look with the mouse, or drag with a finger. Walk with W, A, S, D or the arrow keys."></canvas>
+
+  <main id="intro">
+    <img src="poster.webp?v=d773429c" alt="" width="1920" height="1080" fetchpriority="high">
+    <div>
+      <h1>Walk through the Sagrada Família</h1>
+      <p>The basilica as Gaudí planned it, finished, with the streets round it. Go in through the Nativity door, change the hour and watch the coloured light cross the nave. There are 16 details to find.</p>
+      <button id="start" disabled>Loading the model</button>
+      <span class="track" aria-hidden="true"><i id="bar"></i></span>
+      <p class="how for-mouse">Walk with <b>W A S D</b> and look with the mouse. <b>Shift</b> runs, <b>C</b> crouches, <b>Z</b> lies down, <b>Space</b> jumps, <b>M</b> opens the map. <b>H</b> shows every key.</p>
+      <p class="how for-touch">The walk turns on its side, so hold your phone across. Your left thumb walks, your right thumb looks round. Push the stick far up to run.</p>
+      <a class="home" href="/design/sagrada-familia/">Back to the project</a>
+      <small>A 3D reconstruction, not a photograph. Map data © OpenStreetMap contributors.</small>
+    </div>
+  </main>
+
+  <header class="hud">
+    <a href="/design/sagrada-familia/" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Sagrada Família</a>
+    <div>
+      <button id="open-places" aria-haspopup="dialog">Places<span class="wide"> and details</span></button>
+      <button id="open-keys" aria-haspopup="dialog">Controls</button>
+      <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+  </header>
+  <button id="open-map" class="hud" aria-haspopup="dialog" aria-label="Open the whole map"><canvas id="map" width="360" height="360"></canvas><kbd class="for-mouse">M</kbd></button>
+  <div class="hud modes" role="group" aria-label="How to look around">
+    <button data-mode="walk" aria-pressed="true">Walk</button><button data-mode="eyes" aria-pressed="false">Street view</button><button data-mode="fly" aria-pressed="false">From above</button>
+  </div>
+  <label id="hour" class="hud"><span>Time of day <output>9:15</output></span><input type="range" min="0" max="100" value="12" aria-label="Time of day"></label>
+  <div id="stick" class="hud" aria-hidden="true"><i></i></div>
+  <div id="pads" class="hud" role="group" aria-label="Movements">
+    <button data-do="left" aria-label="Lean left"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="5.5" r="2.3"/><path d="M9 9.5 14 20M19 6l-3 3 3 3"/></svg></button>
+    <button data-do="right" aria-label="Lean right"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16.5" cy="5.5" r="2.3"/><path d="M15 9.5 10 20M5 6l3 3-3 3"/></svg></button>
+    <button data-do="free" aria-label="Look round without turning, while held"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+    <button data-do="view" aria-label="Street view, or over the shoulder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.5-6.5 6-6.500s6 2.5 6 6.500M17 5l4 3.500L17 12"/></svg></button>
+    <button data-do="zoom" aria-label="Look closer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M8.5 11h5M11 8.500v5"/></svg></button>
+    <button data-do="jump" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="3.8" r="2"/><path d="M6.5 7.5 11 9l5.5-2.500M11.5 9l-.5 5 4 1.5-1 4M11 14l-4.5 2M7 22h10"/></svg></button>
+    <button data-do="crouch" data-pose="crouch" aria-label="Crouch" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6" r="2.2"/><path d="M12 9.5 8.5 15l6 .5-1 5.500M8.5 15 6 21M12.5 11l5 2.5"/></svg></button>
+    <button data-do="prone" data-pose="prone" aria-label="Lie down" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.5" cy="11.5" r="2.2"/><path d="M15.5 14.5 2.5 17M15 15l2.5 3h3.5"/></svg></button>
+  </div>
+  <i id="dot" class="hud" aria-hidden="true"></i>
+  <p id="mark" aria-hidden="true" hidden><i></i><span></span></p>
+  <button id="offer" class="hud" hidden><kbd class="for-mouse">F</kbd><span></span></button>
+  <p id="help" class="hud"><span class="for-mouse">W A S D to walk, mouse to look, H for every key</span><span class="for-touch">Left thumb walks, right thumb looks</span></p>
+  <p id="toast" role="status" hidden></p>
+
+  <aside id="card" class="hud" hidden>
+    <img alt="" width="1000" height="1000">
+    <div><h2></h2><p></p><button id="card-close">Keep walking</button></div>
+  </aside>
+
+  <div id="places" role="dialog" aria-modal="true" aria-label="Places and details" hidden>
+    <button id="close-places">Close</button>
+    <div id="list"></div>
+  </div>
+  <div id="atlas" role="dialog" aria-modal="true" aria-label="The whole map" hidden>
+    <canvas id="atlas-view" aria-label="Map with the apse at the top. Click a place to go there, or empty ground to set a marker."></canvas>
+    <div class="atlas-top">
+      <div class="seg" role="group" aria-label="Which map"><button data-map="out" aria-pressed="true">City</button><button data-map="in" aria-pressed="false">Inside</button></div>
+      <p>Choose a place to go there, or empty ground to set a marker.</p>
+      <button id="atlas-close">Close</button>
+    </div>
+    <ul class="legend" aria-hidden="true"><li><i class="l-place"></i>Place</li><li><i class="l-door"></i>Door</li><li><i class="l-detail"></i>Detail</li><li><i class="l-mark"></i>Your marker</li></ul>
+    <div class="atlas-zoom"><button id="atlas-in" aria-label="Closer">+</button><button id="atlas-out" aria-label="Further away">−</button><button id="atlas-fly">See it from above</button></div>
+  </div>
+
+  <div id="keys" role="dialog" aria-modal="true" aria-label="Controls" hidden>
+    <button id="close-keys">Close</button>
+    <div class="for-mouse sheet">
+      <section><h3>Move</h3><dl>
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk, or use the arrow keys</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Run, while held</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Slow walk, on and off</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>Crouch</dd></div>
+        <div><dt><kbd>Z</kbd></dt><dd>Lie down and crawl</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Jump, or get up</dd></div>
+        <div><dt><kbd>=</kbd></dt><dd>Keep going without a key</dd></div>
+      </dl></section>
+      <section><h3>Look</h3><dl>
+        <div><dt><kbd>Mouse</kbd></dt><dd>Look round</dd></div>
+        <div><dt><kbd>Right button</kbd></dt><dd>Look closer, while held</dd></div>
+        <div><dt><kbd>Wheel</kbd></dt><dd>Nearer or further behind</dd></div>
+        <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Lean left or right</dd></div>
+        <div><dt><kbd>Alt</kbd></dt><dd>Look round without turning</dd></div>
+        <div><dt><kbd>V</kbd></dt><dd>Street view or over the shoulder</dd></div>
+      </dl></section>
+      <section><h3>Find your way</h3><dl>
+        <div><dt><kbd>F</kbd></dt><dd>Open a door, look at a detail</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>The whole map</dd></div>
+        <div><dt><kbd>Tab</kbd></dt><dd>Places and details</dd></div>
+        <div><dt><kbd>G</kbd></dt><dd>Fly over the city and back</dd></div>
+        <div><dt><kbd>H</kbd></dt><dd>This list</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></div>
+      </dl></section>
+    </div>
+    <div class="for-touch sheet">
+      <section><h3>Left thumb</h3><dl>
+        <div><dt>Push the stick</dt><dd>A little to walk, more to jog</dd></div>
+        <div><dt>Far up</dt><dd>Run. Let go there and you keep running</dd></div>
+        <div><dt>Two small buttons</dt><dd>Lean left or right</dd></div>
+      </dl></section>
+      <section><h3>Right thumb</h3><dl>
+        <div><dt>Drag</dt><dd>Look round</dd></div>
+        <div><dt>Buttons</dt><dd>Jump, crouch, lie down, look closer</dd></div>
+        <div><dt>Eye</dt><dd>Hold it to look round without turning</dd></div>
+      </dl></section>
+      <section><h3>Find your way</h3><dl>
+        <div><dt>Round map</dt><dd>Opens the whole map</dd></div>
+        <div><dt>Places</dt><dd>Goes straight to a place or detail</dd></div>
+        <div><dt>Brass button</dt><dd>Opens a door, shows a detail</dd></div>
+      </dl></section>
+    </div>
+  </div>
+  <div id="fade" aria-hidden="true"></div>
+
+  <noscript><p>The walk needs JavaScript. The <a href="/design/sagrada-familia/">project page</a> shows the same model in pictures.</p></noscript>
+  <script>window.WALK_VERSION = 'd773429c'</script>
+  <script type="module" src="walk.js?v=d773429c"></script>
+</body>
+</html>

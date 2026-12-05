@@ -435,3 +435,7 @@ a.pj-view .pj-view-tag::after { content: " \2193"; }
 .pj .pj-mosaic .is-big figcaption { padding: 60px 18px 15px; font: 500 clamp(1.3rem, 1.9vw, 1.8rem)/1.1 var(--serif); }
 @media (max-width: 800px) { .pj-mosaic { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pj .pj-mosaic img, .pj .cover-way img, .pj .apart-lost, .apart-name, .apart-words dl > div { transition: none; } }
+
+/* The link to the 3D walk in the opening with moving light */
+.pj-light-copy .show-open { margin-top: 18px; pointer-events: auto; background: var(--on-dark); color: var(--night); }
+.pj-light-copy .show-open:hover { background: var(--stone); }

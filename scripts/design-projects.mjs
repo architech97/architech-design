@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p9'
+const VERSION = 'p10'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -452,7 +452,7 @@ function lightOpening(project, lead) {
       <div class="pj-light-copy">
         <p class="pj-kind">${esc(project.kind)}, ${esc(project.place)}</p>
         <h1>${esc(project.title)}</h1>
-        <p class="pj-lead">${esc(lead ?? project.summary)}</p>
+        <div><p class="pj-lead">${esc(lead ?? project.summary)}</p>${enter(project, 'show-open')}</div>
       </div>
       <label class="pj-hour" hidden><span>${esc(morning.label)}</span><input type="range" min="-100" max="100" value="0" step="1" aria-label="Time of day, from morning to evening"><span>${esc(evening.label)}</span></label>
     </header>`
