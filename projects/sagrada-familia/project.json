@@ -453,7 +453,7 @@
             "from": 0,
             "year": "1882",
             "title": "The first stone",
-            "text": "It begins as a plain neo-Gothic church. Gaudí takes over a year later and draws something else."
+            "text": "It begins as a plain neo-Gothic church, with the crypt first. Gaudí takes over a year later and draws something else."
           },
           {
             "from": 0.05,
@@ -466,6 +466,12 @@
             "year": "1925",
             "title": "One tower",
             "text": "Saint Barnabas, on the Nativity front, is the only bell tower Gaudí sees finished. He dies in June 1926."
+          },
+          {
+            "from": 0.282,
+            "year": "1930",
+            "title": "Four towers",
+            "text": "The other three bell towers of the Nativity front follow after his death."
           },
           {
             "from": 0.34,
@@ -489,13 +495,13 @@
             "from": 0.7,
             "year": "2023",
             "title": "Four evangelists",
-            "text": "Luke and Mark are ready in 2022, Matthew and John a year later. Each tower reaches 135 m."
+            "text": "Luke and Mark are ready in 2022, Matthew and John a year later. At 135 m they stand just below Mary's tower."
           },
           {
             "from": 0.78,
             "year": "2026",
             "title": "The tower of Jesus Christ",
-            "text": "On 20 February the cross is complete. At 172.5 m it is the highest point of the basilica."
+            "text": "On 20 February the cross is complete, at 172.5 m the highest point of the basilica. On 10 June, a hundred years after Gaudí's death, Pope Leo XIV blesses the tower and it is lit for the first time."
           },
           {
             "from": 0.88,
@@ -786,27 +792,22 @@
             "x": 0.3482,
             "y": 0.5,
             "facing": 0.0
-          }
-        ]
-      },
-      {
-        "type": "pictures",
-        "sub": true,
-        "heading": "Looking up",
-        "items": [
-          {
-            "image": "crossing",
-            "alt": "View straight up at the crossing, where four red columns meet the vaults",
-            "title": "Under the crossing",
-            "text": "Straight up from the middle. The four red columns carry the central tower.",
-            "half": true
           },
           {
+            "label": "Crossing vault",
+            "image": "crossing",
+            "alt": "View straight up at the crossing, where four red columns meet the vaults",
+            "x": 0.5833,
+            "y": 0.5,
+            "facing": 0.0
+          },
+          {
+            "label": "Nave vault",
             "image": "nave-vault",
             "alt": "View straight up at the skylights and mosaic lines of the nave vault",
-            "title": "Nave vault",
-            "text": "Each star lets daylight in through its centre.",
-            "half": true
+            "x": 0.4405,
+            "y": 0.5,
+            "facing": 0.0
           }
         ]
       },
@@ -927,21 +928,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "compare",
-        "sub": true,
-        "heading": "Render and finished image",
-        "before": {
-          "image": "hills-render",
-          "label": "Render",
-          "alt": "Plain render of the basilica and the city with the hills behind"
-        },
-        "after": {
-          "image": "hills",
-          "label": "Finished image",
-          "alt": "Finished image of the basilica and the city with the hills behind"
-        }
       }
     ],
     "note": {
@@ -949,7 +935,7 @@
       "paragraphs": [
         "The basilica is an interpretation from published dimensions, drawings and photographs, not a survey. Tower and vault heights are within about two metres of the published figures. The Glory front and other unbuilt parts follow the published design and may still change. Four buildings opposite are left out to make room for its planned stairs.",
         "Sculpture follows the real figures in outline and character, and the stained glass designs are new, not copies. In the sections, the wall thickness of the towers is schematic. Near the basilica, buildings and streets stand where they are on the map. Their façades, the trees and the people are invented.",
-        "The building years show which parts stood by each date, with the heights of the model. Scaffolding and unfinished states between the dates are left out, and parts that took decades, such as the cloister, appear in one step. The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The morning and evening light of the opening is calculated from the model and laid over the finished image. The walk uses a lighter version of the model, with simplified carving. The drawings, the site plan, the building years, the model views and the façade close-ups are straight from the model, without AI. Map data © OpenStreetMap contributors."
+        "The building years show which parts stood by each date, with the heights of the model. Scaffolding and unfinished states between the dates are left out, and parts that took decades, such as the cloister, appear in one step. The finished images were made from the 3D model with AI assistance. Fine carving and mosaic can differ slightly from the model. The morning and evening light of the opening is calculated from the model and laid over the finished image. The walk uses a lighter version of the model, with simplified carving. The drawings, the site plan, the building years and the model views are straight from the model, without AI. Map data © OpenStreetMap contributors."
       ]
     }
   }
