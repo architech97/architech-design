@@ -29,10 +29,25 @@
       fetchView(i + 1);
     };
     views[0].classList.add('is-on');
+    let mine = false;
     walk.addEventListener('click', event => {
       const button = event.target.closest('button[data-stop]');
-      if (button) show(Number(button.dataset.stop));
+      if (button) { mine = true; show(Number(button.dataset.stop)); }
     });
+    if (!('build' in walk.dataset)) return;
+    // Layers build up by themselves once, as soon as most of the picture is on the screen. A click takes over.
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    const build = new IntersectionObserver(async entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      build.disconnect();
+      if (still.matches) { if (!mine) show(views.length - 1); return; }
+      for (let i = 1; i < views.length; i++) {
+        await wait(i === 1 ? 700 : 1000);
+        if (mine) return;
+        await show(i);
+      }
+    }, { threshold: .55 });
+    build.observe(walk.querySelector('.walk-stage'));
   });
 
   // Compare: the range input is the control, the picture follows it.
@@ -101,6 +116,7 @@
     const [pull, input, across] = [box.querySelector('.cut-pull'), box.querySelector('input'), box.querySelector('.cut-across')];
     const [title, text] = [box.querySelector('.cut-words h3'), box.querySelector('.cut-words p')];
     const places = JSON.parse(box.dataset.places);
+    const jumps = [...box.querySelectorAll('.cut-places button')];
     const count = Number(box.dataset.frames);
     const [from, to] = ['--from', '--to'].map(name => Number(box.style.getPropertyValue(name)));
     const frames = Array.from({ length: count }, (_, i) => `${box.dataset.cut}${String(i).padStart(2, '0')}.webp`);
@@ -109,7 +125,7 @@
       const want = Number(input.value);
       box.style.setProperty('--cut', want / (count - 1));
       const place = places.findLast(item => item.frame <= want);
-      if (title.textContent !== place.label) { title.textContent = place.label; text.textContent = place.text; input.setAttribute('aria-valuetext', place.label); }
+      if (title.textContent !== place.label) { title.textContent = place.label; text.textContent = place.text; input.setAttribute('aria-valuetext', place.label); jumps.forEach((jump, i) => jump.setAttribute('aria-pressed', String(places[i] === place))); }
       for (let d = 0; d < count; d++) {                            // the nearest cross-section that has loaded
         const hit = ready.get(want - d) ?? ready.get(want + d);
         if (hit) { if (across.src !== hit.src) across.src = hit.src; return; }
@@ -138,6 +154,11 @@
     pull.addEventListener('pointermove', event => { if (held) move(event); });
     ['pointerup', 'pointercancel'].forEach(name => pull.addEventListener(name, () => { held = false; }));
     input.addEventListener('input', show);
+    jumps.forEach((jump, i) => jump.addEventListener('click', () => {
+      const next = places[i + 1]?.frame ?? count;                   // the middle of the place, where the cut shows most of it
+      input.value = String(Math.floor((places[i].frame + next - 1) / 2));
+      show();
+    }));
     const start = new IntersectionObserver(async entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       start.disconnect();

@@ -256,7 +256,7 @@
 .pj-layers span { display: block; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
 
 /* cut: the long section over the plan, at one scale with the cross-section */
-.pj-cut { display: grid; width: min(100%, 116svh); grid-template-columns: 142fr 74fr; gap: 0 clamp(16px, 2.4vw, 36px); align-items: start; }
+.pj-cut { display: grid; width: min(100%, 148svh); grid-template-columns: 142fr 74fr 56fr; gap: 0 clamp(16px, 2.4vw, 36px); align-items: start; }
 .pj .pj-cut img { background: none; mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; }
 .cut-pull { position: relative; grid-row: 1 / span 2; touch-action: pan-y; }
 .is-ready .cut-pull { cursor: ew-resize; }
@@ -265,7 +265,12 @@
 .cut-line::after { content: ''; position: absolute; left: 50%; top: 70.4%; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: var(--brass-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 16l-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E") center / cover; }
 .cut-pull input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .cut-pull:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
-.cut-words { align-self: start; padding-top: clamp(12px, 2vw, 28px); }
+.cut-places { display: grid; align-self: end; }
+.cut-places button { min-height: 44px; padding: 8px 0; border: 0; border-top: 2px solid var(--stone); background: none; color: var(--ink-2); font: 500 1.2rem/1.2 var(--serif); text-align: left; cursor: pointer; transition: border-color .24s, color .24s; }
+.cut-places button:hover { color: var(--ink); border-color: var(--taupe); }
+.cut-places button[aria-pressed="true"] { color: var(--ink); border-color: var(--brass); }
+.pj-cut:not(.is-ready) .cut-places { visibility: hidden; }
+.cut-words { grid-column: 2 / -1; align-self: start; padding-top: clamp(12px, 2vw, 28px); }
 .cut-words h3 { margin: 0 0 8px; font: 500 clamp(1.5rem, 2.4vw, 2.2rem)/1.15 var(--serif); }
 .cut-words p { margin: 0; max-width: 42ch; color: var(--ink-2); line-height: 1.55; }
 
@@ -288,16 +293,19 @@
 .marks-views .walk-view:is(.is-on), .marks-sheet:not(:has(.is-on)) .walk-view:first-child { opacity: 1; visibility: visible; }
 .pj .marks-views img { aspect-ratio: 4 / 3; object-fit: cover; }
 .marks-sheet .walk-names { grid-column: 1 / -1; }
-.marks-wide .marks-sheet { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.marks-wide .marks-sheet { max-width: 122svh; }
+.marks-wide .marks-sheet { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(20px, 3vw, 48px); max-width: 150svh; }
 .marks-wide .marks-drawing { border: 0; }
 .pj .marks-wide .marks-drawing img { mix-blend-mode: multiply; }
-.marks-wide .walk-names { grid-row: 2; }
-.marks-wide .marks-views figure { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 0 clamp(18px, 2.4vw, 36px); align-items: end; }
-.pj .marks-wide .marks-views img { aspect-ratio: 16 / 9; }
+/* the names stand beside the small drawing in two columns, the picture takes the whole width under both */
+.marks-wide .walk-names { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 0; }
+.marks-wide .walk-names button { text-align: left; }
+.marks-wide .marks-views { grid-column: 1 / -1; }
+.pj .marks-wide .marks-views img { aspect-ratio: 2 / 1; }
 
 @media (max-width: 900px) {
-  .marks-sheet, .marks-wide .marks-views figure { grid-template-columns: minmax(0, 1fr); }
+  .marks-sheet, .marks-wide .marks-sheet { grid-template-columns: minmax(0, 1fr); }
+  .marks-wide .walk-names { grid-column: 1; grid-row: 2; }
+  .pj .marks-wide .marks-views img { aspect-ratio: 3 / 2; }
   .marks-sheet .walk-names { grid-row: 2; }
   .marks-drawing .walk-dot { left: calc(var(--u) * 100%); top: calc(var(--v) * 100%); }
   .marks-drawing .walk-dot::before { inset: 12px; }
@@ -311,6 +319,7 @@
   .cut-pull { grid-column: 1 / -1; grid-row: 1; }
   .cut-words { grid-column: 2; grid-row: 2; padding: 0; }
   .cut-across { grid-column: 1; grid-row: 2; }
+  .cut-places { grid-column: 1 / -1; grid-row: 3; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .pj-enter img, .marks-views .walk-view, .walk-view, .walk-dot::before, .show-open { transition: none; } }
 

@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p10'
+const VERSION = 'p11'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -332,7 +332,7 @@ const blocks = {
       <figure class="pj-half">${picture(project, block.beside, HALF)}${caption(block.beside)}</figure>` : turn
   },
   // One view of a place, built up layer by layer. Same camera for every picture.
-  layers: (project, block) => `<div class="pj-layers" data-walk style="--frame:${(block.ratio ?? [16, 9]).join(' / ')}">
+  layers: (project, block) => `<div class="pj-layers" data-walk data-build style="--frame:${(block.ratio ?? [16, 9]).join(' / ')}">
         <div class="walk-stage">
           ${block.items.map((item, i) => `<div class="walk-view" data-stop="${i}"${i ? ' hidden' : ''}>${picture(project, item, FULL)}</div>`).join('\n          ')}
         </div>
@@ -357,11 +357,14 @@ const blocks = {
           <input type="range" min="0" max="${block.frames - 1}" value="${start}" step="1" aria-label="Move the cut from west to east" aria-valuetext="${esc(place.label)}" hidden>
         </div>
         <img class="cut-across" src="${at(start)}" width="${w}" height="${h}" alt="${esc(block.acrossAlt)}" loading="lazy" decoding="async">
+        <div class="cut-places" role="group" aria-label="Choose where to cut">
+          ${block.places.map(item => `<button type="button" data-frame="${item.frame}" aria-pressed="${item === place}">${esc(item.label)}</button>`).join('\n          ')}
+        </div>
         <div class="cut-words"><h3>${esc(place.label)}</h3><p>${esc(place.text)}</p></div>
       </div>`
   },
   // Drawings with marked places; a mark shows the picture taken there. All drawings of a block share one scale.
-  // "wide": true puts the picture under the drawing instead of beside it. "facing" on a mark adds the direction of view.
+  // "wide": true puts the picture in full width under the drawing and its names. "facing" on a mark adds the direction of view.
   marks: (project, block) => `<div class="pj-marks${block.wide ? ' marks-wide' : ''}" data-marks>
         ${block.sheets.length < 2 ? '' : `<div class="marks-tabs" role="group" aria-label="${esc(block.heading)}: choose a drawing">
           ${block.sheets.map((sheet, i) => `<button type="button" data-sheet="${i}" aria-pressed="${i === 0}">${esc(sheet.label)}</button>`).join('\n          ')}

@@ -256,7 +256,7 @@
           },
           {
             "label": "Vaults",
-            "text": "Thin shells of stone on ribs, 33 metres above the floor. The falling spire broke through them at the transept, and masons closed the holes.",
+            "text": "Thin shells of stone on ribs, 33 metres above the floor. During the fire they fell in three places, among them the crossing and the nave. Masons closed the holes.",
             "x": 77.8,
             "y": 69.4
           },
@@ -620,7 +620,7 @@
           },
           {
             "image": "detail-chimera-gallery",
-            "title": "Grand Gallery",
+            "title": "Chimera gallery",
             "alt": "Close-up of a stone chimera on the balustrade of the towers"
           },
           {
@@ -699,25 +699,20 @@
         ]
       },
       {
-        "type": "pictures",
+        "type": "turn",
         "nav": "3D model",
         "heading": "The model",
-        "items": [
-          {
-            "image": "model-aerial",
-            "half": true,
-            "title": "All of it in one material",
-            "text": "Without colour, only the shapes count. The church, the island and the city are one model.",
-            "alt": "The cathedral and the island as a plain clay-coloured 3D model, seen from the air"
-          },
-          {
-            "image": "model-flank",
-            "half": true,
-            "title": "The south flank",
-            "text": "Buttresses, gables, tracery and statues are modelled, not painted on.",
-            "alt": "The south side of the cathedral as a plain clay-coloured 3D model"
-          }
-        ]
+        "image": "turn",
+        "frames": 40,
+        "title": "All of it in one material",
+        "text": "Without colour, only the shapes count. Pull to see the church from every side.",
+        "alt": "The whole cathedral as a plain stone-coloured 3D model",
+        "beside": {
+          "image": "model-flank",
+          "title": "The south flank",
+          "text": "Buttresses, gables, tracery and statues are modelled, not painted on.",
+          "alt": "The south side of the cathedral as a plain clay-coloured 3D model"
+        }
       },
       {
         "type": "steps",
