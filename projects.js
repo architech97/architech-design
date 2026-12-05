@@ -58,6 +58,33 @@
     set();
   });
 
+  // Spots: a point opens its card beside it (below the picture on a phone); Escape, the cross or a click elsewhere closes it.
+  document.querySelectorAll('[data-spots]').forEach(box => {
+    const names = [...box.querySelectorAll('.walk-names button')], views = [...box.querySelectorAll('.spots-view')];
+    let open = null;
+    const close = () => { if (!open) return; open.button.setAttribute('aria-expanded', 'false'); open.card.hidden = true; open = null; };
+    const show = button => {
+      const card = document.getElementById(button.getAttribute('aria-controls')), same = open?.button === button;
+      close(); if (same) return;
+      button.setAttribute('aria-expanded', 'true'); card.hidden = false; open = { button, card };
+      if (matchMedia('(max-width: 720px)').matches) return;
+      const frame = button.parentElement, x = parseFloat(button.style.getPropertyValue('--x')), y = parseFloat(button.style.getPropertyValue('--y'));
+      const w = card.offsetWidth, h = card.offsetHeight, W = frame.offsetWidth, H = frame.offsetHeight;
+      let left = x * W + (x > .55 ? -w - 30 : 30), top = y * H - h / 2;
+      card.style.left = Math.max(8, Math.min(W - w - 8, left)) + 'px';
+      card.style.top = Math.max(8, Math.min(Math.max(8, H - h - 8), top)) + 'px';
+    };
+    box.addEventListener('click', event => {
+      const spot = event.target.closest('.spot'), name = event.target.closest('button[data-view]');
+      if (spot) return show(spot);
+      if (event.target.closest('.spots-close')) { const b = open?.button; close(); b?.focus(); return; }
+      if (name) { close(); names.forEach(n => n.setAttribute('aria-pressed', String(n === name))); views.forEach(v => { v.hidden = v.dataset.view !== name.dataset.view; }); return; }
+      if (!event.target.closest('.spots-card')) close();
+    });
+    document.addEventListener('click', event => { if (open && !box.contains(event.target)) close(); });
+    box.addEventListener('keydown', event => { if (event.key === 'Escape' && open) { const b = open.button; close(); b.focus(); } });
+  });
+
   // Turn: pulling across the picture turns the model. The frames load when the model comes near, the turn starts at once with those that are there.
   document.querySelectorAll('[data-turn]').forEach(box => {
     const [img, input, hint] = [box.querySelector('img'), box.querySelector('input'), box.querySelector('p')];

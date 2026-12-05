@@ -294,13 +294,48 @@ const blocks = {
   steps: (project, block) => `<ol class="pj-steps">
         ${block.items.map(item => `<li><figure>${picture(project, item, '(max-width: 800px) 92vw, 30vw')}<figcaption><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span></figcaption></figure></li>`).join('\n        ')}
       </ol>`,
-  compare: (project, { before, after }) => `<div class="pj-compare" data-compare>
-        ${picture(project, after, FULL)}
-        <div class="pj-before">${picture(project, before, FULL)}</div>
+  // Before and after in one frame, with a line to pull across. "pairs" puts several side by side, each { before, after, title, text }.
+  compare: (project, block) => (block.pairs ?? [block]).map(({ before, after, ...pair }) => {
+    const half = !!block.pairs, size = half ? HALF : FULL
+    const box = `<div class="pj-compare" data-compare>
+        ${picture(project, after, size)}
+        <div class="pj-before">${picture(project, before, size)}</div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(before.label)} with ${esc(after.label)}">
         <span class="pj-tag">${esc(before.label)}</span><span class="pj-tag pj-tag-r">${esc(after.label)}</span>
-      </div>`,
+      </div>`
+    return half ? `<figure class="pj-half">${box}${caption(pair)}</figure>` : box
+  }).join('\n      '),
   walk: (project, block) => walk(project, block),
+  // A picture with points to open. "views" are chosen by name, like "switch": each has its "image", "ratio" and "points".
+  // A point: "x" and "y" (0..1 across and down the picture), "title", "text", and optionally "image" + "alt" (a small picture)
+  // and "link" { "label", "url" }. "dots": true draws the points of a view without numbers.
+  spots: (project, block) => {
+    const id = `spots-${block.heading ? anchor(block.heading) : 'x'}`
+    return `<figure class="pj-full pj-spots" data-spots>
+        ${block.views.length < 2 ? '' : `<div class="walk-names" role="group" aria-label="${esc(block.heading)}: choose a view">
+          ${block.views.map((view, i) => `<button type="button" data-view="${i}" aria-pressed="${i === 0}">${esc(view.label)}</button>`).join('\n          ')}
+        </div>`}
+        ${block.views.map((view, v) => {
+          const [w, h] = view.ratio
+          if (!view.points?.length) fail(project, `spots view "${view.label}" has no "points"`)
+          return `<div class="spots-view${view.drawing ? ' spots-drawing' : ''}" data-view="${v}"${v ? ' hidden' : ''}>
+          <div class="spots-frame" style="--frame:${w} / ${h};--r:${+(w / h).toFixed(4)}">
+            ${picture(project, view, FULL)}
+            ${view.points.map((p, i) => {
+              if (!(p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1)) fail(project, `spots point "${p.title}" needs "x" and "y" between 0 and 1`)
+              if (!p.title || !p.text) fail(project, 'a spots point needs "title" and "text"')
+              return `<button type="button" class="spot${view.dots ? ' spot-dot' : ''}" style="--x:${p.x};--y:${p.y}" aria-expanded="false" aria-controls="${id}-${v}-${i}"><span aria-hidden="true">${view.dots ? '' : i + 1}</span><span class="sr">${esc(p.title)}</span></button>`
+            }).join('\n            ')}
+          </div>
+          ${view.points.map((p, i) => `<div class="spots-card" id="${id}-${v}-${i}" role="region" aria-label="${esc(p.title)}" hidden>
+            ${p.image ? picture(project, p, '280px') : ''}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.link ? `<a href="${esc(p.link.url)}">${esc(p.link.label)}</a>` : ''}
+            <button type="button" class="spots-close" aria-label="Close">×</button>
+          </div>`).join('\n          ')}
+        </div>`
+        }).join('\n        ')}
+        ${caption(block)}
+      </figure>`
+  },
   // One picture at a time in a fixed frame, chosen by name: a set of drawings, or the stages of one view.
   // "sets" holds one or more frames; "half": true puts two side by side.
   switch: (project, block) => block.sets.map(set => {

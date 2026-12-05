@@ -60,7 +60,8 @@ Every chapter gets an id from its `nav` name, and every other section from its h
 | `pictures` | Large pictures with title and text. `"half": true` puts two side by side |
 | `grid` | Three in a row, for close-ups. `"mosaic": true` sets them close together with the names on the pictures; items with `"big": true` are twice as large |
 | `steps` | Numbered stages, such as drawing, model, finished image |
-| `compare` | `before` and `after` with a slider, each with a `label`. Same camera |
+| `compare` | `before` and `after` with a slider, each with a `label`. Same camera. Or `pairs`: a list of `{ before, after, title, text }`, shown two side by side |
+| `spots` | A picture with numbered points that open a card. `views`: a list of `{ label, image, alt, ratio: [w, h], dots, points }`; each point is `{ x, y, title, text }` with `x` and `y` as the share of the picture from the left and the top, and may add `link: { url, label }` and a small `image` with `alt`. `"drawing": true` for a drawing on white, `"dots": true` shows plain dots instead of numbers. Several views get name buttons |
 | `walk` | The plan walk, inside the page. `"upright": true` for 4:5 views beside a larger plan, `"frame": [3, 2]` for another picture format |
 | `switch` | One picture at a time, chosen by name: drawings, or the stages of one view. `sets`, each with `ratio`, `items` (`image`, `label`, `alt`) and, if wanted, `title`, `text`, `"half": true`, `"drawing": true` (drawings on white paper take the page colour) |
 | `rise` | A building that grows while the visitor scrolls: `image` and `frames`, pictures `<image>-00-<width>.webp` and on in the two `widths`, drawn on `#14110f`. `stages` are the dates (`from` is the share of the scroll), `tops` gives the highest point of each frame as metres, x and y (0 to 1). Full width, dark |

@@ -607,27 +607,309 @@
         ]
       },
       {
-        "type": "switch",
+        "type": "spots",
         "nav": "Architecture",
         "heading": "Architecture",
-        "intro": "Plan, sections and elevations are cut straight from the model. Sections and elevations share one scale.",
-        "sets": [
+        "intro": "Plan, sections and elevations are cut straight from the model. Open a point on the plan, or switch to the eighteen towers.",
+        "title": "Floor plan",
+        "text": "Five aisles and a transept, with the altar under the apse on the right. Cut three metres above the floor.",
+        "views": [
           {
+            "drawing": true,
             "ratio": [
               168,
               116
             ],
-            "drawing": true,
-            "title": "Floor plan",
-            "text": "Five aisles and a transept, with the altar under the apse on the right. Cut three metres above the floor.",
-            "items": [
+            "image": "drawing-plan",
+            "label": "Spaces",
+            "alt": "Floor plan of the basilica with five aisles, transept, apse and the three porches, with scale bar and north arrow",
+            "points": [
               {
-                "image": "drawing-plan",
-                "label": "Plan",
-                "alt": "Floor plan of the basilica with five aisles, transept, apse and the three porches, with scale bar and north arrow"
+                "x": 0.256,
+                "y": 0.5,
+                "title": "Glory porch",
+                "text": "The main entrance, still to be built: a porch of branching columns under sixteen lanterns, with the Creed written round them.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=glory"
+                }
+              },
+              {
+                "x": 0.4167,
+                "y": 0.5,
+                "title": "Nave",
+                "text": "Five aisles under a forest of branching columns. The middle vault is 45 m high, the side aisles 30 m.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nave"
+                }
+              },
+              {
+                "x": 0.5833,
+                "y": 0.5,
+                "title": "Crossing",
+                "text": "Four porphyry columns, the hardest stone in the building, carry the vault at 60 m and the tower of Jesus Christ above it.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crossing"
+                }
+              },
+              {
+                "x": 0.7083,
+                "y": 0.5,
+                "title": "Altar and crypt",
+                "text": "The altar stands under a gilded canopy. Below the apse lies the crypt, the first part built, where Gaudí is buried.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=high-altar"
+                }
+              },
+              {
+                "x": 0.8095,
+                "y": 0.5,
+                "title": "Apse chapels",
+                "text": "Seven chapels ring the apse. The tower of Mary rises above the apse, its vault 75 m high."
+              },
+              {
+                "x": 0.5833,
+                "y": 0.8103,
+                "title": "Nativity front",
+                "text": "The front Gaudí built himself: three portals for Faith, Hope and Charity under a green cypress.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nativity-front"
+                }
+              },
+              {
+                "x": 0.5833,
+                "y": 0.1897,
+                "title": "Passion front",
+                "text": "Bare stone and leaning columns for the death of Christ. Josep Maria Subirachs carved its figures from 1987.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.806,
+                "y": 0.235,
+                "title": "Sacristies",
+                "text": "Two domed sacristies stand at the corners of the apse, one on each side."
+              },
+              {
+                "x": 0.325,
+                "y": 0.228,
+                "title": "Corner chapels",
+                "text": "Two chapels flank the Glory front: the baptistery on one side, the chapel of penitence on the other."
+              },
+              {
+                "x": 0.86,
+                "y": 0.41,
+                "title": "Cloister",
+                "text": "Instead of beside the church, the cloister runs round it, so that the noise of the street stays outside."
               }
             ]
           },
+          {
+            "drawing": true,
+            "dots": true,
+            "ratio": [
+              168,
+              116
+            ],
+            "image": "drawing-plan",
+            "label": "Towers",
+            "alt": "Floor plan with the eighteen towers marked",
+            "points": [
+              {
+                "x": 0.494,
+                "y": 0.7552,
+                "title": "Saint Barnabas, 98 m",
+                "text": "Bell tower of the Nativity front. Finished in 1925, the only tower Gaudí saw complete.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nativity-front"
+                }
+              },
+              {
+                "x": 0.5387,
+                "y": 0.7552,
+                "title": "Saint Simon, 107 m",
+                "text": "Bell tower of the Nativity front. Finished by 1930.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nativity-front"
+                }
+              },
+              {
+                "x": 0.628,
+                "y": 0.7552,
+                "title": "Saint Jude, 107 m",
+                "text": "Bell tower of the Nativity front. Finished by 1930.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nativity-front"
+                }
+              },
+              {
+                "x": 0.6726,
+                "y": 0.7552,
+                "title": "Saint Matthias, 98 m",
+                "text": "Bell tower of the Nativity front. Finished by 1930.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=nativity-front"
+                }
+              },
+              {
+                "x": 0.6726,
+                "y": 0.2448,
+                "title": "Saint James the Less, 107 m",
+                "text": "Bell tower of the Passion front. Finished in 1976.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.628,
+                "y": 0.2448,
+                "title": "Saint Bartholomew, 112 m",
+                "text": "Bell tower of the Passion front. Finished in 1976.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.5387,
+                "y": 0.2448,
+                "title": "Saint Thomas, 112 m",
+                "text": "Bell tower of the Passion front. Finished in 1976.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.494,
+                "y": 0.2448,
+                "title": "Saint Philip, 107 m",
+                "text": "Bell tower of the Passion front. Finished in 1976.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.3125,
+                "y": 0.3603,
+                "title": "Saint Andrew, 113 m",
+                "text": "Bell tower of the Glory front, still to be built. Height from the published design.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=glory-front"
+                }
+              },
+              {
+                "x": 0.3125,
+                "y": 0.4353,
+                "title": "Saint Peter, 120 m",
+                "text": "Bell tower of the Glory front, still to be built. Height from the published design.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=glory-front"
+                }
+              },
+              {
+                "x": 0.3125,
+                "y": 0.5647,
+                "title": "Saint Paul, 120 m",
+                "text": "Bell tower of the Glory front, still to be built. Height from the published design.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=glory-front"
+                }
+              },
+              {
+                "x": 0.3125,
+                "y": 0.6397,
+                "title": "Saint James, 113 m",
+                "text": "Bell tower of the Glory front, still to be built. Height from the published design.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=glory-front"
+                }
+              },
+              {
+                "x": 0.6595,
+                "y": 0.6103,
+                "title": "Saint Luke, 135 m",
+                "text": "Evangelist tower, crowned with a winged ox. Finished in 2022.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.6595,
+                "y": 0.3897,
+                "title": "Saint Mark, 135 m",
+                "text": "Evangelist tower, crowned with a winged lion. Finished in 2022.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.5071,
+                "y": 0.6103,
+                "title": "Saint John, 135 m",
+                "text": "Evangelist tower, crowned with an eagle. Finished in 2023.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.5071,
+                "y": 0.3897,
+                "title": "Saint Matthew, 135 m",
+                "text": "Evangelist tower, crowned with a winged man. Finished in 2023.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.7083,
+                "y": 0.5,
+                "title": "Mary, 138 m",
+                "text": "Over the apse. Its glass star was lit for the first time in December 2021.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=central-towers"
+                }
+              },
+              {
+                "x": 0.5833,
+                "y": 0.5,
+                "title": "Jesus Christ, 172.5 m",
+                "text": "The tallest, over the crossing. The cross was complete on 20 February 2026, and the tower was blessed on 10 June 2026.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "switch",
+        "sub": true,
+        "heading": "Sections and elevations",
+        "sets": [
           {
             "ratio": [
               176,
@@ -685,52 +967,223 @@
         ]
       },
       {
-        "type": "pictures",
+        "type": "spots",
         "nav": "Façades",
         "heading": "Façades",
-        "intro": "Three fronts for birth, death and glory. Each has its own stone, its own sculptors and four bell towers.",
-        "items": [
+        "intro": "Three fronts for birth, death and glory. Each has its own stone, its own sculptors and four bell towers. Open the numbers to read them.",
+        "views": [
           {
+            "label": "Nativity",
             "image": "front-nativity",
+            "ratio": [
+              4,
+              5
+            ],
             "alt": "The Nativity front with its brown stone portals, green cypress and the pale central towers behind",
-            "title": "Nativity front",
-            "text": "The oldest front, the only one Gaudí saw rise. Three portals under a cypress full of white doves.",
-            "half": true
+            "points": [
+              {
+                "x": 0.5,
+                "y": 0.06,
+                "title": "Tower of Jesus Christ",
+                "text": "172.5 m, the highest point of the basilica, with a cross of white glazed tile and glass.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.62,
+                "y": 0.2,
+                "title": "Tower of Mary",
+                "text": "138 m, crowned with a twelve-pointed star of glass that is lit at night.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=central-towers"
+                }
+              },
+              {
+                "x": 0.39,
+                "y": 0.34,
+                "title": "Four bell towers",
+                "text": "Saint Barnabas, Simon, Jude and Matthias, 98 to 107 m. The first, finished in 1925, was the only tower Gaudí saw complete.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=apostle"
+                }
+              },
+              {
+                "x": 0.5,
+                "y": 0.58,
+                "title": "Cypress",
+                "text": "A green cypress, the tree of life, stands over the middle portal with white doves in its branches.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=cypress"
+                }
+              },
+              {
+                "x": 0.4,
+                "y": 0.81,
+                "title": "Portal of Hope",
+                "text": "The flight into Egypt and the slaughter of the innocents, with Joseph at the centre."
+              },
+              {
+                "x": 0.5,
+                "y": 0.76,
+                "title": "Portal of Charity",
+                "text": "The birth of Jesus, with angels singing and the animals of the stable.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=nativity"
+                },
+                "image": "detail-nativity",
+                "alt": "Carved figures and stalactite-like stone round the portals of the Nativity front"
+              },
+              {
+                "x": 0.6,
+                "y": 0.81,
+                "title": "Portal of Faith",
+                "text": "Scenes from the childhood of Jesus and of Mary, with the young Jesus in the temple."
+              },
+              {
+                "x": 0.76,
+                "y": 0.71,
+                "title": "Sacristy",
+                "text": "A ribbed dome at the corner of the apse, one of two."
+              }
+            ]
           },
           {
-            "image": "detail-nativity",
-            "alt": "Carved figures and stalactite-like stone round the portals of the Nativity front",
-            "title": "Nativity portals",
-            "text": "Stone that seems to drip, with figures in every niche.",
-            "half": true
-          },
-          {
+            "label": "Passion",
             "image": "front-passion",
+            "ratio": [
+              4,
+              5
+            ],
             "alt": "The Passion front with leaning bone-like columns under a steep gable",
-            "title": "Passion front",
-            "text": "Bare stone. Six leaning columns hold the porch, eighteen smaller ones the gable above it.",
-            "half": true
+            "points": [
+              {
+                "x": 0.5,
+                "y": 0.06,
+                "title": "Tower of Jesus Christ",
+                "text": "172.5 m over the crossing, in the middle of the eighteen towers.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.42,
+                "y": 0.42,
+                "title": "Four bell towers",
+                "text": "Saint James the Less, Bartholomew, Thomas and Philip, 107 to 112 m, finished in 1976.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.5,
+                "y": 0.69,
+                "title": "Gable",
+                "text": "Eighteen bone-like columns hold the steep gable over the porch.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=passion-front"
+                }
+              },
+              {
+                "x": 0.36,
+                "y": 0.86,
+                "title": "Leaning columns",
+                "text": "Six columns lean out like tendons to carry the porch."
+              },
+              {
+                "x": 0.5,
+                "y": 0.82,
+                "title": "The last days of Christ",
+                "text": "Hard-edged figures by Josep Maria Subirachs, carved from 1987. Beside the kiss of Judas, a square of numbers adds up to 33 in every row.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=passion"
+                },
+                "image": "detail-passion",
+                "alt": "Angular stone figures between the leaning columns of the Passion front"
+              },
+              {
+                "x": 0.22,
+                "y": 0.71,
+                "title": "Sacristy",
+                "text": "The second sacristy, matching the one on the Nativity side."
+              }
+            ]
           },
           {
-            "image": "detail-passion",
-            "alt": "Angular stone figures between the leaning columns of the Passion front",
-            "title": "Passion porch",
-            "text": "The last days of Christ, told in hard-edged figures.",
-            "half": true
-          },
-          {
+            "label": "Glory",
             "image": "front-glory",
+            "ratio": [
+              4,
+              5
+            ],
             "alt": "The planned Glory front with a porch of branching columns, hanging lanterns and broad stairs",
-            "title": "Glory front",
-            "text": "The main entrance, still to be built. The porch and its lanterns follow the published design.",
-            "half": true
-          },
-          {
-            "image": "detail-glory",
-            "alt": "Porch of the Glory front with branching columns and gold letters on the lanterns above",
-            "title": "Glory porch",
-            "text": "The words of the Creed run round the lanterns.",
-            "half": true
+            "points": [
+              {
+                "x": 0.5,
+                "y": 0.06,
+                "title": "Tower of Jesus Christ",
+                "text": "172.5 m. From the Glory side it stands straight behind the four new bell towers.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=crowns"
+                }
+              },
+              {
+                "x": 0.617,
+                "y": 0.42,
+                "title": "Four bell towers",
+                "text": "Saint Andrew, Peter, Paul and James, 113 to 120 m. Still to be built.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?place=glory-front"
+                }
+              },
+              {
+                "x": 0.5,
+                "y": 0.72,
+                "title": "Lanterns",
+                "text": "Sixteen lanterns hang over the porch, with the words of the Creed running round them.",
+                "link": {
+                  "label": "See it in 3D",
+                  "url": "/design/sagrada-familia/walk/?detail=glory"
+                },
+                "image": "detail-glory",
+                "alt": "Porch of the Glory front with branching columns and gold letters on the lanterns above"
+              },
+              {
+                "x": 0.4,
+                "y": 0.85,
+                "title": "Porch",
+                "text": "Branching columns, like those inside, hold the porch of the main entrance."
+              },
+              {
+                "x": 0.26,
+                "y": 0.82,
+                "title": "Baptistery",
+                "text": "One of the two corner chapels of the Glory front."
+              },
+              {
+                "x": 0.73,
+                "y": 0.82,
+                "title": "Chapel of penitence",
+                "text": "The other corner chapel, opposite the baptistery."
+              },
+              {
+                "x": 0.5,
+                "y": 0.95,
+                "title": "Stairs",
+                "text": "A broad flight of steps is planned to bridge the Carrer de Mallorca in front of the main entrance."
+              }
+            ]
           }
         ]
       },
@@ -872,60 +1325,36 @@
         }
       },
       {
-        "type": "switch",
+        "type": "compare",
         "nav": "Model to image",
         "heading": "From model to finished image",
-        "intro": "The same two views as plain model, as render in stone and daylight, and with light, people and surfaces finished with AI.",
-        "sets": [
+        "intro": "Pull the line across: plain 3D model on the left, the image finished with light, people and surfaces by AI on the right.",
+        "pairs": [
           {
-            "ratio": [
-              4,
-              5
-            ],
-            "half": true,
             "title": "Nave",
-            "items": [
-              {
-                "image": "nave-model",
-                "label": "Model",
-                "alt": "The nave as a plain 3D model"
-              },
-              {
-                "image": "nave-render",
-                "label": "Render",
-                "alt": "Plain render of the nave"
-              },
-              {
-                "image": "nave",
-                "label": "Finished image",
-                "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
-              }
-            ]
+            "before": {
+              "image": "nave-model",
+              "label": "Model",
+              "alt": "The nave as a plain 3D model"
+            },
+            "after": {
+              "image": "nave",
+              "label": "Finished image",
+              "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
+            }
           },
           {
-            "ratio": [
-              4,
-              5
-            ],
-            "half": true,
             "title": "Nativity front",
-            "items": [
-              {
-                "image": "front-nativity-model",
-                "label": "Model",
-                "alt": "The Nativity front as a plain 3D model"
-              },
-              {
-                "image": "front-nativity-render",
-                "label": "Render",
-                "alt": "Plain render of the Nativity front"
-              },
-              {
-                "image": "front-nativity",
-                "label": "Finished image",
-                "alt": "The Nativity front with its brown stone portals, green cypress and the pale central towers behind"
-              }
-            ]
+            "before": {
+              "image": "front-nativity-model",
+              "label": "Model",
+              "alt": "The Nativity front as a plain 3D model"
+            },
+            "after": {
+              "image": "front-nativity",
+              "label": "Finished image",
+              "alt": "The Nativity front with its brown stone portals, green cypress and the pale central towers behind"
+            }
           }
         ]
       }
