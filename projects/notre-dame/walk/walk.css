@@ -150,7 +150,7 @@ body:not(.is-walking) #mark { display: none; }
 .is-touch :is(header.hud a, header.hud button) { padding: 0 14px; font-size: .95rem; }
 .is-touch :is(header.hud .back, header.hud #full) { width: 44px; padding: 0; gap: 0; font-size: 0; }
 .is-touch #open-map { left: auto; right: var(--right); top: 12px; bottom: auto; width: 108px; height: 108px; }
-.is-touch #hour { right: auto; left: calc(var(--left) + 276px); top: 12px; bottom: auto; width: 176px; min-height: 44px; padding: 4px 12px; }
+.is-touch #hour { right: auto; left: calc(var(--left) + 286px); top: 12px; bottom: auto; width: 176px; min-height: 44px; padding: 4px 12px; }
 .is-touch #hour span { font-size: .85rem; line-height: 1.2; }
 .is-touch #hour input { margin: 0; }
 .is-touch #help { top: 72px; padding: 6px 14px; font-size: .95rem; }
