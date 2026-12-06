@@ -289,7 +289,7 @@ body.scene-dusk .lbl.level b{color:#efe7da}
 .wipe-tag-l{left:22px}.wipe-tag-r{right:22px}
 
 /* reel */
-.reel{height:340vh;position:relative;background:var(--taupe-d);color:var(--paper)}
+.reel{height:600vh;position:relative;background:var(--taupe-d);color:var(--paper)}
 .reel-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .reel-head{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between}
 .reel-head .kicker{color:rgba(243,238,230,.6)}
@@ -303,6 +303,7 @@ body.scene-dusk .lbl.level b{color:#efe7da}
 .reel-intro{width:min(38vw,520px);align-self:center}
 .reel-intro h2 em{color:#d7b78f}
 .reel-intro p{margin-top:24px;color:rgba(243,238,230,.7);max-width:24em}
+.reel-intro .reel-note{margin-top:14px;white-space:nowrap;font-size:12px;letter-spacing:.04em;color:rgba(243,238,230,.5)}
 
 /* living: a year in the house */
 .life{padding:clamp(100px,16vh,170px) var(--pad);background:var(--paper)}

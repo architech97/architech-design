@@ -40,7 +40,7 @@ const eo = t => 1 - Math.pow(1 - t, 3);
 const PXM = 62.12, ORIGIN = [442, 292];
 const CENTER = new THREE.Vector3(9.45, 0, 8.03);
 const LIFT = new THREE.Vector3(16.55, 0, 13.63);
-const PAPER = new THREE.Color('#f3eee6'), DUSK = new THREE.Color('#1f1d26');
+const PAPER = new THREE.Color('#f3eee6'), DUSK = new THREE.Color('#1c2638');
 const LEVEL_KEYS = ['L0', 'L1', 'L2', 'ROOF'];
 const FFL = [0.6, 3.95, 7.3];
 const INTERIOR_CUT = [2.95, 6.3, 9.65, 1000];   // FFL + 2.35 m — below the ceilings, above the doors
@@ -63,7 +63,8 @@ const DPR_MAX = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 1.75);
 let dpr = DPR_MAX;
 renderer.setPixelRatio(dpr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NoToneMapping;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;   // the model now carries its real finishes: keep pale plaster from clipping to white
+renderer.toneMappingExposure = 0.92;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = lowPower ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.localClippingEnabled = true;
@@ -106,19 +107,26 @@ function buildSheet(tex) {
   scene.add(g);
 }
 
-/* ---------- model trees (basswood-style), they grow in when the house is complete ---------- */
+/* ---------- garden trees: a few leafy crowns each, they grow in when the house is complete ---------- */
 const trees = new THREE.Group();
 function buildTrees() {
-  const mats = [0xefe8dc, 0xe7dfd1, 0xf3eee6].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 1, flatShading: true }));
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0xd9cfbf, roughness: 1 });
-  const crown = new THREE.IcosahedronGeometry(1, 2), trunk = new THREE.CylinderGeometry(0.07, 0.1, 1, 6);
+  const mats = [0x5f7d45, 0x6d8a4f, 0x557140, 0x7a9358].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true }));
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b5442, roughness: 1 });
+  const crown = new THREE.IcosahedronGeometry(1, 1), trunk = new THREE.CylinderGeometry(0.08, 0.13, 1, 7);
   const spots = [[22.2, 1.5, 1.9], [24.2, 6.8, 2.3], [21.6, 11.8, 1.6], [24.6, 15.6, 2.1], [17.5, 21.5, 1.7],
                  [22.5, 20.8, 2.0], [-1.5, -3.2, 1.6], [8.5, -3.4, 2.0], [15.5, -3.0, 1.7], [27.5, 10.5, 1.8]];
+  // lobes of one crown, as [x, y, z, size] around its centre; turned per tree so no two read the same
+  const LOBES = [[0, 0, 0, 0.82], [0.55, -0.12, 0.2, 0.6], [-0.5, -0.05, -0.25, 0.62], [0.1, 0.42, -0.3, 0.55], [-0.15, 0.25, 0.5, 0.5]];
   spots.forEach(([x, z, s], i) => {
     const t = new THREE.Group();
     const tr = new THREE.Mesh(trunk, trunkMat); tr.scale.y = 2.4 * s; tr.position.y = 1.2 * s;
-    const cr = new THREE.Mesh(crown, mats[i % 3]); cr.scale.setScalar(s * 0.95); cr.position.y = 2.4 * s + s * 0.7;
-    tr.castShadow = cr.castShadow = true; cr.receiveShadow = true;
+    const cr = new THREE.Group(); cr.position.y = 2.4 * s + s * 0.55; cr.rotation.y = i * 1.7;
+    LOBES.forEach(([lx, ly, lz, ls], k) => {
+      const m = new THREE.Mesh(crown, mats[(i + k) % mats.length]);
+      m.position.set(lx * s, ly * s, lz * s); m.scale.setScalar(ls * s * (0.92 + ((i * 7 + k * 3) % 5) * 0.04));
+      m.rotation.set(k, i, k * 0.5); m.castShadow = m.receiveShadow = true; cr.add(m);
+    });
+    tr.castShadow = true;
     t.add(tr, cr); t.position.set(x, 0, z); t.userData.d = i / spots.length;
     t.scale.setScalar(0.001);
     trees.add(t);
@@ -207,27 +215,37 @@ function orbit(theta, phi, view, ty, fov) {
   return { pos: p, tgt: t, fov };
 }
 const O = (theta, phi, view, ty, fov = 34) => ({ type: 'orbit', theta, phi, view, ty, fov });
-const F = (pos, tgt, fov) => ({ type: 'free', pos: new THREE.Vector3(...pos), tgt: new THREE.Vector3(...tgt), fov });
+const F = (pos, tgt, fov, far = false) => ({ type: 'free', pos: new THREE.Vector3(...pos), tgt: new THREE.Vector3(...tgt), fov, far });
 const KEYS = [
   [0.25, O(0.9, -0.55, 25, 0.8)],
   [0.335, O(0.84, -0.8, 24, 1.0)],
   [0.375, F([11.0, 11.5, 15.5], [11.0, 1.2, 5.0], 40)],          // over the dining room, looking into the living room
-  [0.415, F([11.0, 2.55, 10.6], [11.0, 2.7, 2.0], 58)],           // eye level in the dining room
-  [0.45, F([11.0, 2.2, 4.8], [11.0, 8.0, 0.9], 66)],              // under the void, looking up two storeys
-  [0.468, F([11.0, 3.2, 3.6], [11.0, 10.0, 0.6], 66)],
-  [0.53, F([12.5, 22.0, 18.0], [10.0, 4.4, 6.6], 40)],            // risen through the void, over the first floor
+  [0.403, F([11.0, 4.4, 10.3], [11.0, 2.3, 2.0], 52)],             // hold high until past the dining-room wall, then drop straight in
+  [0.415, F([11.0, 2.55, 10.3], [11.0, 2.7, 2.0], 58)],           // eye level in the dining room
+  [0.45, F([11.0, 1.6, 10.0], [11.0, 2.3, 1.5], 60)],             // across the dining table into the double-height living room
+  [0.468, F([11.0, 2.0, 4.7], [11.0, 5.4, 0.4], 64)],             // under the void: the first-floor gallery overhead
+  [0.482, F([11.0, 6.9, 4.6], [13.6, 4.6, 4.9], 58)],              // straight up the void, clear of the gallery edge (z 5.3), turning to the side, not over the top
+  [0.495, F([11.6, 13.0, 6.8], [10.5, 3.9, 6.2], 50)],             // risen up the void, above the cut, onto the first floor
+  [0.53, F([12.5, 22.0, 18.0], [10.0, 4.4, 6.6], 40)],            // over the first floor
   [0.575, O(0.84, -0.95, 27, 4.4)],
   [0.645, O(0.88, -1.1, 29, 6.2)],
   [0.705, O(1.0, -1.18, 31, 5.0)],
   [0.78, O(0.95, -1.38, 44, 11.5)],
   [0.825, O(0.98, -1.52, 44, 11.5)],
-  [0.875, F([-29.0, 1.8, 33.0], [8.0, 5.2, 7.5], 30)],            // street level, south-west corner
-  [0.95, F([-27.0, 1.8, 30.5], [8.0, 5.3, 7.5], 29.5)],
-  [1.0, F([-25.5, 1.85, 29.0], [8.0, 5.4, 7.5], 29)]
+  [0.875, F([-29.0, 1.8, 33.0], [8.0, 5.2, 7.5], 30, true)],      // street level, south-west corner
+  [0.95, F([-27.0, 1.8, 30.5], [8.0, 5.3, 7.5], 29.5, true)],
+  [1.0, F([-25.5, 1.85, 29.0], [8.0, 5.4, 7.5], 29, true)]
 ];
 // free (eye-level) shots are authored for landscape; on portrait screens widen the lens to keep the same width of view
 function portraitFov(fov) { const a = W / H; if (a >= 1) return fov; return Math.min(84, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * 0.82 / Math.max(a, 0.45)))); }
-function resolve(k) { return k.type === 'orbit' ? orbit(k.theta, k.phi, k.view, k.ty, k.fov) : { pos: k.pos, tgt: k.tgt, fov: portraitFov(k.fov) }; }
+// outdoor shots on portrait screens: step back rather than widen the lens, so the whole house stays in frame undistorted
+function streetPose(k) {
+  const a = W / H; if (a >= 1) return { pos: k.pos, tgt: k.tgt, fov: k.fov };
+  const fov = Math.min(44, k.fov * 1.3), want = Math.tan(THREE.MathUtils.degToRad(k.fov) / 2) * 1.6;
+  const s = clamp(want / (Math.tan(THREE.MathUtils.degToRad(fov) / 2) * Math.max(a, 0.42)), 1, 3);
+  return { pos: k.tgt.clone().lerp(k.pos, s), tgt: k.tgt, fov };
+}
+function resolve(k) { if (k.far) return streetPose(k); return k.type === 'orbit' ? orbit(k.theta, k.phi, k.view, k.ty, k.fov) : { pos: k.pos, tgt: k.tgt, fov: portraitFov(k.fov) }; }
 function rigPose(p) {
   const fov = lerp(2.2, 34, ease(seg(p, 0.15, 0.25)));
   const theta = lerp(0.0001, 0.9, ease(seg(p, 0.16, 0.25)));
@@ -289,7 +307,7 @@ function update(p) {
   let h = -0.2;
   h = lerp(h, 1.4, ease(seg(p, 0.06, 0.15)));
   h = lerp(h, INTERIOR_CUT[0], ease(seg(p, 0.17, 0.25)));
-  h = lerp(h, 14, ease(seg(p, 0.405, 0.415)));                  // stepping inside: the house closes over you
+  h = lerp(h, 14, ease(seg(p, 0.413, 0.42)));                   // stepping inside: the house closes over you once the camera is below the first floor
   h = lerp(h, INTERIOR_CUT[1], ease(seg(p, 0.462, 0.476)));     // the roof opens as you rise through the void
   h = lerp(h, INTERIOR_CUT[2], ease(seg(p, 0.58, 0.62)));
   h = lerp(h, 14, ease(seg(p, 0.65, 0.69)));

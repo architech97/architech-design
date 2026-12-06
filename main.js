@@ -358,7 +358,7 @@
     if (reduce) return;
     const p = progressOf('reel', y), x = -p * reelMax;
     reelTrack.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${clamp(-velocity * 0.25, -6, 6).toFixed(2)}deg)`;
-    const reelCount = reelItems.length;
+    const reelCount = reelItems.filter(it => !it.classList.contains('reel-intro')).length;   // pictures only, the intro card is not counted
     const n = String(Math.min(reelCount, 1 + Math.floor(p * reelCount))).padStart(2, '0');
     if (n !== lastReelN) { reelN.textContent = n; lastReelN = n; }
     reelImgs.forEach((img, i) => { if (!img) return; const c = (itemCenters[i] + x - vw / 2) / vw; img.style.transform = `scale(1.18) translate3d(${(c * -8).toFixed(2)}%,0,0)`; });
@@ -461,7 +461,7 @@
       const watch = new IntersectionObserver((entries) => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         watch.disconnect();
-        import('/scene.js?v=pf3');
+        import('/scene.js?v=pf6');
       }, { rootMargin: '500px 0px' });
       watch.observe(section);
     };
