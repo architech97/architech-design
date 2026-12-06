@@ -78,8 +78,14 @@ const load = src => new Promise((res, rej) => loader.load(src, t => { t.colorSpa
 
 let visible = true, top = 0, span = 1;
 const mouse = new THREE.Vector2(), mouseT = new THREE.Vector2();
+const portraitHero = () => innerWidth / innerHeight <= 0.82;
 function measure() { top = hero.offsetTop; span = hero.offsetHeight - innerHeight; resize(); }
-function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); uniforms.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio()); }
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  uniforms.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+  if (portraitHero()) uniforms.uZoom.value = 1;
+}
 addEventListener('resize', measure);
 new IntersectionObserver(es => visible = es[0].isIntersecting).observe(hero);
 if (!coarse) addEventListener('pointermove', e => mouseT.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)));
@@ -94,7 +100,8 @@ function loop(t) {
   const p = clamp((scrollY - top) / span);
   uniforms.uDusk.value = seg(p, 0.08, 0.6);
   uniforms.uLights.value = seg(p, 0.32, 0.82);
-  uniforms.uZoom.value = 1.12 - 0.08 * p;
+  uniforms.uZoom.value = portraitHero() ? 1 : 1.12 - 0.08 * p;
+  if (portraitHero()) mouseT.set(0, 0);
   uniforms.uTime.value += reduce ? 0 : dt;
   mouse.lerp(mouseT, 1 - Math.exp(-dt * 4));
   uniforms.uMouse.value.copy(mouse);
