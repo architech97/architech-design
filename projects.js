@@ -3,6 +3,15 @@
   'use strict';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Pictures behind tabs, plan points and cards: Safari can leave a lazy picture blank when its hidden panel opens,
+  // so they all load as soon as their box comes near the screen.
+  const near = new IntersectionObserver((entries, eye) => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    eye.unobserve(entry.target);
+    entry.target.querySelectorAll('[hidden] img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  }), { rootMargin: '100% 0px' });
+  document.querySelectorAll('[data-walk], [data-spots], [data-marks]').forEach(box => near.observe(box));
+
   // Walk: choosing a name, or a spot on the plan, shows the view from there.
   document.querySelectorAll('[data-walk]').forEach(walk => {
     const views = [...walk.querySelectorAll('.walk-view')];
@@ -137,6 +146,8 @@
     tabs.forEach((tab, i) => tab.addEventListener('click', () => {
       tabs.forEach((other, n) => other.setAttribute('aria-pressed', String(n === i)));
       sheets.forEach((sheet, n) => { sheet.hidden = n !== i; });
+      // lazy pictures in a sheet that was hidden can stay blank on phones (Safari); the hidden close-ups load when chosen
+      sheets[i].querySelectorAll('img').forEach(img => { if (img.parentElement.closest('[hidden]') === null) img.loading = 'eager'; });
     }));
   });
 
