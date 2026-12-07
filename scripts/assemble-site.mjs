@@ -191,8 +191,8 @@ async function finishTree(directory) {
 }
 await finishTree(output)
 
-const sitemap = ['/', '/design/', ...projects.flatMap(project => project.enter ? [project.url, project.enter.url] : [project.url]), '/privacy/', '/automation/', '/automation/plugins/', '/automation/demos/', '/automation/coverage/', '/automation/connect/']
-for (const group of ['plugins', 'demos']) {
+const sitemap = ['/', '/design/', ...projects.flatMap(project => project.enter ? [project.url, project.enter.url] : [project.url]), '/privacy/', '/automation/', '/automation/plugins/', '/automation/coverage/', '/automation/connect/']
+for (const group of ['plugins']) {
   const directory = join(output, 'automation', group)
   const routes = (await readdir(directory, { withFileTypes: true })).filter(entry => entry.isDirectory())
   if (routes.length === 0) throw new Error(`Automation emitted no ${group} routes.`)
