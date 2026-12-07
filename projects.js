@@ -66,6 +66,7 @@
     const show = button => {
       const card = document.getElementById(button.getAttribute('aria-controls')), same = open?.button === button;
       close(); if (same) return;
+      card.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });   // lazy pictures in a card that was hidden can stay blank on phones (Safari)
       button.setAttribute('aria-expanded', 'true'); card.hidden = false; open = { button, card };
       if (matchMedia('(max-width: 720px)').matches) return;
       const frame = button.parentElement, x = parseFloat(button.style.getPropertyValue('--x')), y = parseFloat(button.style.getPropertyValue('--y'));
@@ -79,7 +80,7 @@
       const spot = event.target.closest('.spot'), name = event.target.closest('button[data-view]');
       if (spot) return show(spot);
       if (event.target.closest('.spots-close')) { const b = open?.button; close(); b?.focus(); return; }
-      if (name) { close(); names.forEach(n => n.setAttribute('aria-pressed', String(n === name))); views.forEach(v => { v.hidden = v.dataset.view !== name.dataset.view; }); return; }
+      if (name) { close(); names.forEach(n => n.setAttribute('aria-pressed', String(n === name))); views.forEach(v => { v.hidden = v.dataset.view !== name.dataset.view; if (!v.hidden) v.querySelectorAll('img').forEach(img => { img.loading = 'eager'; }); }); return; }
       if (!event.target.closest('.spots-card')) close();
     });
     document.addEventListener('click', event => { if (open && !box.contains(event.target)) close(); });
