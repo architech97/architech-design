@@ -32,8 +32,20 @@ The values below come from `chrome.css`, `portal.css` and `projects.css`. When t
 
 Logo accent: gold `#A88752` on the main site and the design pages. Blue `#7B9BE6` on the Automation pages only. **The Automation logo stays blue. That is the user's decision.**
 
+**Automation keeps its own cool-grey paper, and blue is its one accent.** Don't "fix" it to the warm palette or to brass. Its tokens live in `src/styles/blueprint.css` in the Automation repo:
+
+| Token | Value | Role |
+|---|---|---|
+| paper | `#f5f5f1` | Page background |
+| panel-2 | `#e9e9e3` | Panels |
+| ink | `#151515` | Main text |
+| text-2 | `#4a4a46` | Secondary text |
+| muted | `#696963` | Muted text (AA on both papers) |
+| `--redline` | `#7b9be6` | The single accent: current choice, ticks, highlights |
+| focus | `#3f5fb8` / `#a9c1f5` | Focus rings on light / dark |
+
 Rules:
-- Use one accent only. Brass is never used for large fills. No new hues, gradients or bright colours.
+- Use one accent only: brass on the main site and design pages, blue on Automation. The accent is never used for large fills. No new hues, gradients or bright colours.
 - Text never sits under 4.5:1 contrast. On light, use `--brass-ink`, not `--brass`, for text.
 
 ## 3. Typography rules
@@ -42,7 +54,7 @@ Rules:
   - Hero h1: `clamp(2.9rem, 5.9vw, 6.6rem) / .93`, `letter-spacing: -.035em`
   - Section h2: `clamp(2.5rem, 5.4vw, 5.2rem) / .98`, `letter-spacing: -.03em`
   - Use `text-wrap: balance` on headings.
-- **Body:** Jost 300, `1.0625rem / 1.6`. Lead paragraphs are `clamp(1.05rem, 1.3vw, 1.25rem)` in `--ink-2`, with a 34–52ch measure.
+- **Body:** Jost 300, `1.0625rem / 1.6` (Automation: Jost 400, with headings in Cormorant Garamond 500 as here). Lead paragraphs are `clamp(1.05rem, 1.3vw, 1.25rem)` in `--ink-2`, with a 34–52ch measure.
 - **UI and labels:** Jost 500.
   - Navigation is 12px with light tracking (`.035em`), in sentence case.
   - Kickers and small labels can be uppercase with wide tracking. Nav links are not.
@@ -66,6 +78,7 @@ Rules:
 - **Footer:**
   - A quiet contact block, `.ax-foot-lead.is-quiet`: a small "Contact" label, the email, then the phones.
   - Then columns for Pages, Tools I built and Follow.
+  - Automation's footer is a big night bar with the same quiet wording ("Thank you for looking." / "Write to me any time."). It moves to `.is-quiet` once the shared `chrome.css` with that class is live.
   - The fine print names Navneet and labels AI finishing.
 - **Back-to-top:** a square button, fixed bottom-right.
 
@@ -110,7 +123,9 @@ Rules:
 
 ## 8. Responsive behaviour
 
-- Breakpoints in use: 860px (grids collapse to one column) and the chrome's phone layout (header 64px tall, menu as a full dialog).
+- Breakpoints in use:
+  - Main site and project pages: 860px (grids collapse to one column) and the chrome's phone layout (header 64px tall, menu as a full dialog).
+  - Automation: 900px (home grids and the closing drawing), 1000px (Revit add-in table to two columns) and 560px (table rows stack).
 - Touch targets are at least 44px. Buttons in the home hero shrink type before they overflow.
 - Walks need a phone held sideways. On a short landscape screen (`max-height: 560px`), the walk start screen fits above the fold.
 - `prefers-reduced-motion` sets `--t-reveal`, `--t-scene` and `--t-ui` to 0, and every animation must use those tokens.
@@ -123,4 +138,5 @@ Rules:
 - "Write the copy as Navneet in the first person: calm, specific and modest, with no sales lines. Name what was made and how, and label AI finishing."
 - Before publishing:
   - Every push to `main` publishes the site and needs the user's go-ahead each time.
-  - The Automation pages are owned by the session that maintains `_automation`. Coordinate before editing shared files (`chrome.css`, `portal.*`, `privacy/`, `404.html`).
+  - The Automation pages come from the separate repo `architech97/architech-plugins` (React/Vite). This repo pins it through `automation.ref`; `_automation` is only the CI checkout folder. Edit Automation there, then update `automation.ref` to the new full commit SHA.
+  - Two sessions edit the site. Coordinate before editing the shared files (`chrome.css`, `portal.*`, `privacy/`, `404.html`).
