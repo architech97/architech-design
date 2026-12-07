@@ -208,7 +208,7 @@ export function renderIndex(projects, shell) {
   const lead = `/img/${projects[0].slug}/share-1200x630.jpg`
   return page(shell, {
     path: '/design/',
-    title: 'Design projects by Navneet Singh, architect · ArchiTECH',
+    title: 'Design projects · Navneet Singh, architect',
     description: `Architecture and visualisation projects by Navneet Singh, architect in New Delhi: ${projects.slice(0, 4).map(project => project.title).join(', ')}.`,
     share: existsSync(join(projects[0].root, lead)) ? lead : '/img/design-share-1200x630.jpg',
     shareAlt: projects[0].hero.alt,
@@ -580,7 +580,7 @@ export function renderProject(projects, project, shell) {
   }
   return page(shell, {
     path: project.url,
-    title: metaTitle ?? `${project.title}, ${project.kind} · ArchiTECH Design`,
+    title: metaTitle ?? `${project.title}, ${project.kind} · Navneet Singh`,
     description: description ?? project.summary,
     share,
     shareAlt: project.hero.alt,
