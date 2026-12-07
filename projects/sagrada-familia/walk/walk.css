@@ -132,10 +132,15 @@ body:not(.is-walking) #mark { display: none; }
   body:not(.is-touch) #open-map { width: 104px; height: 104px; bottom: calc(var(--low) + 64px); }
   body:not(.is-touch) #hour { bottom: calc(var(--low) + 64px); width: 190px; }
 }
-@media (max-height: 560px) {
+@media (max-height: 560px) {   /* a phone held across: everything, the credit included, fits above the fold */
   #intro { overflow: auto; }
-  #intro p, #intro .how { margin: 10px 0; }
-  h1 { font-size: 2.4rem; }
+  #intro > div { max-width: 760px; padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+  h1 { font-size: 2rem; }
+  #intro p { margin: 8px 0 12px; font-size: 1rem; line-height: 1.4; }
+  #intro .how { margin: 10px 0 2px; font-size: .92rem; line-height: 1.4; }
+  #start { min-height: 44px; }
+  #intro a { padding: 6px 0; }
+  #intro small { margin-top: 2px; font-size: .82rem; }
 }
 
 /* phones and tablets, always across: the left thumb walks, the right one looks and presses */
