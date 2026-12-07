@@ -188,7 +188,7 @@ html { scroll-behavior: smooth; }
 .ax-chrome .ax-nav a::after { display: none; }
 .ax-chrome .ax-nav a:hover { background: rgba(255, 255, 255, .55); }
 .ax-chrome .ax-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--logo-accent, var(--brass)); }
-.ax-chrome .ax-nav a[href="/#about"] { margin-left: 8px; padding-left: 20px; border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 0 16px 16px 0; letter-spacing: .16em; text-transform: uppercase; }
+.ax-chrome .ax-nav a[href="/#about"] { margin-left: 8px; padding-left: 20px; border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 0 16px 16px 0; }
 .ax-chrome .ax-nav .ax-nav-cta { height: 40px; min-height: 40px; margin-left: 10px; padding: 0 20px; border-radius: 22px; background: var(--ink); color: var(--paper); letter-spacing: .14em; text-transform: uppercase; }
 .ax-chrome .ax-nav .ax-nav-cta:hover { background: var(--ink); filter: brightness(1.15); }
 .ax-chrome .ax-mobile-section { display: none !important; }
