@@ -32,13 +32,14 @@ const FALLBACK_COUNTS = {
   utilities: 1,
   desktopApps: 2,
   connectors: 5,
+  platformApps: 55,
 }
-const COUNT_KEYS = Object.keys(FALLBACK_COUNTS)
+const COUNT_KEYS = ['products', 'revitTools', 'suiteHomes', 'utilities', 'desktopApps', 'connectors']
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
 const countWord = (value) => NUMBER_WORDS[value] ?? String(value)
 const plural = (value, singular, pluralName) => `${countWord(value)} ${value === 1 ? singular : pluralName}`
-const describe = (counts) => `${counts.revitTools} Revit add-ins, ${counts.desktopApps} desktop apps, ${counts.connectors} AI connectors, ${counts.products} products`
+const describe = (counts) => `${counts.platformApps} platform apps, ${counts.revitTools} Revit add-ins, ${counts.desktopApps} desktop apps, ${counts.connectors} AI connectors, ${counts.products} catalogue products`
 
 function homePhrases(counts) {
   const desktopAppsPhrase = plural(counts.desktopApps, 'desktop app', 'desktop apps')
@@ -50,6 +51,7 @@ function homePhrases(counts) {
     desktopApps: String(counts.desktopApps),
     connectors: String(counts.connectors),
     products: String(counts.products),
+    platformApps: String(counts.platformApps ?? FALLBACK_COUNTS.platformApps),
     desktopAppsPhrase,
     connectorsPhrase: plural(counts.connectors, 'AI connector', 'AI connectors'),
     applicationsPhrase: plural(counts.connectors, 'design application', 'design applications'),
@@ -93,6 +95,9 @@ async function homeCounts(distPath) {
     }
     const sum = counts.revitTools + counts.suiteHomes + counts.utilities + counts.desktopApps + counts.connectors
     if (sum !== counts.products) throw new Error(`groups sum to ${sum}, products is ${counts.products}`)
+    counts.platformApps = Number.isInteger(parsed.platformApps) && parsed.platformApps > 0
+      ? parsed.platformApps
+      : FALLBACK_COUNTS.platformApps
     if (parsed.productsWithoutDialogs != null && !Array.isArray(parsed.productsWithoutDialogs)) {
       throw new Error('productsWithoutDialogs is not a list')
     }
