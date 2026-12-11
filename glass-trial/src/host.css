@@ -1,0 +1,97 @@
+/* Layout for the trial only. Active once each island has mounted.
+   The library files are not edited; this is the host page. */
+
+html[data-glass-header] .glass-header-root { width: 100%; }
+html[data-glass-header] .ax-chrome .ax-header {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The real menu button stays in the DOM for chrome-nav.js. Author `display` would
+   otherwise beat the hidden attribute. */
+html[data-glass-header] .ax-menu-toggle { display: none !important; }
+
+.glass-menu-btn { display: none !important; }
+@media (max-width: 720px) {
+  html[data-glass-header] .glass-menu-btn {
+    display: inline-flex !important;
+    margin-left: auto;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 !important;
+  }
+}
+
+html[data-glass-chapters] .pj-contents { display: none !important; }
+
+.glass-chapters {
+  width: min(1400px, calc(100% - 2 * var(--gut, 24px)));
+  margin: clamp(20px, 3vh, 32px) auto 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+html[data-glass-chapters] .glass-chapters [role="radio"] {
+  min-height: 44px;
+  font-family: var(--sans, Jost, system-ui, sans-serif) !important;
+  font-weight: 500 !important;
+  color: var(--ink-2, #5b514a) !important;
+}
+html[data-glass-chapters] .glass-chapters [role="radio"][aria-checked="true"] {
+  color: var(--ink, #2a2420) !important;
+}
+html[data-glass-header] .glass-menu-btn,
+html[data-glass-chapters] .glass-chapters [role="radio"]:focus-visible {
+  outline: 2px solid var(--focus, #315694) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+html[data-glass-hour] .pj-hour :focus-visible {
+  outline: 2px solid var(--focus-dark, #c3d2f7) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+html[data-glass-hour] .pj-hour { display: none !important; }
+html[data-glass-hour] .glass-hour-row {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(20px, 3.4vh, 34px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(560px, calc(100% - 2 * var(--gut, 24px) - 60px));
+  color: var(--on-dark, #f3eee6);
+  font: 500 1rem/1 var(--sans, Jost, system-ui, sans-serif);
+}
+html[data-glass-hour] .glass-hour {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+html[data-glass-hour] .glass-hour label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+@media (max-width: 800px) {
+  html[data-glass-hour] .glass-hour-row {
+    left: var(--gut, 16px);
+    translate: none;
+    gap: 12px;
+    width: calc(100% - 2 * var(--gut, 16px) - 56px);
+    font-size: .95rem;
+  }
+}

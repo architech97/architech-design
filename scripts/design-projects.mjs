@@ -578,8 +578,13 @@ export function renderProject(projects, project, shell) {
     creator: AUTHOR,
     isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}/design/` },
   }
+  // Liquid Glass trial: this page only. Other project pages stay on the plain controls.
+  const trial = project.slug === 'sagrada-familia' ? `  <link rel="stylesheet" href="/glass/glass-trial.css">
+  <script type="module" src="/glass/glass-trial.js"></script>
+` : ''
   return page(shell, {
     path: project.url,
+    script: trial,
     title: metaTitle ?? `${project.title}, ${project.kind} · Navneet Singh`,
     description: description ?? project.summary,
     share,
