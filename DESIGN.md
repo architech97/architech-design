@@ -29,6 +29,8 @@ The values below come from `chrome.css`, `portal.css` and `projects.css`. When t
 | `--brass-ink` | `#795333` | Accent for text and hovers on light (passes contrast) |
 | `--blue-ink` | `#315694` | Focus rings on light (`--focus`) |
 | `--focus-dark` | `#c3d2f7` | Focus rings on dark |
+| `--card` / `--card-edge` | `#f8f4ec` / `#e2d8ca` | Cotton card for drawings and small prints, with `--fibre` grain (home) |
+| `--umber-2` / `--umber-3` / `--umber-rule` | `#2b241f` / `#4d4138` / `#5b4f46` | Tones of the night stages and their rules (home) |
 
 Logo accent: gold `#A88752` on the main site and the design pages. Blue `#7B9BE6` on the Automation pages only. **The Automation logo stays blue. That is the user's decision.**
 
@@ -46,7 +48,9 @@ Logo accent: gold `#A88752` on the main site and the design pages. Blue `#7B9BE6
 
 Rules:
 - Use one accent only: brass on the main site and design pages, blue on Automation. The accent is never used for large fills. No new hues, gradients or bright colours.
-- Text never sits under 4.5:1 contrast. On light, use `--brass-ink`, not `--brass`, for text.
+- Text never sits under 4.5:1 contrast. On light, use `--brass-ink`, not `--brass`, for text. Text on a brass dot is `--night`.
+- No pure white. Drawings and small prints sit on `--card`, the cotton card; marks over images use `--paper`.
+- Colours live in tokens. A new colour gets a token in the stylesheet's `:root` first.
 
 ## 3. Typography rules
 
@@ -57,7 +61,7 @@ Rules:
 - **Body:** Jost 300, `1.0625rem / 1.6` (Automation: Jost 400, with headings in Cormorant Garamond 500 as here). Lead paragraphs are `clamp(1.05rem, 1.3vw, 1.25rem)` in `--ink-2`, with a 34–52ch measure.
 - **UI and labels:** Jost 500.
   - Navigation is 12px with light tracking (`.035em`), in sentence case.
-  - Kickers and small labels can be uppercase with wide tracking. Nav links are not.
+  - Kickers and small labels are sentence case and untracked, set a step smaller in `--ink-2` (a wall label, from the Hallmark Atelier theme). No uppercase tracked labels. The header nav still carries `.035em` because `chrome.css` must match the Automation repo byte for byte; change both together.
 - **Mono:** IBM Plex Mono, only for codes and figures inside drawings.
 - Fonts are self-hosted (`/fonts/*.woff2`). Metric-matched fallbacks keep the layout still while they load. Don't add web-font services.
 
@@ -74,17 +78,20 @@ Rules:
   - Line: transparent; the hover fills it with ink.
   - Use one solid button per view at most.
 - **Project cards:** a large image, then a serif title, then a small "kind, place" line. The whole card is the link, and secondary links like "Walk through it in 3D" sit under it.
-- **Fact sheets** (`dl`): uppercase small `dt`, regular `dd`, and stone hairlines between rows. Every project states its Status, including "Independent study, not a commission" where true. It also states "Every image is a visualisation, not a photograph."
+- **Fact sheets** (`dl`): an ink rule opens the sheet, then a sentence-case `dt` in `--ink-2` (not brass), a serif `dd`, and stone hairlines between rows. Every list of rows (How I work, the About facts) opens on an ink rule the same way. Every project states its Status, including "Independent study, not a commission" where true. It also states "Every image is a visualisation, not a photograph."
 - **Footer:**
   - A quiet contact block, `.ax-foot-lead.is-quiet`: a small "Contact" label, the email, then the phones.
   - Then columns for Pages, Tools I built and Follow.
   - Automation's footer is a big night bar with the same quiet wording ("Thank you for looking." / "Write to me any time."). It moves to `.is-quiet` once the shared `chrome.css` with that class is live.
   - The fine print names Navneet and labels AI finishing.
 - **Back-to-top:** a square button, fixed bottom-right.
+- **Drawings and prints:** a plan or drawing shown as a sheet sits on `--card` with the `--fibre` grain and a hairline frame inset 14px; a small source picture sits on a cotton mat (8px, 24px at the foot). From the Hallmark Atelier theme.
+- **Line figures:** Hairline figures (`hairline-massing.js`, MIT) take the site's paper, ink, taupe and stone through `--hairline-*`. One per page at most, only where a drawing explains the page (the 404 massing model). Never beside a render.
+- **Pressed state:** buttons move down 1px on press; links and chips dim to 80%.
 
 ## 5. Layout principles
 
-- **Spacing scale:** `--s-1` 8 · `--s-2` 16 · `--s-3` 24 · `--s-4` 40 · `--s-5` 64 · `--s-6` 104 (64 on phones) · `--s-7` 168 px.
+- **Spacing:** every margin, padding and gap is a multiple of 4px (Unslop's spacing pass). **Scale:** `--s-1` 8 · `--s-2` 16 · `--s-3` 24 · `--s-4` 40 · `--s-5` 64 · `--s-6` 104 (64 on phones) · `--s-7` 168 px.
 - **Gutter:** `--gut: clamp(16px, 3.6vw, 64px)`.
 - **Content width:**
   - The home page uses up to 1520px (`--edge`).
@@ -92,6 +99,7 @@ Rules:
   - The header uses up to 1280px.
 - **Home order:** hero (drawing/render slider) → Projects → About → the gargoyle story → Tools I've built → Revit add-ins → How I work → footer.
 - **Project page order:** title and fact sheet → sections such as city, walk, architecture, façades, interior, details, model and model-to-image → "What is exact, and what is not" → next project.
+- One scroll-linked motion per page at most (Home: the wall of add-ins). Project pictures do not drift on scroll.
 - Use generous white space. Images go full-bleed or align to the grid, never floating at odd sizes.
 
 ## 6. Depth and elevation
@@ -133,6 +141,8 @@ Rules:
 - Check every change at about 390×844 (phone) and 1440×900 (desktop) before committing.
 
 ## 9. Agent prompt guide
+
+- Design tools used on this site: the Hallmark Atelier theme lends material (cotton card, wall labels, ink rules) inside the brand above; Unslop's nine passes (by Damir Sokolovsky, CC BY 4.0, github.com/heydamir/unslop) are the polish check; Hairline draws line figures. Astryx and 21st.dev components are React and are not used here, because the site is plain HTML, CSS and JavaScript.
 
 - "Build this section in the architechdesign.in style: paper background, Cormorant Garamond 500 heading with -.03em tracking, Jost 300 body in `--ink-2`, one square `.cta`, brass only for the active marker, generous `--s-5`/`--s-6` spacing."
 - "Write the copy as Navneet in the first person: calm, specific and modest, with no sales lines. Name what was made and how, and label AI finishing."
