@@ -1,3 +1,7 @@
+<!-- architech-readme-brand -->
+<p align="center"><a href="https://architechdesign.in/"><img src=".github/architech-brand/architech-brass.png" alt="ArchiTECH Design" width="146"></a><br><a href="https://architechdesign.in/">architechdesign.in</a></p>
+<!-- /architech-readme-brand -->
+
 # ArchiTECH website
 
 [architechdesign.in](https://architechdesign.in/) is the shared entry to [ArchiTECH Design](https://architechdesign.in/design/) and [ArchiTECH Automation](https://architechdesign.in/automation/).
