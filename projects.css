@@ -1,3 +1,6 @@
+/* Hallmark · redesign: restyle · theme: atelier (material only, brand kept) · brand: DESIGN.md locked
+   Picks: fact sheets open on an ink rule with labels as wall labels in the muted voice, brass kept to the kind line,
+   figure captions on the 4px grid, no pure white. Unslop by Damir Sokolovsky (CC BY 4.0), github.com/heydamir/unslop. */
 /* Design index and generated project pages. Colours and type come from chrome.css. */
 
 /* ---------- index ---------- */
@@ -114,9 +117,9 @@
 .pj h1 { margin: 0; font: 500 clamp(2.9rem, 7vw, 6.2rem)/.95 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
 .pj-lead { margin: 0 0 .5em; max-width: 34ch; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.55; color: var(--ink-2); }
 .pj .pj-hero img { aspect-ratio: 16 / 9; max-height: 86vh; object-fit: cover; object-position: 50% 45%; }
-.pj-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 36px; margin-block: clamp(28px, 5vh, 56px) 0; }
-.pj-facts > div { padding: 18px 0 22px; border-bottom: 1px solid var(--stone); }
-.pj-facts dt { margin-bottom: 6px; color: var(--brass-ink); font: 500 .95rem/1.4 var(--sans); }
+.pj-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; border-top: 1px solid var(--ink); margin-block: clamp(28px, 5vh, 56px) 0; }
+.pj-facts > div { padding: 20px 0 24px; border-bottom: 1px solid var(--stone); }
+.pj-facts dt { margin-bottom: 8px; color: var(--ink-2); font: 400 .95rem/1.4 var(--sans); }
 .pj-facts dd { margin: 0; font: 500 clamp(1.15rem, 1.5vw, 1.4rem)/1.3 var(--serif); }
 .pj-group { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vh, 56px) clamp(18px, 2.4vw, 36px); margin-top: clamp(64px, 11vh, 130px); }
 .pj-group > * { grid-column: 1 / -1; min-width: 0; }
@@ -124,7 +127,7 @@
 .pj h2 { margin: 0; font: 500 clamp(2rem, 4vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.02em; }
 .pj-group > h2 { margin-bottom: calc(-1 * clamp(8px, 1.5vh, 20px)); }
 .pj-full figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: 4px clamp(18px, 2.4vw, 36px); align-items: baseline; }
-.pj figcaption { padding-top: 14px; }
+.pj figcaption { padding-top: 16px; }
 .pj figcaption h3 { margin: 0; font: 500 clamp(1.4rem, 2vw, 1.9rem)/1.2 var(--serif); }
 .pj figcaption p { margin: 4px 0 0; max-width: 52ch; color: var(--ink-2); }
 .pj-grid, .pj-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px) clamp(12px, 1.8vw, 26px); margin: 0; padding: 0; list-style: none; }
@@ -152,7 +155,7 @@
 .pj-compare { --at: 50%; position: relative; }
 .pj-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
 .pj .pj-before img { height: 100%; object-fit: cover; }
-.pj-compare::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.pj-compare::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: var(--paper); pointer-events: none; }
 .pj-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .pj-compare:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
 .pj-tag { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; background: rgba(23, 19, 17, .78); color: #f3eee6; pointer-events: none; }
@@ -176,8 +179,8 @@
 .pj-hour input:active { cursor: grabbing; }
 .pj-hour input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #4fb6b0, #e9e2d6 50%, #f08a3c); }
 .pj-hour input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #4fb6b0, #e9e2d6 50%, #f08a3c); }
-.pj-hour input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 8px rgb(0 0 0 / .5); }
-.pj-hour input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+.pj-hour input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+.pj-hour input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 1px 8px rgb(0 0 0 / .5); }
 .pj-hour input:focus-visible { outline: 2px solid var(--focus-dark); outline-offset: 2px; }
 
 /* rise: a tall dark section whose stage stays in view while scrolling builds the building. Without script it is one screen with all dates in a list. */
@@ -473,7 +476,7 @@ a.pj-view .pj-view-tag::after { content: " \2193"; }
 .spots-drawing .spots-frame { background: none; }
 .pj .spots-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .spot { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); z-index: 1; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; }
-.spot > span:first-child { position: absolute; inset: 9px; display: grid; place-items: center; border-radius: 50%; background: var(--brass); color: #fff; font: 600 .78rem/1 var(--sans); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 2px 8px rgba(0, 0, 0, .25); transition: transform .2s var(--ease), background .2s; }
+.spot > span:first-child { position: absolute; inset: 9px; display: grid; place-items: center; border-radius: 50%; background: var(--brass); color: var(--night); font: 600 .78rem/1 var(--sans); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 2px 8px rgba(0, 0, 0, .25); transition: transform .2s var(--ease), background .2s; }
 .spot-dot > span:first-child { inset: 14px; }
 .spot:hover > span:first-child, .spot[aria-expanded="true"] > span:first-child { transform: scale(1.2); background: var(--brass-ink); }
 .spot:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: 50%; }
