@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p16'
+const VERSION = 'p17'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -277,6 +277,13 @@ function hero(project) {
     </figure>`
 }
 
+// Stable deep links may name a particular comparison or detail without repeating its image.
+const itemAnchor = (project, item) => {
+  if (!item.anchor) return ''
+  if (!/^[a-z][a-z0-9-]*$/.test(item.anchor)) fail(project, `anchor "${item.anchor}" needs lowercase words separated by hyphens`)
+  return ` id="${esc(item.anchor)}" data-evidence-anchor`
+}
+
 const caption = item => item.title || item.text
   ? `<figcaption>${item.title ? `<h3>${esc(item.title)}</h3>` : ''}${item.text ? `<p>${esc(item.text)}</p>` : ''}</figcaption>` : ''
 
@@ -298,7 +305,7 @@ const blocks = {
       </figure>`).join('\n      '),
   // Small pictures. "mosaic": true sets them close together, with the names on the pictures and those marked "big" twice as large.
   grid: (project, block) => `<ul class="pj-grid${block.mosaic ? ' pj-mosaic' : ''}">
-        ${block.items.map(item => `<li${item.big ? ' class="is-big"' : ''}><figure>${picture(project, item, !block.mosaic ? THIRD : item.big ? '(max-width: 800px) 92vw, 33vw' : '(max-width: 800px) 46vw, 17vw')}${item.title ? `<figcaption>${esc(item.title)}</figcaption>` : ''}</figure></li>`).join('\n        ')}
+        ${block.items.map(item => `<li${item.big ? ' class="is-big"' : ''}${itemAnchor(project, item)}><figure>${picture(project, item, !block.mosaic ? THIRD : item.big ? '(max-width: 800px) 92vw, 33vw' : '(max-width: 800px) 46vw, 17vw')}${item.title ? `<figcaption>${esc(item.title)}</figcaption>` : ''}</figure></li>`).join('\n        ')}
       </ul>`,
   steps: (project, block) => `<ol class="pj-steps">
         ${block.items.map(item => `<li><figure>${picture(project, item, '(max-width: 800px) 92vw, 30vw')}<figcaption><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span></figcaption></figure></li>`).join('\n        ')}
@@ -312,7 +319,7 @@ const blocks = {
         <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(before.label)} with ${esc(after.label)}">
         <span class="pj-tag">${esc(before.label)}</span><span class="pj-tag pj-tag-r">${esc(after.label)}</span>
       </div>`
-    return half ? `<figure class="pj-half">${box}${caption(pair)}</figure>` : box
+    return half ? `<figure class="pj-half"${itemAnchor(project, pair)}>${box}${caption(pair)}</figure>` : box
   }).join('\n      '),
   walk: (project, block) => walk(project, block),
   // A picture with points to open. "views" are chosen by name, like "switch": each has its "image", "ratio" and "points".
@@ -483,7 +490,14 @@ const blocks = {
         </div>
       </div>`
   },
-  text: (project, block) => `<div class="pj-text">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</div>`,
+  text: (project, block) => {
+    const link = item => {
+      if (!item.label || !(item.url?.startsWith('#') || item.url?.startsWith(project.url))) fail(project, 'a reading link needs a label and a destination on this project')
+      return `<a href="${esc(item.url)}"><strong>${esc(item.label)}</strong>${item.text ? `<span>${esc(item.text)}</span>` : ''}</a>`
+    }
+    return `<div class="pj-text${block.links?.length ? ' pj-reading' : ''}">${block.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}${block.links?.length ? `
+        <nav aria-label="${esc(block.heading ?? 'Read the project')}"><ol class="pj-reading-links">${block.links.map(item => `<li>${link(item)}</li>`).join('')}</ol></nav>${block.link ? `<p class="pj-reading-walk">${link(block.link)}</p>` : ''}` : ''}</div>`
+  },
 }
 
 // The opening when "hero" has "light": the title stands on the picture, and the light in it moves from "morning" to "evening".

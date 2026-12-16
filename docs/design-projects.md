@@ -70,7 +70,7 @@ Every chapter gets an id from its `nav` name, and every other section from its h
 | `layers` | One view built up step by step beside a list: `items` with `image`, `label`, `text`, `alt`, all from one camera. It builds up by itself once, when it comes into view |
 | `cut` | A long section over its plan with a line to pull and a list of places to jump to, and the cross-section at the line. `section`, `plan` (both as wide as each other, same scale), `across` and `frames` (pictures `<across>-00.webp` and on), `from` and `to` (where the first and last cut lie, as shares of the section's width), `start`, `acrossAlt`, and `places` with `frame`, `label`, `text` |
 | `marks` | Drawings with marked places; each mark shows its picture. `ratio` of the frame, and `sheets` with `label`, `image`, `alt`, `ratio` and `spots` (`x`, `y` from 0 to 1 on the drawing, `image`, `title`, `text`, `alt`, and if wanted `label` and `facing` in degrees). `"wide": true` puts the picture under the drawing |
-| `text` | `paragraphs` |
+| `text` | `paragraphs`; optional `links` (a short reading sequence of `{ label, url, text }`) and `link: { label, url }` for an optional final action. Destinations stay on the current project |
 | `enter` | One picture and `text` that lead to the project's 3D page (below) |
 | | `"film": "walk"` on an `enter` block plays `/img/<slug>/walk.mp4` (silent, short) over its picture while it is on screen |
 
@@ -85,3 +85,7 @@ Put the page in its own folder, such as `projects/notre-dame/walk/`, and add `"e
 ## A fully hand-made page
 
 Put an `index.html` in the project folder and it is used as it is, like the Vasant Kunj residence with its 3D model. It must load `/next-project.css` and contain the line `{{nextProject}}` where the link to the next project belongs. `project.json` then needs no `page`.
+
+### Reading guides and precise destinations
+
+A `text` block can introduce a long case study with `links` to its existing drawing, model and comparison chapters. Use one concise guide per case study; keep the images and disclosures in their original chapters. A `grid` item or a `compare.pairs` entry may supply `anchor`, a unique lowercase hyphenated id, so a guide can reach a particular detail or comparison. Anchors must be unique across the page. Use `#anchor` locally, and only the project's own path for a walk link. Preserve same-camera comparisons: a plan or section is a locator, not an interchangeable perspective frame. Check the actual source images before describing a pair as matched.

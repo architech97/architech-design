@@ -76,6 +76,35 @@
     ],
     "blocks": [
       {
+        "type": "text",
+        "sub": true,
+        "heading": "From plan to nave",
+        "paragraphs": [
+          "The plan locates the nave. Compare its plain 3D model with the finished image, then look closely at where the columns divide."
+        ],
+        "links": [
+          {
+            "label": "Locate the nave",
+            "url": "#architecture",
+            "text": "Plan, sections and elevations cut from the model."
+          },
+          {
+            "label": "Model and finished image",
+            "url": "#nave-model-to-image",
+            "text": "The same view, from plain model to light and surfaces finished with AI."
+          },
+          {
+            "label": "Where the columns branch",
+            "url": "#branching-columns",
+            "text": "Follow the branches at the column heads."
+          }
+        ],
+        "link": {
+          "label": "Stand in the nave in 3D",
+          "url": "/design/sagrada-familia/walk/?place=nave"
+        }
+      },
+      {
         "type": "rise",
         "nav": "Building years",
         "title": "Since 1882",
@@ -1297,7 +1326,8 @@
             "image": "detail-knots",
             "alt": "Columns splitting into branches at oval knots below the vaults",
             "title": "Where columns branch",
-            "text": ""
+            "text": "",
+            "anchor": "branching-columns"
           },
           {
             "image": "detail-canopy",
@@ -1341,7 +1371,8 @@
               "image": "nave",
               "label": "Finished image",
               "alt": "The central nave with benches, branching columns, red crossing columns and the golden apse"
-            }
+            },
+            "anchor": "nave-model-to-image"
           },
           {
             "title": "Nativity front",

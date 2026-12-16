@@ -145,6 +145,35 @@
     ],
     "blocks": [
       {
+        "type": "text",
+        "sub": true,
+        "heading": "Follow the reconstruction",
+        "paragraphs": [
+          "The plan and sections locate the spaces. The island model sets the cathedral in its city; the great-organ comparison shows the render and its finished image."
+        ],
+        "links": [
+          {
+            "label": "Find the spaces",
+            "url": "#architecture",
+            "text": "Plan, long section and cross-section, drawn at one scale."
+          },
+          {
+            "label": "Build the island",
+            "url": "#city",
+            "text": "Add the city and cathedral, then see the finished aerial view."
+          },
+          {
+            "label": "Compare the organ view",
+            "url": "#render-and-finished-image",
+            "text": "The same camera before and after AI finishing."
+          }
+        ],
+        "link": {
+          "label": "Walk through it in 3D",
+          "url": "/design/notre-dame/walk/"
+        }
+      },
+      {
         "type": "layers",
         "nav": "City",
         "heading": "The island, layer by layer",

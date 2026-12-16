@@ -144,3 +144,7 @@ Rules:
 ## Design landing discovery
 
 The Design index keeps the existing monograph typography, full-width lead image and night residence section. Its project links use small rectangular previews, the original name and kind/place, and one local Tabler arrow. Sagrada's gallery has two equal 4:3 views followed by one 21:9 view with factual captions taken from the existing image descriptions. It stacks at 860px, with all three images at 4:3. The Notre-Dame plan keeps all views; named controls form four columns, or two below 480px, at 48px minimum height. Chapter spacing uses --s-6 and the plan introduction uses --s-5. The two embedded Tabler outlines (arrow-right and walk, v3.59.0) supplement visible labels and carry no information on their own; license: docs/licenses/tabler-icons.txt.
+
+## Case-study reading guides
+
+A concise `text` block may connect existing drawing, model and finished-image chapters through three ordinary deep links and an optional 3D walk link. It adds no repeated gallery or new motion. Use one guide per case study, with three columns above 860px and a single column below; labels are Jost 500 and descriptions Jost 300. A plan or section locates a space; only verified same-camera image pairs are described as comparisons. Keep the original chapter order, images, interactive controls and AI/visualisation disclosures.
