@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path'
 
 const SITE = 'https://architechdesign.in'
-const VERSION = 'p15'
+const VERSION = 'p16'
 
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -119,9 +119,15 @@ function walk(project, { plan, stops, upright = false, frame }, link = false, gr
 const heading = project => `<h2><a href="${project.url}">${esc(project.title)}</a></h2>`
 // A project can hold a place to walk through in 3D. The link to it stands beside the link to the project.
 const enter = (project, name) => project.enter ? `<a class="${name}" href="${project.enter.url}">${esc(project.enter.label)}</a>` : ''
+// Two local Tabler outlines clarify the destination; the visible words remain the labels.
+// Tabler Icons v3.59.0, MIT, Paweł Kuna. Full notice: docs/licenses/tabler-icons.txt.
+const TABLER_NOTICE = "MIT License\n\nCopyright (c) 2020-2026 Paweł Kuna\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+const indexIcon = name => `<svg class="index-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${name === 'walk'
+  ? '<path d="M11 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 21l3 -4"/><path d="M16 21l-2 -4l-3 -3l1 -6"/><path d="M6 12l2 -3l4 -1l3 3l3 1"/>'
+  : '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>'}</svg>`
 const words = project => `<p class="show-kind">${esc(project.kind)}, ${esc(project.place)}</p>
-          <p>${esc(project.summary)}</p>
-          <p><a class="show-open" href="${project.url}">${esc(project.open ?? 'Open the project')}</a>${enter(project, 'show-enter')}</p>`
+          <p class="show-summary">${esc(project.summary)}</p>
+          <p class="show-actions"><a class="show-open" href="${project.url}">${esc(project.open ?? 'Open the project')}${indexIcon('arrow')}</a>${project.enter ? `<a class="show-enter" href="${project.enter.url}">${indexIcon('walk')}${esc(project.enter.label)}</a>` : ''}</p>`
 const head = project => `<div class="show-head">
         <div>${heading(project)}</div>
         <div>${words(project)}</div>
@@ -144,7 +150,10 @@ const displays = {
         <a class="dusk-stage" href="${project.url}" tabindex="-1" aria-hidden="true" ${grows(project)}>${picture(project, project.hero, '(max-aspect-ratio: 16/9) 165vh, 100vw', true)}</a>
         ${head(project)}
       </div>
-      ${walk(project, project.display, true, false)}
+      <div class="index-study">
+        <div class="index-study-head"><h3>Views from the plan</h3><p>Choose where to stand</p></div>
+        ${walk(project, project.display, true, false)}
+      </div>
     </section>` : `<section class="show show-walk" id="${project.slug}">
       ${head(project)}
       ${walk(project, project.display, true)}
@@ -161,9 +170,8 @@ const displays = {
     const pictures = project.display.pictures ?? []
     if (pictures.length !== 3) fail(project, 'display "trio" needs exactly three pictures')
     return `<section class="show show-trio" id="${project.slug}">
-      <div class="trio-copy">${heading(project)}
-          ${words(project)}</div>
-      ${pictures.map((item, i) => `<a class="trio-${i + 1}" href="${project.url}" tabindex="-1" aria-hidden="true"${i ? '' : ` ${grows(project)}`}>${picture(project, item, HALF, eager && !i)}</a>`).join('\n      ')}
+      ${head(project)}
+      ${pictures.map((item, i) => `<figure class="trio-${i + 1}"><a href="${project.url}" tabindex="-1" aria-hidden="true"${i ? '' : ` ${grows(project)}`}>${picture(project, item, i === 2 ? FULL : '(max-width: 860px) 92vw, (min-width: 1520px) 688px, 46vw', eager && !i)}</a><figcaption>${esc(item.alt)}</figcaption></figure>`).join('\n      ')}
     </section>`
   },
 }
@@ -199,11 +207,12 @@ export function renderIndex(projects, shell) {
         <p>Open a project to see all of it, from the first drawing or model to the finished images.</p>
       </div>
       <ul>
-        ${projects.map(project => `<li><a href="${project.url}"><strong>${esc(project.title)}</strong><span>${esc(project.kind)}</span></a></li>`).join('\n        ')}
+        ${projects.map(project => `<li><a href="${project.url}"><span class="work-preview" aria-hidden="true">${picture(project, project.hero, '72px')}</span><span class="work-project-label"><strong>${esc(project.title)}</strong><span class="work-project-meta">${esc(project.kind)}, ${esc(project.place)}</span></span>${indexIcon('arrow')}</a></li>`).join('\n        ')}
       </ul>
     </header>
     ${shown.map((project, i) => displays[project.display.type](project, i === 0)).join('\n    ')}${more}
     <p class="work-note">${note}</p>
+    <template id="tabler-icons-license">${esc(TABLER_NOTICE)}</template>
   </main>`
   const lead = `/img/${projects[0].slug}/share-1200x630.jpg`
   return page(shell, {
