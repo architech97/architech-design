@@ -1,0 +1,46 @@
+# Temporary: renders PR 15 and main and screenshots them for review. Delete with the branch.
+name: Preview screenshots (PR 15)
+on:
+  push:
+    branches: [preview/pr15-screenshots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, path: after }
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, path: before, ref: main }
+      - id: automation
+        run: |
+          ref=$(tr -d '\r\n' < after/automation.ref)
+          [[ "$ref" =~ ^[a-f0-9]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: architech97/architech-plugins
+          ref: ${{ steps.automation.outputs.ref }}
+          path: _automation
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+        working-directory: _automation
+        env: { BASE: /automation/ }
+      - run: |
+          node after/scripts/assemble-site.mjs _automation/dist site-after
+          node before/scripts/assemble-site.mjs _automation/dist site-before
+      - run: |
+          mkdir shots-tool && cd shots-tool && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium
+      - run: |
+          (cd site-after && python3 -m http.server 8101 >/dev/null 2>&1 &)
+          (cd site-before && python3 -m http.server 8102 >/dev/null 2>&1 &)
+          sleep 2
+          node after/scripts/preview-shots.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr15-screenshots
+          path: shots
+          retention-days: 3
