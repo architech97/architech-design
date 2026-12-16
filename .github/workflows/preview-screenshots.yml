@@ -4,13 +4,13 @@ on:
   push:
     branches: [preview/pr15-screenshots]
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { persist-credentials: false, path: after }
+        with: { path: after }
       - uses: actions/checkout@v4
         with: { persist-credentials: false, path: before, ref: main }
       - id: automation
@@ -39,8 +39,12 @@ jobs:
           (cd site-before && python3 -m http.server 8102 >/dev/null 2>&1 &)
           sleep 2
           node after/scripts/preview-shots.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pr15-screenshots
-          path: shots
-          retention-days: 3
+      - name: Commit the screenshots to this temporary branch
+        working-directory: after
+        run: |
+          rm -rf review-shots && mv ../shots review-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-shots
+          git commit -m "Screenshots for reviewing PR 15 (temporary branch)"
+          git push origin HEAD:preview/pr15-screenshots
