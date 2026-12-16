@@ -19,7 +19,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 300 1.05rem
 .lost-model { --hairline-plate: var(--paper); --hairline-hi: var(--ink); --hairline-edge: var(--taupe); --hairline-mid: var(--stone); --hairline-lo: var(--paper-2); --hairline-stroke: .9; width: min(100%, 420px); margin: 0 auto 24px; }
 @media (min-width: 861px) {
   .plain.is-lost { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .lost-model { grid-column: 2; grid-row: 1 / span 4; width: 100%; margin: 0; }
+  .plain.is-lost > .lost-model { grid-column: 2; grid-row: 1 / span 4; width: 100%; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }
