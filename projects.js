@@ -59,6 +59,28 @@
     build.observe(walk.querySelector('.walk-stage'));
   });
 
+  // Keep the drawing and the aligned image pair in one stable frame.
+  document.querySelectorAll('[data-project-stages]').forEach(box => {
+    const controls = box.querySelector('.pj-stage-controls');
+    const buttons = [...controls.querySelectorAll('button')];
+    const panels = [...box.querySelectorAll('.pj-stage')];
+    const show = index => {
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+        if (i === index && index !== 0) panel.querySelector('img').loading = 'eager';
+      });
+    };
+    buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    const compare = box.querySelector('details');
+    compare.hidden = false;
+    compare.addEventListener('toggle', event => {
+      if (event.currentTarget.open) event.currentTarget.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    });
+    show(0);
+    controls.hidden = false;
+  });
+
   // Compare: the range input is the control, the picture follows it.
   document.querySelectorAll('[data-compare]').forEach(box => {
     const input = box.querySelector('input');
