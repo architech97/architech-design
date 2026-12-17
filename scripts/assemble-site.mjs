@@ -15,7 +15,7 @@ const dist = resolve(distPath)
 const output = resolve(outputPath)
 const publicDesign = [
   '.nojekyll', 'CNAME', '404.html', 'portal.css', 'chrome.css', 'fonts.css', 'fonts', 'mail.js', 'chrome-nav.js', 'walk-zoom-guard.js', 'portfolio.css', 'projects.css', 'projects.js', 'next-project.css', 'plain.css', 'privacy',
-  'robots.txt', 'favicon.ico',
+  'robots.txt', 'favicon.ico', 'glass',
   'assets', 'img', 'rooms.json', 'hero.js', 'main.js', 'scene.js',
   'style.css', 'style.logo-theme-v2.css', 'style.original-logo-v3.css',
   'architech-model.glb', 'architech-model-lite.glb',
