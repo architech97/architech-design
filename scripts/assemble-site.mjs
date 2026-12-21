@@ -1,5 +1,6 @@
 import { copyFile, cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
+import { portfolioMenu } from './portfolio-menu.mjs'
 import { fileURLToPath } from 'node:url'
 import { loadProjects, nextProject, renderHome, renderIndex, renderProject } from './design-projects.mjs'
 
@@ -143,7 +144,7 @@ async function inlineStyles(html) {
 }
 
 async function finishPage(html) {
-  let next = stripHtmlComments(html)
+  let next = portfolioMenu(stripHtmlComments(html))
   next = await inlineStyles(next)
   if (/<!--|TODO\(/.test(next)) throw new Error('A dev comment survived into published HTML.')
   return next

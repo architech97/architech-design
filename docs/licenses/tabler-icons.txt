@@ -21,4 +21,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Source: https://github.com/tabler/tabler-icons/tree/v3.59.0
-Embedded outlines: arrow-right.svg, walk.svg. Paths unchanged; size/class and decorative accessibility attributes added.
+Embedded outlines: arrow-right.svg, walk.svg, x.svg (portfolio drawer). Paths unchanged; size/class and decorative accessibility attributes added.

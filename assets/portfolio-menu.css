@@ -1,0 +1,44 @@
+/* Portfolio only. Uses the existing native dialog and shared navigation behavior. */
+@media (max-width: 720px) {
+  .ax-mobile-menu.ax-portfolio-drawer {
+    inset: 12px 12px 12px auto;
+    width: min(440px, calc(100% - 40px));
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ax-portfolio-drawer[open] { display: flex; flex-direction: column; }
+  .ax-portfolio-drawer .ax-menu-head { flex: none; margin: 0 0 40px; padding-bottom: 16px; border-bottom: 1px solid var(--stone); }
+  .ax-portfolio-drawer .ax-menu-head > span { font: 500 .875rem/1.4 var(--sans); letter-spacing: .035em; }
+  .ax-portfolio-drawer .ax-menu-close { width: 48px; height: 48px; margin: -8px -8px -8px 0; }
+  .ax-portfolio-drawer .ax-menu-site { flex: none; }
+  .ax-portfolio-drawer nav a {
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 68px;
+    padding: 8px 0;
+    border-radius: 0;
+    font: 500 clamp(2.5rem, 8.8vw, 3.25rem)/1.1 var(--serif);
+    letter-spacing: -.03em;
+  }
+  .ax-portfolio-drawer nav a:nth-child(4) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--stone); }
+  .ax-portfolio-drawer nav a:nth-child(n+4) { font-size: 2rem; min-height: 56px; }
+  .ax-portfolio-drawer nav a:hover { background: transparent; color: var(--brass-ink); }
+  .ax-portfolio-drawer nav a[aria-current] { text-decoration: none; }
+  .ax-portfolio-drawer nav a[aria-current] > span { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .ax-drawer-current { flex: none; color: var(--ink-2); font: 400 .6875rem/1.4 var(--sans); letter-spacing: 0; }
+  .ax-drawer-signature { flex: none; margin: auto 0 0; padding-top: 40px; color: var(--ink); }
+  .ax-drawer-signature span { display: block; font: italic 500 1.75rem/1.2 var(--serif); letter-spacing: -.02em; }
+  .ax-drawer-signature small { display: block; margin-top: 8px; color: var(--ink-2); font: 300 .875rem/1.5 var(--sans); }
+  .ax-portfolio-drawer :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+}
+@media (max-width: 720px) and (max-height: 600px) {
+  .ax-portfolio-drawer .ax-menu-head { margin-bottom: 16px; }
+  .ax-portfolio-drawer nav a { min-height: 52px; font-size: 2.25rem; }
+  .ax-portfolio-drawer nav a:nth-child(4) { margin-top: 16px; padding-top: 16px; }
+  .ax-drawer-signature { padding-top: 24px; }
+}
