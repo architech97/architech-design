@@ -21,6 +21,7 @@ const publicDesign = [
   'architech-model.glb', 'architech-model-lite.glb',
   'drawing-0.jpg', 'drawing-ground.jpg', 'drawing-ground-lite.jpg',
   'plan-render-0.jpg', 'plan-render-1.jpg', 'plan-render-2.jpg',
+  'vasant-kunj-3d',
 ]
 const copyPublic = path => basename(path).toLowerCase() !== 'desktop.ini'
 
@@ -196,7 +197,7 @@ async function finishTree(directory) {
 }
 await finishTree(output)
 
-const sitemap = ['/', '/design/', ...projects.flatMap(project => project.enter ? [project.url, project.enter.url] : [project.url]), '/privacy/', '/automation/', '/automation/plugins/', '/automation/coverage/', '/automation/connect/']
+const sitemap = ['/', '/design/', ...projects.flatMap(project => project.enter ? [project.url, project.enter.url] : [project.url]), '/vasant-kunj-3d/', '/privacy/', '/automation/', '/automation/plugins/', '/automation/coverage/', '/automation/connect/']
 for (const group of ['plugins']) {
   const directory = join(output, 'automation', group)
   const routes = (await readdir(directory, { withFileTypes: true })).filter(entry => entry.isDirectory())
