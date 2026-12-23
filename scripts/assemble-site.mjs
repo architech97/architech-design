@@ -32,7 +32,7 @@ const FALLBACK_COUNTS = {
   utilities: 1,
   desktopApps: 2,
   connectors: 5,
-  platformApps: 55,
+  platformApps: 37,
 }
 const COUNT_KEYS = ['products', 'revitTools', 'suiteHomes', 'utilities', 'desktopApps', 'connectors']
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
