@@ -82,10 +82,10 @@ const PRESETS = {
     shadow: 0.38, fog: '#c98462', stars: 0.15, glass: 0.42
   },
   night: {
-    zenith: '#0c1220', horizon: '#1a2438', sun: '#c9d6f2', sunDir: [-0.35, 0.42, -0.55],
-    sunInt: 0.08, hemiSky: '#243044', hemiGnd: '#1a1612', hemiInt: 0.1,
-    fill: '#31415c', fillInt: 0.08, exposure: 0.7, glow: 3.2, lantern: 3.1,
-    shadow: 0.46, fog: '#141c2a', stars: 1, glass: 0.62
+    zenith: '#10182a', horizon: '#243044', sun: '#d5e2f6', sunDir: [-0.42, 0.48, -0.38],
+    sunInt: 0.62, hemiSky: '#8ea0bc', hemiGnd: '#3a3228', hemiInt: 0.46,
+    fill: '#6d7f9c', fillInt: 0.32, exposure: 0.96, glow: 2.6, lantern: 2.8,
+    shadow: 0.4, fog: '#1c2838', stars: 1, glass: 0.55
   }
 };
 
@@ -104,7 +104,10 @@ if (skipIntro) {
   finishIntro();
 } else {
   preloader.classList.add('is-drawing');
-  setTimeout(finishIntro, 2600);
+  preloader.querySelectorAll('.draw').forEach((path, i) => {
+    path.style.animationDelay = `${Math.min(i * 0.07, 1.15)}s`;
+  });
+  setTimeout(finishIntro, 2800);
   setTimeout(finishIntro, 4200);
 }
 
@@ -315,13 +318,13 @@ function addTree(x, z, s) {
   t.position.set(x, 0, z);
   ground.add(t);
 }
-[[-14, -8, 1.3], [-16, 2, 1.5], [-13, 10, 1.2], [14, -7, 1.4], [16, 3, 1.6], [13, 11, 1.25], [-8, 14, 1.1], [7, 14.5, 1.2], [0, -16, 1.35]].forEach(p => addTree(...p));
+[[-20, -3, 1.15], [-17, 4, 1.35], [-14, 11, 1.15], [14, -7, 1.4], [16, 3, 1.6], [13, 11, 1.25], [-8, 14, 1.1], [7, 14.5, 1.2], [2, -18, 1.2]].forEach(p => addTree(...p));
 for (let i = -10; i <= 10; i += 1.3) {
   box(1.05, 0.55, 0.45, mats.hedge, i, 0.32, 10.6, ground);
 }
 box(34, 1.4, 0.28, mats.plaster, 0, 0.7, 16.4, ground);
-[[-22, -28, 4, 7], [-14, -32, 5, 9], [12, -30, 4.5, 8], [22, -26, 3.5, 6], [28, -18, 4, 7]].forEach(([x, z, w, h]) => {
-  box(w, h, w * 0.7, new THREE.MeshStandardMaterial({ color: 0xcfc3b2, roughness: 0.9 }), x, h / 2, z, ground, false);
+[[-34, -54, 5, 6], [-22, -58, 6, 7.5], [18, -56, 5.5, 6.5], [32, -50, 4.5, 5.5], [40, -42, 4, 5]].forEach(([x, z, w, h]) => {
+  box(w, h, w * 0.7, new THREE.MeshStandardMaterial({ color: 0xc4b7a6, roughness: 0.92 }), x, h / 2, z, ground, false);
 });
 
 /* ---------- residence ---------- */
@@ -530,15 +533,18 @@ const state = {
   lift: [0, 0, 0, 0],
   drawer: false
 };
+const HERO = mobile
+  ? { radius: 82, phi: 1.18, target: new THREE.Vector3(0.1, -3.2, 0.2) }
+  : { radius: 36, phi: 1.36, target: new THREE.Vector3(0, 3.4, -0.6) };
 const cam = {
   theta: Math.PI - 0.62,
-  phi: mobile ? 1.16 : 1.36,
-  radius: mobile ? 86 : 36,
-  target: new THREE.Vector3(mobile ? 0.1 : 0, mobile ? -1.6 : 3.4, mobile ? 0.2 : -0.6),
+  phi: HERO.phi,
+  radius: HERO.radius,
+  target: HERO.target.clone(),
   goalTheta: Math.PI - 0.62,
-  goalPhi: mobile ? 1.16 : 1.36,
-  goalRadius: mobile ? 86 : 36,
-  goalTarget: new THREE.Vector3(mobile ? 0.1 : 0, mobile ? -1.6 : 3.4, mobile ? 0.2 : -0.6),
+  goalPhi: HERO.phi,
+  goalRadius: HERO.radius,
+  goalTarget: HERO.target.clone(),
   flying: 0
 };
 
@@ -651,6 +657,7 @@ function selectFloor(id) {
   state.floor = id;
   state.room = null;
   roomCard.classList.remove('is-open');
+  document.body.classList.remove('room-open');
   setPressed(floorBar, 'floor', id || '');
   const idx = id ? LEVELS.findIndex(l => l.id === id) : -1;
   interiors.forEach((g, i) => { g.visible = i === idx; });
@@ -658,7 +665,7 @@ function selectFloor(id) {
   rebuildMarkers();
   drawPlan();
   if (idx < 0) {
-    flyTo(new THREE.Vector3(mobile ? 0.1 : 0, mobile ? -1.6 : 3.4, mobile ? 0.2 : -0.6), mobile ? 86 : 36, mobile ? 1.16 : 1.34, Math.PI - 0.7);
+    flyTo(HERO.target.clone(), HERO.radius, mobile ? HERO.phi : 1.34, Math.PI - 0.7);
     planCaption.textContent = 'Choose a floor, then a room.';
     document.getElementById('plan-panel').classList.remove('is-open');
   } else {
@@ -679,6 +686,7 @@ function selectRoom(id) {
   const level = LEVELS.find(l => l.id === state.floor) || LEVELS[0];
   flyTo(new THREE.Vector3(room.x, level.y + 1.5, room.z), mobile ? 12 : 11, 0.92, 0.55);
   roomCard.classList.add('is-open');
+  document.body.classList.add('room-open');
   document.getElementById('room-floor').textContent = level.name;
   document.getElementById('room-name').textContent = room.name;
   document.getElementById('room-copy').textContent = room.copy;
@@ -696,6 +704,7 @@ function setTime(id) {
 document.getElementById('room-back').addEventListener('click', () => {
   state.room = null;
   roomCard.classList.remove('is-open');
+  document.body.classList.remove('room-open');
   if (state.floor) selectFloor(state.floor);
 });
 document.getElementById('room-book').addEventListener('click', () => openDrawer());
@@ -852,7 +861,8 @@ function lerpLighting(dt) {
   glassMat.emissive = glassMat.emissive || new THREE.Color();
   glassMat.emissive.set(nightish ? 0xffb15a : 0x000000);
   glassMat.emissiveIntensity = nightish ? (state.time === 'night' ? 1.4 : 0.9) : 0;
-  scene.environment = state.time === 'night' ? null : envTex;
+  scene.environment = envTex;
+  scene.environmentIntensity = state.time === 'night' ? 0.12 : 1;
   shadowCatcher.material.opacity = live.shadow;
   sun.shadow.radius = state.time === 'afternoon' ? 1.6 : 3.2;
 }
@@ -931,7 +941,7 @@ function tick() {
 }
 tick();
 
-if (!skipIntro) setTimeout(finishIntro, 1800);
+if (!skipIntro) setTimeout(finishIntro, 2600);
 
 const startFloor = params.get('floor');
 const startRoom = params.get('room');
