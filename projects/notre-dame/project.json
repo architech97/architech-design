@@ -742,8 +742,15 @@
       {
         "type": "compare",
         "sub": true,
-        "heading": "Render and finished image",
-        "intro": "The shapes stay exactly where they are. Stone, wood and light change.",
+        "heading": "The great organ, from plan to render",
+        "anchor": "Render and finished image",
+        "intro": "Find the west end on the plan, then compare the same view from the nave before and after finishing.",
+        "plan": {
+          "image": "section-plan",
+          "alt": "Floor plan of Notre-Dame, with the west entrance and towers at the left",
+          "title": "West end of the cathedral",
+          "text": "The arrow looks west from the nave, towards the organ and the rose window between the towers."
+        },
         "before": {
           "image": "organ-render",
           "label": "Render",

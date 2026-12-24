@@ -312,6 +312,28 @@ const blocks = {
         <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(before.label)} with ${esc(after.label)}">
         <span class="pj-tag">${esc(before.label)}</span><span class="pj-tag pj-tag-r">${esc(after.label)}</span>
       </div>`
+    if (!half && pair.plan) {
+      const figures = [
+        { ...pair.plan, step: 'Plan' },
+        { ...before, step: 'Model', title: 'Base render', text: 'The model from the nave, looking west towards the organ.' },
+        { ...after, step: 'Render', title: 'Finished with AI', text: 'The same viewpoint after AI finishing. A visualisation, not a photograph.' },
+      ]
+      return `<div class="pj-stages" data-project-stages>
+        <div class="pj-stage-controls" role="group" aria-label="Great organ: choose a stage" hidden>
+          ${figures.map(({ step }, i) => `<button type="button" aria-controls="${anchor(pair.anchor ?? pair.heading)}-stage-${i}" aria-pressed="${i === 0}"><span aria-hidden="true">0${i + 1}</span>${step}</button>`).join('')}
+        </div>
+        ${figures.map((frame, i) => `<figure id="${anchor(pair.anchor ?? pair.heading)}-stage-${i}" class="pj-stage">
+          <div class="pj-stage-media">${i === 0 ? `<div class="pj-stage-plan">${picture(project, frame, FULL)}
+            <svg viewBox="0 0 900 375" aria-hidden="true" focusable="false"><path d="M202 187H89m0 0 21-13m-21 13 21 13" vector-effect="non-scaling-stroke"/></svg>
+          </div>` : picture(project, frame, FULL)}</div>
+          <figcaption><strong>${esc(frame.title)}</strong><span>${esc(frame.text)}</span></figcaption>
+        </figure>`).join('')}
+        <details class="pj-stage-compare" hidden>
+          <summary>Compare with a slider</summary>
+          ${box}
+        </details>
+      </div>`
+    }
     return half ? `<figure class="pj-half">${box}${caption(pair)}</figure>` : box
   }).join('\n      '),
   walk: (project, block) => walk(project, block),
@@ -547,7 +569,7 @@ const ids = list => {
   const taken = new Set(list.filter(block => block.nav).map(block => anchor(block.nav)))
   return list.map(block => {
     if (block.nav) return anchor(block.nav)
-    const id = block.heading && anchor(block.heading)
+    const id = (block.anchor || block.heading) && anchor(block.anchor || block.heading)
     if (!id || taken.has(id)) return ''
     taken.add(id)
     return id
@@ -589,6 +611,7 @@ export function renderProject(projects, project, shell) {
   }
   return page(shell, {
     path: project.url,
+    version: list.some(block => block.type === 'compare' && block.plan) ? 'p16-organ1' : VERSION,
     title: metaTitle ?? `${project.title}, ${project.kind} · Navneet Singh`,
     description: description ?? project.summary,
     share,
@@ -615,7 +638,7 @@ export function renderProject(projects, project, shell) {
 
 /* ---------- the frame: header and footer are those of privacy/index.html ---------- */
 
-function page(shell, { path, title, description, share, shareAlt, main, script = '', data = '' }) {
+function page(shell, { path, title, description, share, shareAlt, main, script = '', data = '', version = VERSION }) {
   const swap = (html, pattern, value) => {
     if (!pattern.test(html)) throw new Error(`privacy/index.html no longer matches ${pattern}`)
     return html.replace(pattern, () => value)
@@ -640,11 +663,11 @@ function page(shell, { path, title, description, share, shareAlt, main, script =
   <meta name="twitter:image" content="${SITE}${share}">
   <meta name="twitter:image:alt" content="${a}">
 ${data}${script}  <link rel="icon" href="/favicon.ico"`)
-  html = swap(html, / {2}<link rel="stylesheet" href="\/fonts\.css/, `  <link rel="stylesheet" href="/projects.css?v=${VERSION}">
+  html = swap(html, / {2}<link rel="stylesheet" href="\/fonts\.css/, `  <link rel="stylesheet" href="/projects.css?v=${version}">
   <link rel="stylesheet" href="/next-project.css?v=${VERSION}">
   <link rel="stylesheet" href="/fonts.css`)
   html = swap(html, / {2}<main class="plain"[\s\S]*?<\/main>/, main)
   html = swap(html, /<span class="ax-mobile-section">Privacy<\/span>/, '<span class="ax-mobile-section">Design</span>')
-  html = swap(html, /<\/head>/, `  <script src="/projects.js?v=${VERSION}" defer></script>\n</head>`)
+  html = swap(html, /<\/head>/, `  <script src="/projects.js?v=${version}" defer></script>\n</head>`)
   return html.replaceAll('<a href="/design/" data-division="design">', `<a href="/design/" data-division="design" aria-current="${path === '/design/' ? 'page' : 'true'}">`)
 }
