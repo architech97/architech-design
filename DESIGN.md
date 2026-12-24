@@ -144,3 +144,7 @@ Rules:
 ## Design landing discovery
 
 The Design index keeps the existing monograph typography, full-width lead image and night residence section. Its project links use small rectangular previews, the original name and kind/place, and one local Tabler arrow. Sagrada's gallery has two equal 4:3 views followed by one 21:9 view with factual captions taken from the existing image descriptions. It stacks at 860px, with all three images at 4:3. The Notre-Dame plan keeps all views; named controls form four columns, or two below 480px, at 48px minimum height. Chapter spacing uses --s-6 and the plan introduction uses --s-5. The two embedded Tabler outlines (arrow-right and walk, v3.59.0) supplement visible labels and carry no information on their own; license: docs/licenses/tabler-icons.txt.
+
+## Portfolio mobile drawer
+
+The portfolio assembles the existing small-screen native dialog as a signed serif drawer. Desktop navigation, shared chrome.css/chrome-nav.js and Automation remain unchanged. assets/portfolio-menu.css scopes its paper surface, Cormorant 500 destinations, brass current marker, separate personal links and Navneet signature below 721px. It stays scrollable on short screens, uses the existing focus/scroll-lock behavior, and adds no animation. Native closedby="any" enables backdrop dismissal where supported; close and Escape remain available. The local Tabler x outline (v3.59.0) is decorative; its MIT notice ships at assets/licenses/tabler-icons.txt.
