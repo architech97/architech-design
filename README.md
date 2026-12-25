@@ -40,3 +40,5 @@ Home's product counts are filled at assembly from the Automation build's `stats.
 `/design/` and every project page are built from the folders in `projects/`. [docs/design-projects.md](docs/design-projects.md) explains how to add a project and choose how it is shown. `projects/vasant-kunj/` has a hand-made page; links to its sections from when it lived at `/design/` are redirected.
 
 `privacy/index.html` is a draft notice for Navneet to review. It is published at `/privacy/`.
+
+`vasant-kunj-3d/` is a dedicated interactive 3D showcase of the Vasant Kunj Residence. It is published at `/vasant-kunj-3d/` and does not replace the project page at `/design/vasant-kunj/`.
